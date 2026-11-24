@@ -42,7 +42,7 @@ public class CuratorActionsSetImpl implements CuratorActionsSet {
     public static final String SELECTION_NAME_KEY="name";
     
     public static enum Action {
-        set, unset;
+        set, unset
     }
     
     
@@ -298,7 +298,7 @@ public class CuratorActionsSetImpl implements CuratorActionsSet {
         List<String> check = set.check();
         //int update = set.update(check);
 
-        System.out.println("CHECKED "+check.size());
+        IO.println("CHECKED " + check.size());
         //System.out.println("UPDATED "+update);
         
     }

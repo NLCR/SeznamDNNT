@@ -20,6 +20,6 @@ package cz.inovatika.sdnnt.model;
 /** All posibilities of catalog item state*/
 public enum PublicItemState {
 
-    A, PA, N, X, NL, D;
+    A, PA, N, X, NL, D
     /*,  NL, NZ*/;
 }

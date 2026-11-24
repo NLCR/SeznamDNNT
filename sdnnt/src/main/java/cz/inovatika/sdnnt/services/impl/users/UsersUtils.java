@@ -53,7 +53,7 @@ public class UsersUtils {
         QueryResponse usersResult = solr.query(collection, query);
         long numFound = usersResult.getResults().getNumFound();
         if (numFound >0 ) {
-            SolrDocument document = usersResult.getResults().get(0);
+            SolrDocument document = usersResult.getResults().getFirst();
             return User.fromSolrDocument(document);
         } else {
             return null;

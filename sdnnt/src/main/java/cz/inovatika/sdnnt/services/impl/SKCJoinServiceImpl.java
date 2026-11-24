@@ -167,7 +167,7 @@ public class SKCJoinServiceImpl extends AbstractCheckDeleteService implements SK
     }
 
     private String lastComment(List<String> comments) {
-        return comments.get(comments.size() -1);
+        return comments.getLast();
     }
 
     protected void collectSKC4SuccessorNotification(MarcRecord record, Case detectedCase, List<String> followers,
@@ -219,8 +219,8 @@ public class SKCJoinServiceImpl extends AbstractCheckDeleteService implements SK
         payload.put("followers", new JSONArray(followers));
         payload.put("previous_comment", previousComment);
         payload.put("fmt", record.fmt);
-        payload.put("dntstav", record.dntstav != null ? record.dntstav.get(0) : "");
-        payload.put("kuratorstav", record.kuratorstav != null ? record.kuratorstav.get(0) : "");
+        payload.put("dntstav", record.dntstav != null ? record.dntstav.getFirst() : "");
+        payload.put("kuratorstav", record.kuratorstav != null ? record.kuratorstav.getFirst() : "");
         payload.put("license", record.license);
         if (record.historie_kurator_stavu != null) {
             payload.put("historie_kurator_stavu", record.historie_kurator_stavu);

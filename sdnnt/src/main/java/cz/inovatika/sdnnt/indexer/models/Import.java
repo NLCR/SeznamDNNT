@@ -261,7 +261,7 @@ public class Import {
               .addFilterQuery("controlled:true");
       SolrDocumentList docs = solr.query("imports_documents", q).getResults();
       if (docs.getNumFound() > 0) {
-        ret = docs.get(0);
+        ret = docs.getFirst();
       }
       solr.close();
     } catch (Exception ex) {

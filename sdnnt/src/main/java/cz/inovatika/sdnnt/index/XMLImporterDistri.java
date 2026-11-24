@@ -315,7 +315,7 @@ public class XMLImporterDistri extends AbstractXMLImport {
 
                     return false;
                 }));
-                return new ImportResult(catalog, item, eanItems.get(0).getString(MarcRecordFields.IDENTIFIER_FIELD));
+                return new ImportResult(catalog, item, eanItems.getFirst().getString(MarcRecordFields.IDENTIFIER_FIELD));
             }  else {
                 return new ImportResult(new ArrayList<>(), item, null);
             }
@@ -336,7 +336,7 @@ public class XMLImporterDistri extends AbstractXMLImport {
                 return true;
             });
 
-            return new ImportResult(catalogItem,item, catalogItem.size() > 0 ? catalogItem.get(0) : null);
+            return new ImportResult(catalogItem,item, catalogItem.size() > 0 ? catalogItem.getFirst() : null);
 
         } catch (SolrServerException | IOException ex) {
             getLogger().log(Level.SEVERE, null, ex);
@@ -359,7 +359,7 @@ public class XMLImporterDistri extends AbstractXMLImport {
                 1, "days", 1.0f, 1.0f, 0.5f);
         distri.doImport(null, false, new LinkedHashSet<>());
         XMLImportDesc importDesc = distri.getImportDesc();
-        System.out.println(importDesc.toString());
+        IO.println(importDesc.toString());
         
     }
     

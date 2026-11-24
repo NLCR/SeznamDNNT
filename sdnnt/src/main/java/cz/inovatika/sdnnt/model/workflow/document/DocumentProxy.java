@@ -39,7 +39,7 @@ public class DocumentProxy implements WorkflowOwner {
     @Override
     public CuratorItemState getWorkflowState() {
         if (this.marcRecord.kuratorstav != null) {
-            return !this.marcRecord.kuratorstav.isEmpty() ? CuratorItemState.valueOf(this.marcRecord.kuratorstav.get(0)) : null;
+            return !this.marcRecord.kuratorstav.isEmpty() ? CuratorItemState.valueOf(this.marcRecord.kuratorstav.getFirst()) : null;
         } else {
             return null;
         }
@@ -48,7 +48,7 @@ public class DocumentProxy implements WorkflowOwner {
     @Override
     public PublicItemState getPublicState() {
         if (this.marcRecord.dntstav != null) {
-            return !this.marcRecord.dntstav.isEmpty() ? PublicItemState.valueOf(this.marcRecord.dntstav.get(0)) : null;
+            return !this.marcRecord.dntstav.isEmpty() ? PublicItemState.valueOf(this.marcRecord.dntstav.getFirst()) : null;
         } else {
             return null;
         }

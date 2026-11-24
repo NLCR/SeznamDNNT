@@ -87,7 +87,7 @@ public class IndexerITTest {
         MarcRecord changedMarcRercord = MarcRecord.fromIndex(SolrTestServer.getClient(), "oai:aleph-nkp.cz:DNT01-000172209");
         Assert.assertTrue(changedMarcRercord.dntstav != null);
         Assert.assertTrue(changedMarcRercord.dntstav.size() == 1);
-        Assert.assertTrue(changedMarcRercord.dntstav.get(0).equals("N"));
+        Assert.assertTrue(changedMarcRercord.dntstav.getFirst().equals("N"));
         Assert.assertTrue(changedMarcRercord.license == null);
         Assert.assertTrue(changedMarcRercord.historie_kurator_stavu != null);
         Assert.assertTrue(changedMarcRercord.historie_kurator_stavu.length() == 3);
@@ -106,7 +106,7 @@ public class IndexerITTest {
 
         Assert.assertTrue(changedMarcRercord.kuratorstav != null);
         Assert.assertTrue(changedMarcRercord.kuratorstav.size() == 1);
-        Assert.assertTrue(changedMarcRercord.kuratorstav.get(0).equals("N"));
+        Assert.assertTrue(changedMarcRercord.kuratorstav.getFirst().equals("N"));
 
     }
 
@@ -183,7 +183,7 @@ public class IndexerITTest {
         MarcRecord changedMarcRercord = MarcRecord.fromIndex(SolrTestServer.getClient(), "oai:aleph-nkp.cz:SKC01-000683439");
         Assert.assertTrue(changedMarcRercord.dntstav != null);
         Assert.assertTrue(changedMarcRercord.dntstav.size() == 1);
-        Assert.assertTrue(changedMarcRercord.dntstav.get(0).equals("N"));
+        Assert.assertTrue(changedMarcRercord.dntstav.getFirst().equals("N"));
         Assert.assertTrue(changedMarcRercord.license == null);
         Assert.assertTrue(changedMarcRercord.historie_kurator_stavu != null);
         Assert.assertTrue(changedMarcRercord.historie_kurator_stavu.length() == 5);
@@ -193,10 +193,10 @@ public class IndexerITTest {
         changedMarcRercord = MarcRecord.fromIndex(SolrTestServer.getClient(), "oai:aleph-nkp.cz:SKC01-000683439");
         Assert.assertTrue(changedMarcRercord.dntstav != null);
         Assert.assertTrue(changedMarcRercord.dntstav.size() == 1);
-        Assert.assertTrue(changedMarcRercord.dntstav.get(0).equals("N"));
+        Assert.assertTrue(changedMarcRercord.dntstav.getFirst().equals("N"));
         Assert.assertTrue(changedMarcRercord.license == null);
         Assert.assertTrue(changedMarcRercord.historie_kurator_stavu != null);
-        Assert.assertTrue(changedMarcRercord.kuratorstav.get(0).equals("DX"));
+        Assert.assertTrue(changedMarcRercord.kuratorstav.getFirst().equals("DX"));
         Assert.assertTrue(changedMarcRercord.historie_kurator_stavu.length() == 7);
 
         // pure N
@@ -214,8 +214,8 @@ public class IndexerITTest {
 
         Assert.assertTrue(changedMarcRercord.dntstav != null);
         Assert.assertTrue(changedMarcRercord.dntstav.size() == 1);
-        Assert.assertTrue(changedMarcRercord.dntstav.get(0).equals("N"));
-        Assert.assertTrue(changedMarcRercord.kuratorstav.get(0).equals("PN"));
+        Assert.assertTrue(changedMarcRercord.dntstav.getFirst().equals("N"));
+        Assert.assertTrue(changedMarcRercord.kuratorstav.getFirst().equals("PN"));
         Assert.assertTrue(changedMarcRercord.license == null);
         Assert.assertTrue(changedMarcRercord.historie_kurator_stavu != null);
         Assert.assertTrue(changedMarcRercord.historie_kurator_stavu.length() == 6);

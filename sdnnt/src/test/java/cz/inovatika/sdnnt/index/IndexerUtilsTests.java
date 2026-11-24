@@ -81,7 +81,7 @@ public class IndexerUtilsTests {
     public void testSortedHistory() {
         List<Pair<String,Date>> sortedHistoryCase = Indexer.sortedHistory(CASE1_FROM_SOLR3);
 
-        Pair<String, Date> pair1 = sortedHistoryCase.get(sortedHistoryCase.size() -1);
+        Pair<String, Date> pair1 = sortedHistoryCase.getLast();
         Assert.assertTrue(pair1.getLeft().equals("scheduler/SKC_2a"));
 
         Pair<String, Date> pair2 = sortedHistoryCase.get(sortedHistoryCase.size() -2);

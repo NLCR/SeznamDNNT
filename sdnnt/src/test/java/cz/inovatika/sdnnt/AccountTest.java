@@ -40,14 +40,14 @@ public class AccountTest {
             SolrServerException, DocumentProxyException {
         File file = new File("zadost.json");
         boolean exists = file.exists();
-        
-        System.out.println(exists);
+
+        IO.println(exists);
         
         FileInputStream fis = new FileInputStream(file);
         String string = IOUtils.toString(fis, "UTF-8");
         
         Zadost zadost = Zadost.fromJSON(string);
-        System.out.println(zadost);
+        IO.println(zadost);
         
         //SolrClient client =  new HttpSolrClient.Builder("http://localhost:8983/solr").build();
         MarcRecord marcRecord = MarcRecord.fromIndex("oai:aleph-nkp.cz:SKC01-000912766");
@@ -55,13 +55,13 @@ public class AccountTest {
         Workflow nznWorkflow = DocumentWorkflowFactory.create(marcRecord, zadost);
         
         boolean switchPossible = nznWorkflow.isSwitchPossible(CuratorItemState.valueOf(zadost.getDesiredItemState()));
-        
-        System.out.println(switchPossible);
+
+        IO.println(switchPossible);
 
         
         WorkflowState workflowState = nznWorkflow.nextState();
         workflowState.switchState("026a2039-eac6-4afb-a648-c2d4f83673ed", zadost.getUser(), "", null, null);
 
-        System.out.println(marcRecord.dntstav);
+        IO.println(marcRecord.dntstav);
     }
 }

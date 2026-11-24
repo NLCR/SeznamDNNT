@@ -131,7 +131,7 @@ public class PXYearServiceITTest {
             try {
                 SolrDocumentList docs = client.query(DataCollections.catalog.name(), query).getResults();
                 Assert.assertTrue(docs.getNumFound() == 1);
-                SolrDocument document = docs.get(0);
+                SolrDocument document = docs.getFirst();
                 Object cStav = document.getFieldValue(MarcRecordFields.KURATORSTAV_FIELD);
                 Assert.assertNotNull(cStav);
             } catch (SolrServerException | IOException e) {
@@ -195,7 +195,7 @@ public class PXYearServiceITTest {
         try {
             SolrDocumentList docs = client.query(DataCollections.zadost.name(), query).getResults();
             Assert.assertTrue(docs.getNumFound() == 1);
-            SolrDocument document = docs.get(0);
+            SolrDocument document = docs.getFirst();
             Collection<Object> identifiers = document.getFieldValues("identifiers");
             Assert.assertTrue(CatalogSupport.A_IDENTIFIERS.size() == identifiers.size());
             Assert.assertTrue( document.getFieldValue("navrh").equals("PXN"));

@@ -165,7 +165,7 @@ public class AccountServiceImplITTest {
             Assert.fail("exception "+e.getMessage());
         } catch (ConflictException e) {
             // ok. must be conflict
-            System.out.println("TEstik ");
+            IO.println("TEstik ");
         }
     }
 
@@ -488,7 +488,7 @@ public class AccountServiceImplITTest {
         service.saveRequest(zadost.toJSON().toString(), null);
         
         List<JSONObject> findAllRequestForGivenIds = service.findAllRequestForGivenIds(null, null, null, Arrays.asList("oai:aleph-nkp.cz:DNT01-000057930","oai:aleph-nkp.cz:DNT01-000057932"));
-        System.out.println(findAllRequestForGivenIds);
+        IO.println(findAllRequestForGivenIds);
         Assert.assertNotNull(findAllRequestForGivenIds.size() > 0);
         
         

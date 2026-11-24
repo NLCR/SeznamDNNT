@@ -91,7 +91,7 @@ public class NotificationServiceImpl implements NotificationsService {
             try {
                 List<AbstractNotification> iterateNotification = iterateNotification(client, filterUserNameAndId(username, id));
                 if (!iterateNotification.isEmpty()) {
-                    return iterateNotification.get(0);
+                    return iterateNotification.getFirst();
                 } else return null;
             } finally {
                 SolrJUtilities.quietCommit(client, "notifications");
@@ -395,8 +395,8 @@ public class NotificationServiceImpl implements NotificationsService {
                             Collection<Object> license = doc.getFieldValues("license");
                             String historieStavu = doc.containsKey("historie_stavu") ?  (String) doc.getFieldValue("historie_stavu") : null;
 
-                            String dntStavStr = dntstav.size() == 1 ? (String) new ArrayList<>(dntstav).get(0) : dntstav.toString();
-                            String kuratorStavStr = kuratorstav.size() == 1 ? (String) new ArrayList<>(kuratorstav).get(0) : kuratorstav.toString();
+                            String dntStavStr = dntstav.size() == 1 ? (String) new ArrayList<>(dntstav).getFirst() : dntstav.toString();
+                            String kuratorStavStr = kuratorstav.size() == 1 ? (String) new ArrayList<>(kuratorstav).getFirst() : kuratorstav.toString();
                             
                             Map<String, String> map = new HashMap<>();
                             map.put("nazev", (String) doc.getFirstValue("nazev"));
@@ -404,7 +404,7 @@ public class NotificationServiceImpl implements NotificationsService {
 
                             if ( license != null) {
                                 map.put("license",
-                                        license.size() == 1 ? (String) new ArrayList<>(license).get(0) : license.toString());
+                                        license.size() == 1 ? (String) new ArrayList<>(license).getFirst() : license.toString());
                                 
                             }
                             map.put("identifier", doc.getFieldValue("identifier").toString());
@@ -423,7 +423,7 @@ public class NotificationServiceImpl implements NotificationsService {
                                 } else {
                                     if (historieStavu != null) {
                                         List<Pair<String,Date>> sortedHistory = Indexer.sortedHistory(historieStavu);
-                                        String comment = sortedHistory.size() > 0 ? sortedHistory.get(sortedHistory.size() -1).getLeft() : "";
+                                        String comment = sortedHistory.size() > 0 ? sortedHistory.getLast().getLeft() : "";
                                         if (StringUtils.isAnyString(comment) && comment.contains("SKC_")) {
                                             // ommit
                                         } else {
@@ -468,8 +468,8 @@ public class NotificationServiceImpl implements NotificationsService {
                         Collection<Object> kuratorstav = doc.getFieldValues(MarcRecordFields.KURATORSTAV_FIELD);
                         Collection<Object> license = doc.getFieldValues("license");
 
-                        String dntStavStr = dntstav.size() == 1 ? (String) new ArrayList<>(dntstav).get(0) : dntstav.toString();
-                        String kuratorStavStr = kuratorstav.size() == 1 ? (String) new ArrayList<>(kuratorstav).get(0) : kuratorstav.toString();
+                        String dntStavStr = dntstav.size() == 1 ? (String) new ArrayList<>(dntstav).getFirst() : dntstav.toString();
+                        String kuratorStavStr = kuratorstav.size() == 1 ? (String) new ArrayList<>(kuratorstav).getFirst() : kuratorstav.toString();
                         
                         String historieStavu = doc.containsKey("historie_stavu") ?  (String) doc.getFieldValue("historie_stavu") : null;
                         
@@ -478,7 +478,7 @@ public class NotificationServiceImpl implements NotificationsService {
                         map.put("dntstav",dntStavStr);
                         if ( license != null) {
                             map.put("license",
-                                    license.size() == 1 ? (String) new ArrayList<>(license).get(0) : license.toString());
+                                    license.size() == 1 ? (String) new ArrayList<>(license).getFirst() : license.toString());
                             
                         }
 
@@ -492,7 +492,7 @@ public class NotificationServiceImpl implements NotificationsService {
                         } else {
                             if (historieStavu != null) {
                                 List<Pair<String,Date>> sortedHistory = Indexer.sortedHistory(historieStavu);
-                                String comment = sortedHistory.size() > 0 ? sortedHistory.get(sortedHistory.size() -1).getLeft() : "";
+                                String comment = sortedHistory.size() > 0 ? sortedHistory.getLast().getLeft() : "";
                                 if (StringUtils.isAnyString(comment) && comment.contains("SKC_")) {
                                     // ommit
                                 } else {
@@ -515,18 +515,11 @@ public class NotificationServiceImpl implements NotificationsService {
     }
 
     private String fCatalogFilter(NotificationInterval interval) {
-        String fqCatalog;
-        switch (interval) {
-        case den:
-            fqCatalog = "datum_stavu:[NOW/DAY-1DAY TO *]";
-            break;
-        case tyden:
-            fqCatalog = "datum_stavu:[NOW/DAY-7DAYS TO *]";
-            break;
-        default:
-            fqCatalog = "datum_stavu:[NOW/MONTH-1MONTH TO *]";
-        }
-        return fqCatalog;
+        return switch (interval) {
+        case den -> "datum_stavu:[NOW/DAY-1DAY TO *]";
+        case tyden -> "datum_stavu:[NOW/DAY-7DAYS TO *]";
+        default -> "datum_stavu:[NOW/MONTH-1MONTH TO *]";
+        };
     }
 
     private void deliverNotification(NotificationInterval interval, User user, final List<Map<String, String>> documents) {

@@ -17,7 +17,7 @@ public class DNTSetTest {
 
     public static void main(String[] args) {
         JSONArray institutions = Options.getInstance().getJSONArray("institutions");
-        System.out.println(institutions);
+        IO.println(institutions);
     }
 
 

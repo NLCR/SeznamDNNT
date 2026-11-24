@@ -221,7 +221,7 @@ public class GranularityServiceImpl extends AbstractGranularityService implement
                         List<String> granularityLinks = new ArrayList<>();
                         if (granularity != null) {
                             Granularity granObject = new Granularity(identifier.toString(),
-                                    dntstav != null && !dntstav.isEmpty() ? PublicItemState.valueOf(dntstav.get(0)) : null);
+                                    dntstav != null && !dntstav.isEmpty() ? PublicItemState.valueOf(dntstav.getFirst()) : null);
                             granularity.stream().forEach(it -> {
                                 JSONObject jObj = new JSONObject(it);
                                 GranularityField gf = GranularityField.initFromSDNNTSolrJson(jObj, this.checkConf);
@@ -247,7 +247,7 @@ public class GranularityServiceImpl extends AbstractGranularityService implement
                         } else {
                             if (links1 != null || links3 != null) {
                                 Granularity granObject = new Granularity(identifier.toString(),
-                                        dntstav != null && !dntstav.isEmpty() ? PublicItemState.valueOf(dntstav.get(0)) : null);
+                                        dntstav != null && !dntstav.isEmpty() ? PublicItemState.valueOf(dntstav.getFirst()) : null);
                                 LinksOnwer onwer = new LinksOnwer(identifier.toString());
                                 onwer.setFmt(fmt);
                                 onwer.setLeader(leader);

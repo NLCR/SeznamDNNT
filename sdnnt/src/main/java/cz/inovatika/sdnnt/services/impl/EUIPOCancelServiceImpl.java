@@ -156,7 +156,7 @@ public class EUIPOCancelServiceImpl extends AbstractEUIPOService implements EUIP
                     }
                 }
                 if (schedulerComments.size() > 0) {
-                    String lastComment = schedulerComments.get(schedulerComments.size() - 1);
+                    String lastComment = schedulerComments.getLast();
                     if (lastComment.startsWith("scheduler/"+Case.SKC_4a.name()) || lastComment.startsWith("scheduler/"+Case.SKC_4b.name())) {
                         return true;
                     }
@@ -383,7 +383,7 @@ public class EUIPOCancelServiceImpl extends AbstractEUIPOService implements EUIP
             Map<String, Map<String, List<String>>> recordValues)
             throws IOException, FileNotFoundException, InvalidFormatException {
 
-        InputStream templateStream = this.getClass().getResourceAsStream("EUIPO_seznam_zmen_empty.xlsx");;
+        InputStream templateStream = this.getClass().getResourceAsStream("EUIPO_seznam_zmen_empty.xlsx");
 
         File parentFolder = new File(new File(this.outputFolder), exportid);
         parentFolder.mkdirs();
@@ -415,15 +415,15 @@ public class EUIPOCancelServiceImpl extends AbstractEUIPOService implements EUIP
 
         XSSFRow newRow = recordSheet.createRow(rowIndex);
 
-        newRow.createCell(SpreadSheetIndexMapper.A).setCellValue(recordValues.get(skcIdent).get("dntstav").get(0));
+        newRow.createCell(SpreadSheetIndexMapper.A).setCellValue(recordValues.get(skcIdent).get("dntstav").getFirst());
         newRow.createCell(SpreadSheetIndexMapper.B).setCellValue(recordValues.get(skcIdent).get("euipo").stream().collect(Collectors.joining(", ")));
-        newRow.createCell(SpreadSheetIndexMapper.C).setCellValue(recordValues.get(skcIdent).get("identifier").get(0));
+        newRow.createCell(SpreadSheetIndexMapper.C).setCellValue(recordValues.get(skcIdent).get("identifier").getFirst());
 
         if (recordValues.get(skcIdent).containsKey("ccnb")) {
-            newRow.createCell(SpreadSheetIndexMapper.D).setCellValue(recordValues.get(skcIdent).get("ccnb").get(0));
+            newRow.createCell(SpreadSheetIndexMapper.D).setCellValue(recordValues.get(skcIdent).get("ccnb").getFirst());
         }
         if (recordValues.get(skcIdent).containsKey("ISNType")) {
-            newRow.createCell(SpreadSheetIndexMapper.E).setCellValue(recordValues.get(skcIdent).get("ISN").get(0));
+            newRow.createCell(SpreadSheetIndexMapper.E).setCellValue(recordValues.get(skcIdent).get("ISN").getFirst());
         }
 
         if (recordValues.get(skcIdent).containsKey("AuthorPerfomer")) {
@@ -462,11 +462,11 @@ public class EUIPOCancelServiceImpl extends AbstractEUIPOService implements EUIP
 
         if (recordValues.get(skcIdent).containsKey("PublisherDate")) {
             newRow.createCell(SpreadSheetIndexMapper.I)
-                    .setCellValue(recordValues.get(skcIdent).get("PublisherDate").get(0));
+                    .setCellValue(recordValues.get(skcIdent).get("PublisherDate").getFirst());
         }
 
         if (recordValues.get(skcIdent).containsKey("historie_stavu")) {
-            String history = recordValues.get(skcIdent).get("historie_stavu").get(0);
+            String history = recordValues.get(skcIdent).get("historie_stavu").getFirst();
 
             JSONArray historyJSONArray = new JSONArray(history);
             if (historyJSONArray.length() > 0) {
@@ -506,9 +506,9 @@ public class EUIPOCancelServiceImpl extends AbstractEUIPOService implements EUIP
         List<String> pds = Arrays.asList("oai:aleph-nkp.cz:SKC01-002124309","oai:aleph-nkp.cz:SKC01-002566056","oai:aleph-nkp.cz:SKC01-005775667","oai:aleph-nkp.cz:SKC01-002542067");
         for (String pd : pds) {
             if (checkBK.contains(pd)) {
-                System.out.println("Found " + pd);
+                IO.println("Found " + pd);
             } else {
-                System.out.println("Not found " + pd);
+                IO.println("Not found " + pd);
             }
         }
 

@@ -130,8 +130,8 @@ public enum OAIMetadataFormat {
                         Object lic = itemObj.opt("license");
                         if (stav != null) {
                             String state = stav.toString();
-                            if (stav instanceof JSONArray) {
-                                state = ((JSONArray)stav).getString(0);
+                            if (stav instanceof JSONArray array) {
+                                state = array.getString(0);
                             }
                             switch(state) {
                                 case "A":

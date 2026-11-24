@@ -95,7 +95,6 @@ public class AccountServiceImpl implements AccountService {
             ID_EUIPO+" "+
             ID_EUIPO_CANCELED +" "+
             ID_EUIPO_LASTACTIVE +" "+
-            
             ID_EUIPO_EXPORT+" "+
             EXPORT+" "+
             MASTERLINKS_DISABLED_FIELD;
@@ -458,7 +457,7 @@ public class AccountServiceImpl implements AccountService {
             SolrQuery zadostQuery = new SolrQuery("*").addFilterQuery( "id:\"" + id + "\"").setFields("identifiers");
             SolrDocumentList dlist = solr.query(DataCollections.zadost.name(), zadostQuery).getResults();
             if (dlist.getNumFound() > 0) {
-                SolrDocument solrDocument = dlist.get(0);
+                SolrDocument solrDocument = dlist.getFirst();
                 Collection<Object> fieldValues = solrDocument.getFieldValues("identifiers");
                 if (fieldValues != null) {
                     int maxSizeInBatch = 100;

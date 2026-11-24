@@ -67,7 +67,7 @@ public class InvalidIdentifiersValdation extends DNNTRequestApiServiceValidation
                     if (workflow == null
                             || (workflow.nextState() != null && !workflow.nextState().isFirstTransition())) {
                         invalidStateIdentifiers.add(Pair.of(documentId,
-                                marcRecord.dntstav != null && marcRecord.dntstav.size() > 0 ? marcRecord.dntstav.get(0)
+                                marcRecord.dntstav != null && marcRecord.dntstav.size() > 0 ? marcRecord.dntstav.getFirst()
                                         : "none"));
                         invalidIdentifiers.add(documentId);
                     }

@@ -462,7 +462,7 @@ public class IndexerServlet extends HttpServlet {
 
                         SolrDocumentList docs = solr.query("sdnnt", q).getResults();
                         if (docs.getNumFound() > 0) {
-                            SolrDocument docDnt = docs.get(0);
+                            SolrDocument docDnt = docs.getFirst();
                             String jsDnt = (String) docDnt.getFirstValue("raw");
                             SolrDocumentList catDocs = Indexer.find(jsDnt);
 

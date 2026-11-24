@@ -108,8 +108,8 @@ public class HistoryImpl implements History {
         if (oldObject.has(HISTORIE_STAVU_FIELD)) {
             JSONArray oldJsonArray = oldObject.getJSONArray(HISTORIE_STAVU_FIELD);
             oldJsonArray.forEach(obj-> {
-                if (obj instanceof JSONObject) {
-                    changeDNTStav((JSONObject) obj);
+                if (obj instanceof JSONObject object) {
+                    changeDNTStav(object);
                 }
             });
         }

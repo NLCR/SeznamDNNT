@@ -115,21 +115,21 @@ public class AccountServiceWorkflowImplITTest {
         try (SolrClient client = SolrTestServer.getClient()) {
 
             MarcRecord oneRecord = MarcRecord.fromIndex(client, "oai:aleph-nkp.cz:DNT01-000157742");
-            Assert.assertTrue(oneRecord.kuratorstav.size() == 1 && oneRecord.kuratorstav.get(0).equals("NPA"));
+            Assert.assertTrue(oneRecord.kuratorstav.size() == 1 && oneRecord.kuratorstav.getFirst().equals("NPA"));
             moveMonths(client, oneRecord, -6, false);
             client.commit("catalog");
 
             MarcRecord secondRecord = MarcRecord.fromIndex(client, "oai:aleph-nkp.cz:DNT01-000157765");
-            Assert.assertTrue(secondRecord.kuratorstav.size() == 1 && secondRecord.kuratorstav.get(0).equals("NPA"));
+            Assert.assertTrue(secondRecord.kuratorstav.size() == 1 && secondRecord.kuratorstav.getFirst().equals("NPA"));
         }
 
         try (SolrClient client = SolrTestServer.getClient()) {
 
             MarcRecord oneRecord = MarcRecord.fromIndex(client, "oai:aleph-nkp.cz:DNT01-000157742");
-            Assert.assertTrue(oneRecord.kuratorstav.get(0).equals("NPA"));
+            Assert.assertTrue(oneRecord.kuratorstav.getFirst().equals("NPA"));
 
             MarcRecord secondRecord = MarcRecord.fromIndex(client, "oai:aleph-nkp.cz:DNT01-000157765");
-            Assert.assertTrue(secondRecord.kuratorstav.get(0).equals("NPA"));
+            Assert.assertTrue(secondRecord.kuratorstav.getFirst().equals("NPA"));
         }
 
         // NPA -> PA
@@ -141,10 +141,10 @@ public class AccountServiceWorkflowImplITTest {
         try (SolrClient client = SolrTestServer.getClient()) {
 
             MarcRecord oneRecord = MarcRecord.fromIndex(client, "oai:aleph-nkp.cz:DNT01-000157742");
-            Assert.assertTrue(oneRecord.kuratorstav.get(0).equals("PA"));
+            Assert.assertTrue(oneRecord.kuratorstav.getFirst().equals("PA"));
 
             MarcRecord secondRecord = MarcRecord.fromIndex(client, "oai:aleph-nkp.cz:DNT01-000157765");
-            Assert.assertTrue(secondRecord.kuratorstav.get(0).equals("PA"));
+            Assert.assertTrue(secondRecord.kuratorstav.getFirst().equals("PA"));
         }
 
 
@@ -164,11 +164,11 @@ public class AccountServiceWorkflowImplITTest {
         try (SolrClient client = SolrTestServer.getClient()) {
 
             MarcRecord oneRecord = MarcRecord.fromIndex(client, "oai:aleph-nkp.cz:DNT01-000157742");
-            Assert.assertTrue(oneRecord.kuratorstav.get(0).equals("A"));
+            Assert.assertTrue(oneRecord.kuratorstav.getFirst().equals("A"));
 
             MarcRecord secondRecord = MarcRecord.fromIndex(client, "oai:aleph-nkp.cz:DNT01-000157765");
             //System.out.println(secondRecord.kuratorstav);
-            Assert.assertTrue(secondRecord.kuratorstav.get(0).equals("A"));
+            Assert.assertTrue(secondRecord.kuratorstav.getFirst().equals("A"));
         }
 
 

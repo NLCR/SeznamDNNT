@@ -22,9 +22,9 @@ public class TestFind4a {
 
         SolrDocumentList results = solrClient.query(DataCollections.catalog.name(), idQuery).getResults();
         if (results.getNumFound() == 1) {
-            System.out.println(results.getNumFound());
+            IO.println(results.getNumFound());
         } else {
-            System.out.println("Nenasel nic ");
+            IO.println("Nenasel nic ");
         }
         
 

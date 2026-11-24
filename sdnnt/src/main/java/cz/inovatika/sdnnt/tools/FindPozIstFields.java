@@ -207,15 +207,15 @@ public class FindPozIstFields {
     }
 
     private static void printHelp() {
-        System.out.println("Usage: FindPozIstFields [options]");
-        System.out.println();
-        System.out.println("Options:");
-        System.out.println("  --solr <url>          Solr base URL, default: " + DEFAULT_SOLR_URL);
-        System.out.println("  --collection <name>   Collection/core, default: " + DEFAULT_COLLECTION);
-        System.out.println("  --query <solr-query>  Query to scan, default: " + DEFAULT_QUERY);
-        System.out.println("  --rows <n>            Cursor page size, default: " + DEFAULT_ROWS);
-        System.out.println("  --limit <n>           Stop after n matching records, default: no limit");
-        System.out.println("  --out <file>          Write TSV output to file, default: stdout");
+        IO.println("Usage: FindPozIstFields [options]");
+        IO.println();
+        IO.println("Options:");
+        IO.println("  --solr <url>          Solr base URL, default: " + DEFAULT_SOLR_URL);
+        IO.println("  --collection <name>   Collection/core, default: " + DEFAULT_COLLECTION);
+        IO.println("  --query <solr-query>  Query to scan, default: " + DEFAULT_QUERY);
+        IO.println("  --rows <n>            Cursor page size, default: " + DEFAULT_ROWS);
+        IO.println("  --limit <n>           Stop after n matching records, default: no limit");
+        IO.println("  --out <file>          Write TSV output to file, default: stdout");
     }
 
     private static final class Subfield {
@@ -282,7 +282,7 @@ public class FindPozIstFields {
                 if (docs.isEmpty()) {
                     result.add(new ResolvedSuccessor(identifier, "nenalezeno", "nenalezeno"));
                 } else {
-                    SolrDocument doc = docs.get(0);
+                    SolrDocument doc = docs.getFirst();
                     Collection<Object> states = doc.getFieldValues("dntstav");
                     Collection<Object> curatorStates = doc.getFieldValues("kuratorstav");
                     if (containsStateD(states)) {

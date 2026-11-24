@@ -132,7 +132,7 @@ public class DntAlephImporterTest {
             DntAlephImporter importer = new DntAlephImporter();
             importer.readDocument(reader);
 
-            System.out.println(importer.recs.size());
+            IO.println(importer.recs.size());
             Assert.assertTrue(importer.recs.size() == 37);
 
             List<SolrInputDocument> collected = importer.recs.stream().map(r -> {

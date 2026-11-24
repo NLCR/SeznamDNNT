@@ -101,7 +101,7 @@ public class Production1TT {
                 SolrQuery id = new SolrQuery("identifier:\"oai:aleph-nkp.cz:SKC01-004292483\"").setRows(1);
                 docs = client.query(DataCollections.catalog.name(), query).getResults();
                     
-                MarcRecord fromDoc = MarcRecord.fromDocDep(docs.get(0));
+                MarcRecord fromDoc = MarcRecord.fromDocDep(docs.getFirst());
 //                Assert.assertNotNull(fromDoc);
 //                Assert.assertNotNull(fromDoc.dntstav);
 //                Assert.assertFalse(fromDoc.dntstav.isEmpty());
@@ -159,12 +159,12 @@ public class Production1TT {
                 SolrQuery id = new SolrQuery("identifier:\"oai:aleph-nkp.cz:SKC01-004292483\"").setRows(1);
                 docs = client.query(DataCollections.catalog.name(), query).getResults();
                     
-                MarcRecord fromDoc = MarcRecord.fromDocDep(docs.get(0));
+                MarcRecord fromDoc = MarcRecord.fromDocDep(docs.getFirst());
                 Assert.assertNotNull(fromDoc);
                 
                 Assert.assertNotNull(fromDoc.dntstav);
                 Assert.assertFalse(fromDoc.dntstav.isEmpty());
-                String dntstav = fromDoc.dntstav.get(0);
+                String dntstav = fromDoc.dntstav.getFirst();
                 Assert.assertTrue(dntstav.equals("PA"));
             }
             

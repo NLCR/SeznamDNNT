@@ -239,7 +239,7 @@ public class XMLImporterHeureka extends AbstractXMLImport {
 
                     return match_1(doc, nazev, "", parts.length > 1 ? parts[1] : "", match1) || match_2(doc, nazev, "", nakladatel, match21, match22);
                 }));
-                return new ImportResult(foundItems, item, eanItems.get(0).getString("identifier"));
+                return new ImportResult(foundItems, item, eanItems.getFirst().getString("identifier"));
             } else {
                 return new ImportResult(new ArrayList<>(), item, null);
             }
@@ -263,7 +263,7 @@ public class XMLImporterHeureka extends AbstractXMLImport {
             List<String> eanItems =  super.findCatalogItem(item, solrClient,  query,"ean", itemsToSkip, doc-> {
                 return true;
             });
-            return new ImportResult(eanItems,item, eanItems.size() > 0 ? eanItems.get(0) : null);
+            return new ImportResult(eanItems,item, eanItems.size() > 0 ? eanItems.getFirst() : null);
 
         } catch (SolrServerException | IOException ex) {
             getLogger().log(Level.SEVERE, null, ex);
@@ -293,7 +293,7 @@ public class XMLImporterHeureka extends AbstractXMLImport {
         distri.doImport(null, false, new LinkedHashSet<>());
 
         XMLImportDesc importDesc = distri.getImportDesc();
-        System.out.println(importDesc.toString());
+        IO.println(importDesc.toString());
 
     }
 }

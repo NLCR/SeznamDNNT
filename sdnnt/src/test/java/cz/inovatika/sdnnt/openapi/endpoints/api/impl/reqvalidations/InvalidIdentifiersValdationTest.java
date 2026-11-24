@@ -139,7 +139,7 @@ public class InvalidIdentifiersValdationTest {
 
         List<Detail> errorDetails = val.getErrorDetails("NZN");
         for (Detail detail : errorDetails) {
-            System.out.println(detail);
+            IO.println(detail);
         }
         
     }
@@ -208,7 +208,7 @@ public class InvalidIdentifiersValdationTest {
 
         List<Detail> errorDetails = val.getErrorDetails("NZN");
         for (Detail detail : errorDetails) {
-            System.out.println(detail);
+            IO.println(detail);
         }
 
     }
@@ -269,7 +269,7 @@ public class InvalidIdentifiersValdationTest {
         
         Assert.assertFalse(validated);
 
-        System.out.println(val.getErrorMessage());
+        IO.println(val.getErrorMessage());
         Assert.assertEquals("The following identifiers [oai:aleph-nkp.cz:SKC01-000392836] have an incorrect format. Expecting a book or a serial (BK, SE).", val.getErrorMessage());
         List<String> invalidIdents = val.getInvalidIdentifiers();
        List<String> validIdentifiers = val.getValidIdentifiers(identifiers);
@@ -279,14 +279,14 @@ public class InvalidIdentifiersValdationTest {
         
         List<Detail> errorDetails = val.getErrorDetails("NZN");
         for (Detail detail : errorDetails) {
-            System.out.println(detail);
+            IO.println(detail);
         }
 
     }
 
     private MarcRecord mockMarcRecord(DNNTRequestApiServiceValidation val, String id, Consumer<MarcRecord> consumer)
             throws JsonProcessingException, JsonMappingException, IOException, SolrServerException {
-        MarcRecord marcRecord = MarcRecord.fromSolrDoc(prepareResultList(id.replaceAll("\\:","_")).get(0));
+        MarcRecord marcRecord = MarcRecord.fromSolrDoc(prepareResultList(id.replaceAll("\\:","_")).getFirst());
         
         consumer.accept(marcRecord);
 

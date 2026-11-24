@@ -354,8 +354,7 @@ public class GranularityField extends LinkitemField {
     private static String stav(JSONObject object,  String key) {
         if (object.has(key)) {
             Object stav = object.get(key);
-            if (stav instanceof JSONArray) {
-                JSONArray jsonArray = (JSONArray)stav;
+            if (stav instanceof JSONArray jsonArray) {
                 if (jsonArray.length() > 0 )  return jsonArray.getString(0);
             } else {
                 return stav.toString();

@@ -81,8 +81,7 @@ public abstract class AbstractXMLImport implements LoggerAware {
         StringBuilder valueBuilder = new StringBuilder();
         Arrays.stream(objs).forEach(obj-> {
             if (obj != null) {
-                if (obj instanceof  JSONArray) {
-                    JSONArray arr = (JSONArray) obj;
+                if (obj instanceof  JSONArray arr) {
                     for (int i = 0; i < arr.length(); i++) {
                         String str = arr.getString(i);
                         valueBuilder.append(str);
@@ -102,7 +101,7 @@ public abstract class AbstractXMLImport implements LoggerAware {
                 .addFilterQuery("controlled_date:[NOW/DAY-" + days + "DAYS TO NOW]").addFilterQuery("controlled:true");
         SolrDocumentList docs = solr.query("imports_documents", q).getResults();
         if (docs.getNumFound() > 0) {
-            return docs.get(0);
+            return docs.getFirst();
         }
         return null;
     }
@@ -233,7 +232,7 @@ public abstract class AbstractXMLImport implements LoggerAware {
                     .setFields(ImporterUtils.IMPORT_LASTID_KEY).setSort("indextime", SolrQuery.ORDER.desc);
             SolrDocumentList docs = solrClient.query("imports", q).getResults();
             if (docs.getNumFound() > 0) {
-                last = Integer.parseInt((String) docs.get(0).getFirstValue("last_id")) + 1;
+                last = Integer.parseInt((String) docs.getFirst().getFirstValue("last_id")) + 1;
             }
             return last;
         } catch (NumberFormatException | SolrServerException | IOException e) {

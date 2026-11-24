@@ -35,22 +35,22 @@ public class DuplicateUtilsTest {
     @Test 
     public void testFollowersIOP() throws IOException, SolrServerException {
         MarcRecordDependencyStore depStore = new MarcRecordDependencyStore();
-        MarcRecord origin = MarcRecord.fromSolrDoc(prepareResultList("oai:aleph-nkp.cz:SKC01-000392643".replaceAll("\\:","_")).get(0));
-        MarcRecord follower = MarcRecord.fromSolrDoc(prepareResultList("oai:aleph-nkp.cz:SKC01-002778029".replaceAll("\\:","_")).get(0));
+        MarcRecord origin = MarcRecord.fromSolrDoc(prepareResultList("oai:aleph-nkp.cz:SKC01-000392643".replaceAll("\\:","_")).getFirst());
+        MarcRecord follower = MarcRecord.fromSolrDoc(prepareResultList("oai:aleph-nkp.cz:SKC01-002778029".replaceAll("\\:","_")).getFirst());
         
         DuplicateUtils.moveProperties(depStore, origin, Arrays.asList(follower), null);
         
         Assert.assertTrue(origin.idEuipo != null);
         Assert.assertTrue(origin.idEuipo.size() == 1);
-        Assert.assertTrue(origin.idEuipo.get(0).equals("euipo:0a715715-30eb-474a-a02b-3b6a0f6bd840"));
+        Assert.assertTrue(origin.idEuipo.getFirst().equals("euipo:0a715715-30eb-474a-a02b-3b6a0f6bd840"));
         
         Assert.assertTrue(origin.idEuipoExport != null);
         Assert.assertTrue(origin.idEuipoExport.size() == 1);
-        Assert.assertTrue(origin.idEuipoExport.get(0).equals("inital-bk"));
+        Assert.assertTrue(origin.idEuipoExport.getFirst().equals("inital-bk"));
         
         Assert.assertTrue(origin.exportsFacets != null);
         Assert.assertTrue(origin.exportsFacets.size() == 1);
-        Assert.assertTrue(origin.exportsFacets.get(0).equals("euipo"));
+        Assert.assertTrue(origin.exportsFacets.getFirst().equals("euipo"));
 
         //===============================
 
@@ -66,7 +66,7 @@ public class DuplicateUtilsTest {
 
         Assert.assertTrue(follower.exportsFacets != null);
         Assert.assertTrue(follower.exportsFacets.size() == 1);
-        Assert.assertTrue(follower.exportsFacets.get(0).equals("euipo"));
+        Assert.assertTrue(follower.exportsFacets.getFirst().equals("euipo"));
         
     }
 
@@ -75,8 +75,8 @@ public class DuplicateUtilsTest {
     public void testFollowersIOP2() throws IOException, SolrServerException {
         MarcRecordDependencyStore depStore = new MarcRecordDependencyStore();
 
-        MarcRecord origin = MarcRecord.fromSolrDoc(prepareResultList("oai:aleph-nkp.cz:SKC01-000813372".replaceAll("\\:","_")).get(0));
-        MarcRecord follower = MarcRecord.fromSolrDoc(prepareResultList("oai:aleph-nkp.cz:SKC01-002778029".replaceAll("\\:","_")).get(0));
+        MarcRecord origin = MarcRecord.fromSolrDoc(prepareResultList("oai:aleph-nkp.cz:SKC01-000813372".replaceAll("\\:","_")).getFirst());
+        MarcRecord follower = MarcRecord.fromSolrDoc(prepareResultList("oai:aleph-nkp.cz:SKC01-002778029".replaceAll("\\:","_")).getFirst());
         
         
         DuplicateUtils.moveProperties(depStore, origin, Arrays.asList(follower), null);
@@ -97,10 +97,10 @@ public class DuplicateUtilsTest {
         MarcRecordDependencyStore depStore = new MarcRecordDependencyStore();
 
         // NPA stav
-        MarcRecord origin = MarcRecord.fromSolrDoc(prepareResultList("oai:aleph-nkp.cz:SKC01-000813372".replaceAll("\\:","_")).get(0));
+        MarcRecord origin = MarcRecord.fromSolrDoc(prepareResultList("oai:aleph-nkp.cz:SKC01-000813372".replaceAll("\\:","_")).getFirst());
 
         // Naslednik je N ale bude NPA
-        MarcRecord follower = MarcRecord.fromSolrDoc(prepareResultList("oai:aleph-nkp.cz:SKC01-002778029".replaceAll("\\:","_")).get(0));
+        MarcRecord follower = MarcRecord.fromSolrDoc(prepareResultList("oai:aleph-nkp.cz:SKC01-002778029".replaceAll("\\:","_")).getFirst());
         follower.dntstav = Arrays.asList(PublicItemState.N.name());
         
         DuplicateUtils.moveProperties(depStore, origin, Arrays.asList(follower), null);
@@ -121,10 +121,10 @@ public class DuplicateUtilsTest {
         MarcRecordDependencyStore depStore = new MarcRecordDependencyStore();
         
         // NPA 
-        MarcRecord origin = MarcRecord.fromSolrDoc(prepareResultList("oai:aleph-nkp.cz:SKC01-000813372".replaceAll("\\:","_")).get(0));
+        MarcRecord origin = MarcRecord.fromSolrDoc(prepareResultList("oai:aleph-nkp.cz:SKC01-000813372".replaceAll("\\:","_")).getFirst());
         
         // mimo seznam 
-        MarcRecord follower = MarcRecord.fromSolrDoc(prepareResultList("oai:aleph-nkp.cz:SKC01-002778029".replaceAll("\\:","_")).get(0));
+        MarcRecord follower = MarcRecord.fromSolrDoc(prepareResultList("oai:aleph-nkp.cz:SKC01-002778029".replaceAll("\\:","_")).getFirst());
         follower.dntstav = null;
         follower.kuratorstav = null;
         follower.historie_kurator_stavu=new JSONArray();
@@ -146,15 +146,15 @@ public class DuplicateUtilsTest {
     public void testFollowersIOP5() throws IOException, SolrServerException {
         MarcRecordDependencyStore depStore = new MarcRecordDependencyStore();
         
-        MarcRecord origin1 = MarcRecord.fromSolrDoc(prepareResultList("oai:aleph-nkp.cz:SKC01-000392643".replaceAll("\\:","_")).get(0));
+        MarcRecord origin1 = MarcRecord.fromSolrDoc(prepareResultList("oai:aleph-nkp.cz:SKC01-000392643".replaceAll("\\:","_")).getFirst());
         origin1.idEuipo = new ArrayList<>(Arrays.asList("origin1"));
-        MarcRecord origin2 = MarcRecord.fromSolrDoc(prepareResultList("oai:aleph-nkp.cz:SKC01-000813372".replaceAll("\\:","_")).get(0));
+        MarcRecord origin2 = MarcRecord.fromSolrDoc(prepareResultList("oai:aleph-nkp.cz:SKC01-000813372".replaceAll("\\:","_")).getFirst());
         origin2.idEuipo = new ArrayList<>(Arrays.asList("origin2"));
 
-        MarcRecord follower1 = MarcRecord.fromSolrDoc(prepareResultList("oai:aleph-nkp.cz:SKC01-002778029".replaceAll("\\:","_")).get(0));
+        MarcRecord follower1 = MarcRecord.fromSolrDoc(prepareResultList("oai:aleph-nkp.cz:SKC01-002778029".replaceAll("\\:","_")).getFirst());
         follower1.idEuipo = new ArrayList<>(Arrays.asList("oneFollower"));
 
-        MarcRecord follower2 = MarcRecord.fromSolrDoc(prepareResultList("oai:aleph-nkp.cz:SKC01-002778029".replaceAll("\\:","_")).get(0));
+        MarcRecord follower2 = MarcRecord.fromSolrDoc(prepareResultList("oai:aleph-nkp.cz:SKC01-002778029".replaceAll("\\:","_")).getFirst());
         follower2.idEuipo = new ArrayList<>(Arrays.asList("oneFollower"));
 
         depStore.addMarcRecord(origin1); depStore.addMarcRecord(origin2);
@@ -172,12 +172,12 @@ public class DuplicateUtilsTest {
     public void testFollowers() throws IOException, SolrServerException {
         MarcRecordDependencyStore depStore = new MarcRecordDependencyStore();
 
-        MarcRecord marcRecord = MarcRecord.fromSolrDoc(prepareResultList("oai:aleph-nkp.cz:DNT01-000102092".replaceAll("\\:","_")).get(0));
+        MarcRecord marcRecord = MarcRecord.fromSolrDoc(prepareResultList("oai:aleph-nkp.cz:DNT01-000102092".replaceAll("\\:","_")).getFirst());
 
         Assert.assertNotNull(marcRecord.datum_stavu);
         Assert.assertNotNull(marcRecord.dntstav);
         
-        MarcRecord follower = MarcRecord.fromDocDep(prepareResultList("oai:aleph-nkp.cz:SKC01-000995692".replaceAll("\\:","_")).get(0));
+        MarcRecord follower = MarcRecord.fromDocDep(prepareResultList("oai:aleph-nkp.cz:SKC01-000995692".replaceAll("\\:","_")).getFirst());
         DuplicateUtils.moveProperties(depStore, marcRecord, Arrays.asList(follower), null);
         
         Assert.assertNotNull(follower.dntstav);
@@ -196,8 +196,8 @@ public class DuplicateUtilsTest {
 
     @Test
     public void testZadost() throws JsonMappingException, JsonProcessingException, IOException {
-        MarcRecord marcRecord = MarcRecord.fromSolrDoc(prepareResultList("oai:aleph-nkp.cz:DNT01-000102092".replaceAll("\\:","_")).get(0));
-        MarcRecord follower = MarcRecord.fromDocDep(prepareResultList("oai:aleph-nkp.cz:SKC01-000995692".replaceAll("\\:","_")).get(0));
+        MarcRecord marcRecord = MarcRecord.fromSolrDoc(prepareResultList("oai:aleph-nkp.cz:DNT01-000102092".replaceAll("\\:","_")).getFirst());
+        MarcRecord follower = MarcRecord.fromDocDep(prepareResultList("oai:aleph-nkp.cz:SKC01-000995692".replaceAll("\\:","_")).getFirst());
 
         InputStream zadostStream = MarcModelTests.class.getResourceAsStream("zadost_dx_change.json");
         String string = IOUtils.toString(zadostStream, "UTF-8");
@@ -227,7 +227,7 @@ public class DuplicateUtilsTest {
     
     @Test
     public void testZadost_emptyIdentifiers_Processed() throws JsonMappingException, JsonProcessingException, IOException {
-        MarcRecord marcRecord = MarcRecord.fromSolrDoc(prepareResultList("oai:aleph-nkp.cz:DNT01-000102092".replaceAll("\\:","_")).get(0));
+        MarcRecord marcRecord = MarcRecord.fromSolrDoc(prepareResultList("oai:aleph-nkp.cz:DNT01-000102092".replaceAll("\\:","_")).getFirst());
         InputStream zadostStream = MarcModelTests.class.getResourceAsStream("zadost_dx_change.json");
         String string = IOUtils.toString(zadostStream, "UTF-8");
         Zadost zadost = Zadost.fromJSON(string);
@@ -240,7 +240,7 @@ public class DuplicateUtilsTest {
     
     @Test
     public void test() throws JsonMappingException, JsonProcessingException, IOException {
-        MarcRecord marcRecord = MarcRecord.fromSolrDoc(prepareResultList("oai:aleph-nkp.cz:DNT01-000102092".replaceAll("\\:","_")).get(0));
+        MarcRecord marcRecord = MarcRecord.fromSolrDoc(prepareResultList("oai:aleph-nkp.cz:DNT01-000102092".replaceAll("\\:","_")).getFirst());
         marcRecord.setLicense("dnnto");
         Assert.assertFalse(DuplicateSKCUtils.matchLicenseAndState(marcRecord, null, null));
         Assert.assertTrue(DuplicateSKCUtils.matchLicenseAndState(marcRecord, "A", "dnnto"));

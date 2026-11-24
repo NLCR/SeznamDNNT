@@ -7,7 +7,7 @@ public class DetectYear {
     private DetectYear() {}
     
     public static enum Bound {
-        UP, DOWN;
+        UP, DOWN
     }
     
     public static int detectYear(String minYear, Bound bound) {

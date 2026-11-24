@@ -217,11 +217,11 @@ public class UserControlerImpl  extends AbstractUserController implements Applic
             QueryResponse usersResponse = solr.query("users", query);
             List<User> users = usersResponse.getResults().stream().map(User::fromSolrDocument).map(UsersUtils::toTOObject).collect(Collectors.toList());
             //List<User> users = solr.query("users", query).getBeans(User.class);
-            if (matchingUsername != null) users.add(0, matchingUsername);
+            if (matchingUsername != null) users.addFirst(matchingUsername);
             if (users.isEmpty()) {
                 throw new UserControlerException("Cannot find user");
             } else {
-                User user = users.get(0);
+                User user = users.getFirst();
                 if (user.getEmail() != null) {
 
                     // generate token and store expiration
@@ -284,7 +284,7 @@ public class UserControlerImpl  extends AbstractUserController implements Applic
             if (users.isEmpty()) {
                 throw new UserControlerInvalidPwdTokenException("invalid token");
             } else {
-                User user = users.get(0);
+                User user = users.getFirst();
                 if (user.getResetPwdExpiration().after(new Date())) {
                     user.setPwd(DigestUtils.sha256Hex(pwd));
                     user.setResetPwdToken( null );

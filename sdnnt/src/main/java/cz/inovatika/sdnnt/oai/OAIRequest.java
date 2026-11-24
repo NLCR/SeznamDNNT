@@ -102,8 +102,9 @@ public static String SDNNT_PREFIX_IDENTIFIER = "sdnnt.nkp.cz";
       JSONObject set = sets.getJSONObject((String) spec);
       xml += "<set><setSpec>"+((StringUtils.isAnyString(spec.toString()) ?  spec.toString():"none")) +"</setSpec><setName>"+set.getString("name")+"</setName></set>\n";
     }
-    xml += "</ListSets>\n"
-           + "</OAI-PMH>";
+    xml += """
+           </ListSets>
+           </OAI-PMH>""";
     return xml;
   }
 
@@ -207,7 +208,7 @@ public static String SDNNT_PREFIX_IDENTIFIER = "sdnnt.nkp.cz";
 
           MarcRecord mr = MarcRecord.fromDocDep(doc);
           Date datestamp = (Date) doc.getFirstValue(SORT_FIELD);
-          boolean deletedStatus = mr.dntstav != null && mr.dntstav.size() > 0 && mr.dntstav.get(0).equals(PublicItemState.D.name());
+          boolean deletedStatus = mr.dntstav != null && mr.dntstav.size() > 0 && mr.dntstav.getFirst().equals(PublicItemState.D.name());
           ret.append("<record>");
           if (deletedStatus) {
               ret.append("<header status=\"deleted\">");
@@ -233,7 +234,7 @@ public static String SDNNT_PREFIX_IDENTIFIER = "sdnnt.nkp.cz";
         }
         solr.close();
         if (docs.size() == rows) {
-          Date last = (Date) docs.get(docs.size() - 1).getFieldValue(SORT_FIELD);
+          //Date last = (Date) docs.getLast().getFieldValue(SORT_FIELD);
 
           ret.append("<resumptionToken completeListSize=\"" + docs.getNumFound() + "\">")
                   //.append(DateTimeFormatter.ofPattern("yyyyMMddHHmmss.SSS").withZone(ZoneId.systemDefault()).format(last.toInstant()))
@@ -316,7 +317,7 @@ public static String getRecord(HttpServletRequest req) {
 
           MarcRecord mr = MarcRecord.fromDocDep(doc);
 
-          boolean deletedStatus = mr.dntstav != null && mr.dntstav.get(0).equals(PublicItemState.D.name());
+          boolean deletedStatus = mr.dntstav != null && mr.dntstav.getFirst().equals(PublicItemState.D.name());
           ret.append("<record>");
           if (deletedStatus) {
               ret.append("<header status=\"deleted\">");

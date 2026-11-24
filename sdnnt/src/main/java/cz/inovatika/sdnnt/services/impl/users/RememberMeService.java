@@ -50,7 +50,7 @@ public class RememberMeService {
                 clearCookie(request, response);
                 return null;
             }
-            SolrDocument document = result.getResults().get(0);
+            SolrDocument document = result.getResults().getFirst();
             Date expiration = (Date) document.getFieldValue(TOKEN_EXPIRATION_FIELD);
             if (expiration == null || !expiration.after(new Date())) {
                 revoke((String) document.getFieldValue(User.USERNAME_KEY));
@@ -73,7 +73,7 @@ public class RememberMeService {
                 SolrQuery query = new SolrQuery(TOKEN_HASH_FIELD + ":\"" + hash(token) + "\"").setRows(1);
                 QueryResponse result = solr.query(DataCollections.users.name(), query);
                 if (!result.getResults().isEmpty()) {
-                    revoke((String) result.getResults().get(0).getFieldValue(User.USERNAME_KEY));
+                    revoke((String) result.getResults().getFirst().getFieldValue(User.USERNAME_KEY));
                 }
             }
         }

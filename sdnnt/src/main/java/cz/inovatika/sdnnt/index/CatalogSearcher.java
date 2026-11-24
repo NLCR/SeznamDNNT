@@ -452,16 +452,16 @@ public class CatalogSearcher {
         if (qlist == null || qlist.size() == 0) {
             q = "*";
         } else {
-            q = QueryUtils.query(qlist.get(0), QueryUtils.IDENTIFIER_PREFIX, "fullText_exact");
+            q = QueryUtils.query(qlist.getFirst(), QueryUtils.IDENTIFIER_PREFIX, "fullText_exact");
         }
         Options opts = Options.getInstance();
         int rows = opts.getClientConf().getInt("rows");
         if (req.containsKey("rows")) {
-            rows = Integer.parseInt(req.get("rows").get(0));
+            rows = Integer.parseInt(req.get("rows").getFirst());
         }
         int start = 0;
         if (req.containsKey("page")) {
-            start = Integer.parseInt(req.get("page").get(0)) * rows;
+            start = Integer.parseInt(req.get("page").getFirst()) * rows;
         }
         SolrQuery query = new SolrQuery(q)
                 .setRows(rows)
@@ -492,7 +492,7 @@ public class CatalogSearcher {
         }
 
         if (req.containsKey("sort")) {
-            String sort = req.get("sort").get(0);
+            String sort = req.get("sort").getFirst();
             if (sort.startsWith("date1")) {
                 String dir = sort.split(" ")[1];
                 query.addSort("date1_int", SolrQuery.ORDER.valueOf(dir));
@@ -510,7 +510,7 @@ public class CatalogSearcher {
             String field = (String) o;
             if (req.containsKey(field)) {
                 if (field.equals("rokvydani")) {
-                    String  rokVydani = req.get(field).get(0);
+                    String  rokVydani = req.get(field).getFirst();
                     String[] limits = rokVydani.split(",");
                     if(limits.length >= 2) {
                         String lowerUI = limits[0];
@@ -525,7 +525,7 @@ public class CatalogSearcher {
                 } else {
                     List<String> vals = req.get(field);
                     if (vals.size() == 1) {
-                        query.addFilterQuery(field + ":\"" + vals.get(0) + "\"");
+                        query.addFilterQuery(field + ":\"" + vals.getFirst() + "\"");
                     } else if (vals.size() > 1){
                         String orCondition =  vals.stream().map(it-> { return '"'+it+'"'; }).collect(Collectors.joining(" OR "));
                         query.addFilterQuery(field + ":(" + orCondition + ")");
@@ -572,7 +572,7 @@ public class CatalogSearcher {
         
         // catalog - in_list; outside_list; all
         if (user != null && user.getRole() != null && !user.getRole().equals("user")) {
-            String catalog =  req.containsKey("catalog")  ? req.get("catalog").get(0) : "in_list";
+            String catalog =  req.containsKey("catalog")  ? req.get("catalog").getFirst() : "in_list";
             // in list - musi mit stav
             if (catalog.equals("in_list")) {
                 query.addFilterQuery("dntstav:*");
@@ -597,7 +597,7 @@ public class CatalogSearcher {
         // Notification filter
         if (user != null && req.containsKey("notificationFilter")) {
             try {
-                String nFilter = req.get("notificationFilter").get(0);
+                String nFilter = req.get("notificationFilter").getFirst();
                 if (nFilter.equals("simple")) {
                     // should be in service
                     query.addFilterQuery("{!join fromIndex=notifications from=identifier to=identifier} user:" + user.getUsername());

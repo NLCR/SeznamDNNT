@@ -670,10 +670,10 @@ public class ISO693Converter {
         
         String iso6932Code = "cze-";
         String iso6933Code = converter.convertToISO6933(iso6932Code);
-        System.out.println("ISO 693-2 to ISO 693-3: " + iso6932Code + " -> " + iso6933Code);
+        IO.println("ISO 693-2 to ISO 693-3: " + iso6932Code + " -> " + iso6933Code);
 
         String iso6933Code2 = "deu";
         String iso6932Code2 = converter.convertToISO6932(iso6933Code2);
-        System.out.println("ISO 693-3 to ISO 693-2: " + iso6933Code2 + " -> " + iso6932Code2);
+        IO.println("ISO 693-3 to ISO 693-2: " + iso6933Code2 + " -> " + iso6932Code2);
     }
 }

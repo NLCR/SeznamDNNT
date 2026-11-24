@@ -15,14 +15,11 @@ public class NotificationFactory {
             Object fieldValue = solrDoc.getFieldValue(AbstractNotification.TYPE_KEY);
             if (fieldValue != null) {
                 TYPE vv = AbstractNotification.TYPE.find(fieldValue.toString());
-                switch (vv) {
-                case rule:
-                    return RuleNotification.fromSolrDoc(solrDoc);
-                case simple:
-                    return SimpleNotification.fromSolrDoc(solrDoc);
-                default:
-                    return SimpleNotification.fromSolrDoc(solrDoc);
-                }
+                return switch (vv) {
+                case rule -> RuleNotification.fromSolrDoc(solrDoc);
+                case simple -> SimpleNotification.fromSolrDoc(solrDoc);
+                default -> SimpleNotification.fromSolrDoc(solrDoc);
+                };
 
             } else
                 return SimpleNotification.fromSolrDoc(solrDoc);
@@ -38,14 +35,11 @@ public class NotificationFactory {
         if (object.has(AbstractNotification.TYPE_KEY)) {
             String type = object.getString(AbstractNotification.TYPE_KEY);
             TYPE vv = AbstractNotification.TYPE.find(type);
-            switch (vv) {
-            case rule:
-                return RuleNotification.fromJSON(object);
-            case simple:
-                return SimpleNotification.fromJSON(object);
-            default:
-                return SimpleNotification.fromJSON(object);
-            }
+            return switch (vv) {
+            case rule -> RuleNotification.fromJSON(object);
+            case simple -> SimpleNotification.fromJSON(object);
+            default -> SimpleNotification.fromJSON(object);
+            };
         } else {
             return SimpleNotification.fromJSON(object);
         }

@@ -83,8 +83,8 @@ public class NotificationQueueServiceImplITTest {
                 Assert.assertEquals("test@testovic.cz", recipient.getLeft());
                 Assert.assertEquals("Test User", recipient.getRight());
                 Assert.assertEquals(1, documents.size());
-                Assert.assertEquals("oai:aleph-nkp.cz:DNT01-000057932", documents.get(0).get("identifier"));
-                Assert.assertEquals("dnnto", documents.get(0).get("license"));
+                Assert.assertEquals("oai:aleph-nkp.cz:DNT01-000057932", documents.getFirst().get("identifier"));
+                Assert.assertEquals("dnnto", documents.getFirst().get("license"));
                 return null;
             }
         }).once();
@@ -127,7 +127,7 @@ public class NotificationQueueServiceImplITTest {
 
                 Assert.assertEquals("from@testovic.cz", from.getLeft());
                 Assert.assertEquals(1, recipients.size());
-                Assert.assertEquals("kurator@testovic.cz", recipients.get(0).getLeft());
+                Assert.assertEquals("kurator@testovic.cz", recipients.getFirst().getLeft());
                 Assert.assertEquals("SKCJoin test", subject);
                 Assert.assertTrue(text.contains("Pocet zaznamu: 2"));
                 Assert.assertTrue(text.contains("oai:aleph-nkp.cz:DNT01-000000001"));
@@ -184,8 +184,8 @@ public class NotificationQueueServiceImplITTest {
             public Object answer() {
                 List<Pair<String, String>> recipients = (List<Pair<String, String>>) EasyMock.getCurrentArguments()[1];
                 Assert.assertEquals(2, recipients.size());
-                Assert.assertEquals("kurator@testovic.cz", recipients.get(0).getLeft());
-                Assert.assertEquals("Karel Kurator", recipients.get(0).getRight());
+                Assert.assertEquals("kurator@testovic.cz", recipients.getFirst().getLeft());
+                Assert.assertEquals("Karel Kurator", recipients.getFirst().getRight());
                 Assert.assertEquals("main@testovic.cz", recipients.get(1).getLeft());
                 Assert.assertEquals("Marta Kuratorova", recipients.get(1).getRight());
                 return null;

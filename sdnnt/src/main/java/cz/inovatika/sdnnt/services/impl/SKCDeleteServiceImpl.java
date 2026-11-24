@@ -98,7 +98,7 @@ public class SKCDeleteServiceImpl extends AbstractCheckDeleteService implements 
                        .setStart(0);
                    SolrDocumentList docs = solrClient.query(DataCollections.catalog.name(), query).getResults();
                    if (docs.getNumFound()  == 1) {
-                       SolrDocument solrDocument = docs.get(0);
+                       SolrDocument solrDocument = docs.getFirst();
                        MarcRecord fromIndex = MarcRecord.fromSolrDoc(solrDocument);
                        Pair<Case,List<String>> followers = DuplicateSKCUtils.findSKCFollowers(solrClient, fromIndex);
                        if (!retvals.containsKey(followers.getKey())) {
@@ -125,7 +125,7 @@ public class SKCDeleteServiceImpl extends AbstractCheckDeleteService implements 
                    .setStart(0);
                SolrDocumentList docs = solrClient.query(DataCollections.catalog.name(), query).getResults();
                if (docs.getNumFound()  == 1) {
-                   list.add(docs.get(0).getFieldValue(MarcRecordFields.IDENTIFIER_FIELD).toString());
+                   list.add(docs.getFirst().getFieldValue(MarcRecordFields.IDENTIFIER_FIELD).toString());
                }
            }
         }

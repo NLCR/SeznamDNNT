@@ -280,7 +280,7 @@ public class DuplicateUtils {
                 PublicItemState.NL.name()
         );
         if (publicState != null && publicState.size() > 0) {
-            return mergeStates.contains(publicState.get(0));
+            return mergeStates.contains(publicState.getFirst());
         }
         return false;
     }
@@ -496,7 +496,7 @@ public class DuplicateUtils {
                 List<SubField> aList = oDField.getSubFields().get("a");
                 List<SubField> xList = oDField.getSubFields().get("x");
                 for (SubField xSubField : xList) {
-                    combinations.add(aList.get(0).getValue()+xSubField.getValue());
+                    combinations.add(aList.getFirst().getValue()+xSubField.getValue());
                 }
             }
         }
@@ -533,7 +533,7 @@ public class DuplicateUtils {
                                    } else {
                                        idQuery.addFilterQuery("NOT setSpec:\"DNT-ALL\"");
                                    }
-                                   idQuery.addFilterQuery("fmt:SE OR fmt:BK").setRows(1000);;
+                                   idQuery.addFilterQuery("fmt:SE OR fmt:BK").setRows(1000);
                                    LOGGER.info("Query: "+idQuery);
                                    SolrDocumentList results = solrClient.query(DataCollections.catalog.name(), idQuery).getResults();
                                    

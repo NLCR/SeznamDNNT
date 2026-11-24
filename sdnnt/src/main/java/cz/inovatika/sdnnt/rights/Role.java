@@ -8,5 +8,5 @@ public enum Role {
     user,
     knihovna,
     kurator,
-    mainKurator;
+    mainKurator
 }

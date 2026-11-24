@@ -283,7 +283,7 @@ public class ZahorikUtils {
     public static void main(String[] args) {
         Integer[] array = new Integer[] {2007,2008};
         Optional<Integer> minimum = Arrays.asList(array).stream().max(Integer::compareTo);
-        System.out.println(minimum);
+        IO.println(minimum);
     }
     
 }

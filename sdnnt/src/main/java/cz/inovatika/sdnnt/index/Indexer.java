@@ -113,7 +113,7 @@ public class Indexer {
                     } else {
 
                         boolean deletedDocument = false;
-                        SolrDocument solrDocument = existingDocs.get(0);
+                        SolrDocument solrDocument = existingDocs.getFirst();
                         if (solrDocument.containsKey(MarcRecordFields.DNTSTAV_FIELD)) {
                             Object state = solrDocument.getFirstValue(MarcRecordFields.DNTSTAV_FIELD);
                             // neni d, je dx ??
@@ -136,10 +136,10 @@ public class Indexer {
                             String rawJSON = (String) harvestingRec.getFieldValue("raw");
 
                             SolrInputDocument historyDoc = new SolrInputDocument();
-                            makeHistoryDoc((String) harvestingRec.getFieldValue("raw"), existingDocs.get(0),
+                            makeHistoryDoc((String) harvestingRec.getFieldValue("raw"), existingDocs.getFirst(),
                                     historyDoc, user, update, ret);
 
-                            SurviveFieldUtils.surviveFields(existingDocs.get(0), harvestingRec);
+                            SurviveFieldUtils.surviveFields(existingDocs.getFirst(), harvestingRec);
                             client.add("catalog", harvestingRec);
                             client.add("history", historyDoc);
 
@@ -229,7 +229,7 @@ public class Indexer {
             List<Pair<String, Date>> comments = sortedHistorySKCCase(historieStavu);
 
             if (!comments.isEmpty()) {
-                Pair<String, Date> last = comments.get(comments.size() - 1);
+                Pair<String, Date> last = comments.getLast();
                 return last.getKey().contains(cs.name());
             }
         }
@@ -368,7 +368,7 @@ public class Indexer {
             Indexer.changeStav(identifier, user);
             Import impNew = Import.fromJSON(newRaw);
             SolrQuery q = new SolrQuery("*").setRows(1).addFilterQuery("id:\"" + impNew.id + "\"");
-            Import impOld = getClient().query("imports", q).getBeans(Import.class).get(0);
+            Import impOld = getClient().query("imports", q).getBeans(Import.class).getFirst();
             new HistoryImpl(getClient()).log(identifier, impOld.toJSONString(), impNew.toJSONString(), user, "import",
                     null);
 
@@ -434,7 +434,7 @@ public class Indexer {
                     Map<String, String> map = new HashMap<>();
                     map.put("nazev", (String) doc.getFirstValue("nazev"));
                     map.put("dntstav",
-                            dntstav.size() == 1 ? (String) new ArrayList<>(dntstav).get(0) : dntstav.toString());
+                            dntstav.size() == 1 ? (String) new ArrayList<>(dntstav).getFirst() : dntstav.toString());
                     map.put("identifier", doc.getFieldValue("identifier").toString());
 
                     // Dotazujeme user
@@ -609,7 +609,7 @@ public class Indexer {
         try (SolrClient solr = new HttpSolrClient.Builder(opts.getString("solr.host", "http://localhost:8983/solr/"))
                 .build()) {
             SolrQuery q = new SolrQuery("*").setRows(1).addFilterQuery("identifier:\"" + id + "\"").setFields("raw");
-            SolrDocument docOld = solr.query("catalog", q).getResults().get(0);
+            SolrDocument docOld = solr.query("catalog", q).getResults().getFirst();
             String oldRaw = (String) docOld.getFirstValue("raw");
 
             new HistoryImpl(getClient()).log(id, oldRaw, newRaw.toString(), user, "catalog", null);
@@ -702,7 +702,7 @@ public class Indexer {
         try {
             SolrClient solr = getClient();
             SolrQuery q = new SolrQuery("*").setRows(1).addFilterQuery("identifier:\"" + id + "\"").setFields("raw");
-            SolrDocument docOld = solr.query("catalog", q).getResults().get(0);
+            SolrDocument docOld = solr.query("catalog", q).getResults().getFirst();
             String oldRaw = (String) docOld.getFirstValue("raw");
 
             // Update record in catalog
@@ -730,13 +730,13 @@ public class Indexer {
         try (SolrClient solr = new HttpSolrClient.Builder(opts.getString("solr.host", "http://localhost:8983/solr/"))
                 .build()) {
             SolrQuery q = new SolrQuery("*").setRows(1).addFilterQuery("identifier:" + id).setFields("marc_035a,raw");
-            SolrDocument docDnt = solr.query("sdnnt", q).getResults().get(0);
+            SolrDocument docDnt = solr.query("sdnnt", q).getResults().getFirst();
             String sysno = (String) docDnt.getFirstValue("marc_035a");
             String jsDnt = (String) docDnt.getFirstValue("raw");
             sysno = sysno.substring(sysno.lastIndexOf(")") + 1);
 
             SolrQuery q2 = new SolrQuery("*").setRows(1).addFilterQuery("controlfield_001:" + sysno).setFields("raw");
-            SolrDocument docCat = solr.query("catalog", q2).getResults().get(0);
+            SolrDocument docCat = solr.query("catalog", q2).getResults().getFirst();
             String jsCat = (String) docCat.getFirstValue("raw");
             ObjectMapper mapper = new ObjectMapper();
             JsonNode source = mapper.readTree(jsCat);
@@ -804,7 +804,7 @@ public class Indexer {
                 ret.put("error", "Record not found in sndt");
                 return ret;
             }
-            SolrDocument docDnt = docs.get(0);
+            SolrDocument docDnt = docs.getFirst();
             String sysno = (String) docDnt.getFirstValue("marc_035a");
             String jsDnt = (String) docDnt.getFirstValue("raw");
             sysno = sysno.substring(sysno.lastIndexOf(")") + 1);
@@ -820,7 +820,7 @@ public class Indexer {
                         .map(d -> (String) d.getFirstValue("identifier")).collect(Collectors.joining()));
                 return ret;
             } else {
-                SolrDocument docCat = docsCat.get(0);
+                SolrDocument docCat = docsCat.getFirst();
                 String jsCat = (String) docCat.getFirstValue("raw");
 
                 // addToHistory(id, jsCat, jsDnt, user, "app");
@@ -1087,7 +1087,7 @@ public class Indexer {
                 ret.put("error", "Record not found in " + sourceCore);
                 return ret;
             }
-            SolrDocument docDnt = docs.get(0);
+            SolrDocument docDnt = docs.getFirst();
             String json = (String) docDnt.getFirstValue("raw");
             MarcRecord mr = MarcRecord.fromRAWJSON(json);
             // mr.fillSolrDoc();

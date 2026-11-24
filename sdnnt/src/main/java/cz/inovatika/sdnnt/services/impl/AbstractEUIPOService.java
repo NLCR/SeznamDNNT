@@ -116,7 +116,7 @@ public class AbstractEUIPOService {
             start = end;
         }
         
-        return !pairs.isEmpty() ?  pairs.get(pairs.size() -1) : null;
+        return !pairs.isEmpty() ?  pairs.getLast() : null;
     }
 
 
@@ -240,11 +240,11 @@ public class AbstractEUIPOService {
     protected List<String> generatePublisher(JSONObject object) {
         List<String> gen1 = extractField(object, "260", "b");
         if (gen1 != null && !gen1.isEmpty()) {
-            return Arrays.asList(gen1.get(0));
+            return Arrays.asList(gen1.getFirst());
         }
         List<String> gen2 = extractField(object, "264", "b");
         if (gen2 != null && !gen2.isEmpty()) {
-            return Arrays.asList(gen2.get(0));
+            return Arrays.asList(gen2.getFirst());
         }
 
         return new ArrayList<>();
@@ -353,7 +353,7 @@ public class AbstractEUIPOService {
                     // isbn
                     List<String> isbn = generateISBN(object);
                     if (isbn != null && !isbn.isEmpty()) {
-                        String isbnText = isbn.get(0);
+                        String isbnText = isbn.getFirst();
                         if (StringUtils.isAnyString(isbnText)) {
                             oneRecordValues.put("ISN", isbn);
                             oneRecordValues.put("ISNType", Arrays.asList("ISBN"));
@@ -382,7 +382,7 @@ public class AbstractEUIPOService {
                     // issn
                     List<String> isbn = generateISSN(object);
                     if (isbn != null && !isbn.isEmpty()) {
-                        String isbnText = isbn.get(0);
+                        String isbnText = isbn.getFirst();
                         if (StringUtils.isAnyString(isbnText)) {
                             oneRecordValues.put("ISN", isbn);
                             oneRecordValues.put("ISNType", Arrays.asList("ISSN"));

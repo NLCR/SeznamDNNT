@@ -25,12 +25,12 @@ public class MarcModelOAIFormatsTests {
         MarcRecord marcRecord = MarcRecord.fromRAWJSON(obj.getString("raw"));
         
         List<DataField> a222 = marcRecord.dataFields.get("222");
-        System.out.println(a222);
+        IO.println(a222);
         
         List<DataField> a245 = marcRecord.dataFields.get("245");
-        System.out.println(a245);
+        IO.println(a245);
         String record = OAIMetadataFormat.dilia.record(marcRecord);
-        System.out.println(record);
+        IO.println(record);
         
     }
     

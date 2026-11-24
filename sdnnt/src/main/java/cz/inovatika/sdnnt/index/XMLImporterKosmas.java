@@ -253,7 +253,7 @@ public class XMLImporterKosmas extends AbstractXMLImport {
                         ||
                         match_2(doc, distribName, "", nakladatel, this.match21, this.match22));
                 }));
-                return new ImportResult(foundItems, item, eanItems.get(0).getString("identifier"));
+                return new ImportResult(foundItems, item, eanItems.getFirst().getString("identifier"));
             } else {
                 return new ImportResult(new ArrayList<>(), item, null);
             }
@@ -277,7 +277,7 @@ public class XMLImporterKosmas extends AbstractXMLImport {
             List<String> eanItems =  findCatalogItem(item, solrClient, query,  "ean", itemsToSkip, doc-> {
                 return true;
             });
-            return new ImportResult(eanItems,item, eanItems.size() > 0 ? eanItems.get(0) : null);
+            return new ImportResult(eanItems,item, eanItems.size() > 0 ? eanItems.getFirst() : null);
         } catch (SolrServerException | IOException ex) {
             getLogger().log(Level.SEVERE, null, ex);
             return new ImportResult(new ArrayList<>(),item, null);

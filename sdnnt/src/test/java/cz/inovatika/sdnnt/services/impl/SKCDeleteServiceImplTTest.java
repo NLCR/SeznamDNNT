@@ -162,10 +162,10 @@ public class SKCDeleteServiceImplTTest {
             SolrDocumentList docs = client.query(DataCollections.catalog.name(), query).getResults();
             Assert.assertTrue(docs.getNumFound() == 1);
             
-            MarcRecord dntdoc = MarcRecord.fromSolrDoc(docs.get(0));
+            MarcRecord dntdoc = MarcRecord.fromSolrDoc(docs.getFirst());
             Assert.assertTrue(dntdoc.followers != null && dntdoc.followers.size() == 1);
-            Assert.assertTrue(dntdoc.dntstav != null && dntdoc.dntstav.get(0).equals("D"));
-            Assert.assertTrue(dntdoc.kuratorstav != null && dntdoc.kuratorstav.get(0).equals("D"));
+            Assert.assertTrue(dntdoc.dntstav != null && dntdoc.dntstav.getFirst().equals("D"));
+            Assert.assertTrue(dntdoc.kuratorstav != null && dntdoc.kuratorstav.getFirst().equals("D"));
             
             query = new SolrQuery("identifier:\"oai:aleph-nkp.cz:SKC01-000995692\"")
                     .setRows(1)
@@ -173,9 +173,9 @@ public class SKCDeleteServiceImplTTest {
 
             docs = client.query(DataCollections.catalog.name(), query).getResults();
             Assert.assertTrue(docs.getNumFound() == 1);
-            MarcRecord skcdoc = MarcRecord.fromSolrDoc(docs.get(0));
+            MarcRecord skcdoc = MarcRecord.fromSolrDoc(docs.getFirst());
             Assert.assertTrue(skcdoc.followers == null || skcdoc.followers.size() == 0);
-            Assert.assertTrue(skcdoc.dntstav.get(0).equals("A"));
+            Assert.assertTrue(skcdoc.dntstav.getFirst().equals("A"));
         }
     }
 
@@ -249,11 +249,11 @@ public class SKCDeleteServiceImplTTest {
             SolrDocumentList docs = client.query(DataCollections.catalog.name(), query).getResults();
             Assert.assertTrue(docs.getNumFound() == 1);
             
-            Assert.assertTrue(docs.get(0).getFieldValues("kuratorstav") != null && docs.get(0).getFieldValues("kuratorstav").size() ==1);
-            Assert.assertTrue(docs.get(0).getFieldValues("kuratorstav").toString().equals("[DX]"));
+            Assert.assertTrue(docs.getFirst().getFieldValues("kuratorstav") != null && docs.getFirst().getFieldValues("kuratorstav").size() ==1);
+            Assert.assertTrue(docs.getFirst().getFieldValues("kuratorstav").toString().equals("[DX]"));
 
-            Assert.assertTrue(docs.get(0).getFieldValues("followers") != null && docs.get(0).getFieldValues("followers").size() ==1);
-            Assert.assertTrue(docs.get(0).getFieldValues("followers").toString().equals("[oai:aleph-nkp.cz:SKC01-000995692]"));
+            Assert.assertTrue(docs.getFirst().getFieldValues("followers") != null && docs.getFirst().getFieldValues("followers").size() ==1);
+            Assert.assertTrue(docs.getFirst().getFieldValues("followers").toString().equals("[oai:aleph-nkp.cz:SKC01-000995692]"));
             
             
             query = new SolrQuery("identifier:\"oai:aleph-nkp.cz:SKC01-000995692\"")
@@ -262,7 +262,7 @@ public class SKCDeleteServiceImplTTest {
 
             docs = client.query(DataCollections.catalog.name(), query).getResults();
             Assert.assertTrue(docs.getNumFound() == 1);
-            Assert.assertTrue(docs.get(0).getFieldValues("kuratorstav") == null);
+            Assert.assertTrue(docs.getFirst().getFieldValues("kuratorstav") == null);
 
             query = new SolrQuery("*")
                     .setRows(2)

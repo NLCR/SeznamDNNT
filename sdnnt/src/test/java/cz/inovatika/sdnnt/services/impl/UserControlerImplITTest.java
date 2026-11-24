@@ -96,9 +96,9 @@ public class UserControlerImplITTest {
         // login
         HttpServletRequest loginRequest = EasyMock.createMock(HttpServletRequest.class);
         HttpSession loginSession = EasyMock.createMock(HttpSession.class);
-        loginRequest(users.get(0), pswd.get(), loginRequest, loginSession);
+        loginRequest(users.getFirst(), pswd.get(), loginRequest, loginSession);
 
-        loginSession.setAttribute("user", users.get(0));
+        loginSession.setAttribute("user", users.getFirst());
         EasyMock.expectLastCall().times(1);
 
 
@@ -123,7 +123,7 @@ public class UserControlerImplITTest {
 
         User login = userControler.login();
 
-        Assert.assertTrue(login.getUsername().equals(users.get(0).getUsername()));
+        Assert.assertTrue(login.getUsername().equals(users.getFirst().getUsername()));
         Assert.assertTrue(login.getPwd() == null);
         Assert.assertTrue(login.getNositel().size() == 2);
     }
@@ -160,8 +160,8 @@ public class UserControlerImplITTest {
         List<User> usersByRole = userControler.findUsersByRole(Role.user);
         Assert.assertTrue(usersByRole.size() == 3);
 
-        usersByRole.get(0).setRole( Role.knihovna.name());
-        userControler.save(usersByRole.get(0));
+        usersByRole.getFirst().setRole( Role.knihovna.name());
+        userControler.save(usersByRole.getFirst());
 
         usersByRole.get(1).setRole(Role.kurator.name());
         userControler.save(usersByRole.get(1));
@@ -207,8 +207,8 @@ public class UserControlerImplITTest {
         List<User> usersByRole = userControler.findUsersByPrefix("test");
         Assert.assertTrue(usersByRole.size() == 3);
 
-        usersByRole.get(0).setRole(Role.knihovna.name());
-        userControler.save(usersByRole.get(0));
+        usersByRole.getFirst().setRole(Role.knihovna.name());
+        userControler.save(usersByRole.getFirst());
 
         usersByRole.get(1).setRole( Role.kurator.name());
         userControler.save(usersByRole.get(1));
@@ -251,19 +251,19 @@ public class UserControlerImplITTest {
         List<User> all = userControler.getAll();
         Assert.assertTrue(all.size() == 3);
 
-        Assert.assertTrue(all.get(0).getUsername().equals("test1"));
+        Assert.assertTrue(all.getFirst().getUsername().equals("test1"));
         Assert.assertTrue(all.get(1).getUsername().equals("test2"));
         Assert.assertTrue(all.get(2).getUsername().equals("test3"));
 
-        Assert.assertTrue(all.get(0).getJmeno().equals("TestJmeno_1"));
+        Assert.assertTrue(all.getFirst().getJmeno().equals("TestJmeno_1"));
         Assert.assertTrue(all.get(1).getJmeno().equals("TestJmeno_2"));
         Assert.assertTrue(all.get(2).getJmeno().equals("TestJmeno_3"));
 
-        Assert.assertTrue(all.get(0).getPrijmeni().equals("TestPrijmeni_1"));
+        Assert.assertTrue(all.getFirst().getPrijmeni().equals("TestPrijmeni_1"));
         Assert.assertTrue(all.get(1).getPrijmeni().equals("TestPrijmeni_2"));
         Assert.assertTrue(all.get(2).getPrijmeni().equals("TestPrijmeni_3"));
 
-        Assert.assertTrue(all.get(0).getPwd() == null);
+        Assert.assertTrue(all.getFirst().getPwd() == null);
         Assert.assertTrue(all.get(1).getPwd() == null);
         Assert.assertTrue(all.get(2).getPwd() == null);
     }
@@ -349,12 +349,12 @@ public class UserControlerImplITTest {
         List<User> den = userControler.findUsersByNotificationInterval(NotificationInterval.den.name());
         Assert.assertTrue(den.size() == 1);
 
-        Assert.assertEquals(den.get(0), u1);
+        Assert.assertEquals(den.getFirst(), u1);
 
         List<User> mesic = userControler.findUsersByNotificationInterval(NotificationInterval.mesic.name());
         Assert.assertTrue(mesic.size() == 1);
 
-        Assert.assertEquals(mesic.get(0), u2);
+        Assert.assertEquals(mesic.getFirst(), u2);
     }
 
 
@@ -400,12 +400,12 @@ public class UserControlerImplITTest {
         List<User> den = userControler.findUsersByNotificationInterval(NotificationInterval.den.name());
         Assert.assertTrue(den.size() == 1);
 
-        Assert.assertEquals(den.get(0), u1);
+        Assert.assertEquals(den.getFirst(), u1);
 
         List<User> mesic = userControler.findUsersByNotificationInterval(NotificationInterval.mesic.name());
         Assert.assertTrue(mesic.size() == 1);
 
-        Assert.assertEquals(mesic.get(0), u2);
+        Assert.assertEquals(mesic.getFirst(), u2);
     }
 
 

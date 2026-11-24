@@ -257,7 +257,7 @@ public class EUIPOImportServiceImpl extends AbstractEUIPOService implements EUIP
                                     SolrInputDocument idoc = new SolrInputDocument();
                                     idoc.setField(IDENTIFIER_FIELD, id);
 
-                                    String generateEUIPOIdent = recordValues.get(id).get("euipo").get(0);
+                                    String generateEUIPOIdent = recordValues.get(id).get("euipo").getFirst();
 
                                     SolrJUtilities.atomicAddDistinct(idoc, generateEUIPOIdent, MarcRecordFields.ID_EUIPO);
                                     /** Must be set manually */
@@ -373,7 +373,7 @@ public class EUIPOImportServiceImpl extends AbstractEUIPOService implements EUIP
 
         XSSFRow newRow = holdingInstitutionSheet.createRow(rowIndex);
 
-        newRow.createCell(SpreadSheetIndexMapper.A).setCellValue(recordValues.get(skcIdent).get("euipo").get(0));
+        newRow.createCell(SpreadSheetIndexMapper.A).setCellValue(recordValues.get(skcIdent).get("euipo").getFirst());
         newRow.createCell(SpreadSheetIndexMapper.B).setCellValue("National Library of the Czech Republic");
         newRow.createCell(SpreadSheetIndexMapper.C).setCellValue("dnnt-podpora@nkp.cz");
         newRow.createCell(SpreadSheetIndexMapper.D).setCellValue("+420221663111");
@@ -386,7 +386,7 @@ public class EUIPOImportServiceImpl extends AbstractEUIPOService implements EUIP
             String skcIdent, int rowIndex) {
         XSSFRow newRow = useOfWorkSheet.createRow(rowIndex);
 
-        newRow.createCell(SpreadSheetIndexMapper.A).setCellValue(recordValues.get(skcIdent).get("euipo").get(0));
+        newRow.createCell(SpreadSheetIndexMapper.A).setCellValue(recordValues.get(skcIdent).get("euipo").getFirst());
         newRow.createCell(SpreadSheetIndexMapper.B).setCellValue("LICENCE");
         newRow.createCell(SpreadSheetIndexMapper.D).setCellValue("CZ");
 
@@ -409,8 +409,8 @@ public class EUIPOImportServiceImpl extends AbstractEUIPOService implements EUIP
             int rowIndex) {
         XSSFRow newRow = recordSheet.createRow(rowIndex);
 
-        newRow.createCell(SpreadSheetIndexMapper.A).setCellValue(recordValues.get(skcIdent).get("Type").get(0));
-        newRow.createCell(SpreadSheetIndexMapper.B).setCellValue(recordValues.get(skcIdent).get("euipo").get(0));
+        newRow.createCell(SpreadSheetIndexMapper.A).setCellValue(recordValues.get(skcIdent).get("Type").getFirst());
+        newRow.createCell(SpreadSheetIndexMapper.B).setCellValue(recordValues.get(skcIdent).get("euipo").getFirst());
         newRow.createCell(SpreadSheetIndexMapper.C).setCellValue("LITERARY");
 
         String title = recordValues.get(skcIdent).get("Title").stream().collect(Collectors.joining(" "));
@@ -436,7 +436,7 @@ public class EUIPOImportServiceImpl extends AbstractEUIPOService implements EUIP
 
         List<String> authors = recordValues.get(skcIdent).get("AuthorPerfomer");
         if (authors.size() > 1) {
-            getLogger().fine(String.format(" Identifier %s, Authors %s", recordValues.get(skcIdent).get("euipo").get(0), authors.toString()));
+            getLogger().fine(String.format(" Identifier %s, Authors %s", recordValues.get(skcIdent).get("euipo").getFirst(), authors.toString()));
         }
         for (int iaddress = 0, idata = 0; idata < authors.size(); iaddress += 2, idata++) {
             int authorPerformerNameIndex = SpreadSheetIndexMapper.F + iaddress;
@@ -452,7 +452,7 @@ public class EUIPOImportServiceImpl extends AbstractEUIPOService implements EUIP
         }
 
         if (recordValues.get(skcIdent).containsKey("Description")) {
-            String desc = recordValues.get(skcIdent).get("Description").get(0);
+            String desc = recordValues.get(skcIdent).get("Description").getFirst();
             if (StringUtils.isAnyString(desc)) {
                 newRow.createCell(SpreadSheetIndexMapper.BP).setCellValue(desc);
             }
@@ -473,7 +473,7 @@ public class EUIPOImportServiceImpl extends AbstractEUIPOService implements EUIP
 
         if (recordValues.get(skcIdent).containsKey("PublisherDate")) {
             newRow.createCell(SpreadSheetIndexMapper.BT)
-                    .setCellValue(recordValues.get(skcIdent).get("PublisherDate").get(0));
+                    .setCellValue(recordValues.get(skcIdent).get("PublisherDate").getFirst());
         }
 
         // TODO: Delete
@@ -487,8 +487,8 @@ public class EUIPOImportServiceImpl extends AbstractEUIPOService implements EUIP
         }
 
         if (recordValues.get(skcIdent).containsKey("ISNType")) {
-            newRow.createCell(SpreadSheetIndexMapper.BV).setCellValue(recordValues.get(skcIdent).get("ISNType").get(0));
-            newRow.createCell(SpreadSheetIndexMapper.BW).setCellValue(recordValues.get(skcIdent).get("ISN").get(0));
+            newRow.createCell(SpreadSheetIndexMapper.BV).setCellValue(recordValues.get(skcIdent).get("ISNType").getFirst());
+            newRow.createCell(SpreadSheetIndexMapper.BW).setCellValue(recordValues.get(skcIdent).get("ISN").getFirst());
         }
     }
 

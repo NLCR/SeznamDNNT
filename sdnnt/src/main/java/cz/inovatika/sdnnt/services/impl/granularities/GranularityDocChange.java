@@ -68,15 +68,14 @@ public abstract class GranularityDocChange {
             if (iIterationObj.has("stav")) {
                 Object jStav = iIterationObj.get("stav");
                 String stav =  null;
-                if (jStav instanceof JSONArray) {
-                    JSONArray jStavArray  = (JSONArray) jStav;
+                if (jStav instanceof JSONArray jStavArray) {
                     if (jStavArray.length() > 0) {
                         stav = jStavArray.getString(0);
                     } else {
                         stav = null;
                     }
-                } else  if(jStav instanceof String) {
-                    stav = (String) jStav;
+                } else  if(jStav instanceof String string) {
+                    stav = string;
                 }
                 // odebiram granularitu ve vsech pripadech 
                 if (stav != null) {
@@ -138,15 +137,14 @@ public abstract class GranularityDocChange {
             
             if (iIterationObj.has("stav")) {
                 Object jStav = iIterationObj.get("stav");
-                if (jStav instanceof JSONArray) {
-                    JSONArray jStavArray  = (JSONArray) jStav;
+                if (jStav instanceof JSONArray jStavArray) {
                     if (jStavArray.length() > 0) {
                         stav = jStavArray.getString(0);
                     } else {
                         stav = null;
                     }
-                } else  if(jStav instanceof String) {
-                    stav = (String) jStav;
+                } else  if(jStav instanceof String s) {
+                    stav = s;
                 }
             }
             
@@ -433,14 +431,14 @@ public abstract class GranularityDocChange {
 
             Set<Integer> collected = filtered.stream().map(Object::hashCode).collect(Collectors.toSet());
             if(collected.size() == 1) {
-                return resolvedList.get(0);
+                return resolvedList.getFirst();
             } else return null;
         } else return null;
     }
 
     private Pair<String, String> onlyOne(List<Pair<String, String>> resolvedList) {
         if (resolvedList.size() == 1) {
-            return resolvedList.get(0);
+            return resolvedList.getFirst();
         } else {
             return null;
         }

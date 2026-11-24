@@ -89,7 +89,7 @@ public class UpdateAlternativeAlephLinksImpl implements UpdateAlternativeAlephLi
                         Object link = resultDoc.getFirstValue("marc_998a");
                         if (ccnbField != null) {
                             if (ccnbMapping.containsKey(ccnbField.toString())) {
-                                String dntIdentifier = ccnbMapping.get(ccnbField.toString()).get(0);
+                                String dntIdentifier = ccnbMapping.get(ccnbField.toString()).getFirst();
                                 ccnbMapping.get(ccnbField.toString()).add(identifier.toString());
                                 linksMapping.put(dntIdentifier, link.toString());
                             }
@@ -102,7 +102,7 @@ public class UpdateAlternativeAlephLinksImpl implements UpdateAlternativeAlephLi
                     ccnbs.subList(startList, endList).stream().forEach(ccnb-> {
                         List<String> idfs = ccnbMapping.get(ccnb);
                         if (idfs != null && !idfs.isEmpty()) {
-                            identifiers.add(idfs.get(0));
+                            identifiers.add(idfs.getFirst());
                         }
                     });
                     this.update(client, identifiers, linksMapping);

@@ -28,14 +28,14 @@ public class DuplicateDNTUtils {
         List<DataField> marc996 = origin.dataFields.get("996");
         List<DataField> marc035 = origin.dataFields.get("035");
         if (marc996 != null &&  !marc996.isEmpty()) {
-            List<SubField> skcIdent = marc996.get(0).subFields.get("a");
+            List<SubField> skcIdent = marc996.getFirst().subFields.get("a");
             if (!skcIdent.isEmpty()) {
-                String marc996a = skcIdent.get(0).getValue().toString();
+                String marc996a = skcIdent.getFirst().getValue().toString();
                 String ident = String.format(DuplicateDNTUtils.IDENTIFIER_PATTERN, marc996a);
                 SolrQuery idQuery = new SolrQuery(String.format("identifier:\"%s\"", ident)).setRows(1);
                 SolrDocumentList results = solrClient.query(DataCollections.catalog.name(), idQuery).getResults();
                 if (results.getNumFound() > 0) {
-                    SolrDocument solrDoc = results.get(0);
+                    SolrDocument solrDoc = results.getFirst();
                     boolean req = false;
                     if (!marc035.isEmpty()) {
                         Object raw = solrDoc.get("raw");
@@ -43,11 +43,11 @@ public class DuplicateDNTUtils {
                         JSONObject controlFields = jsonObject.getJSONObject("controlFields");
                         if (controlFields.has("001")) {
                             String controlField001 = controlFields.getString("001");
-                            if (!checkControl001AndMarc35a(marc035.get(0), controlField001)) {
+                            if (!checkControl001AndMarc35a(marc035.getFirst(), controlField001)) {
                                 req = true;
-                                List<SubField> subFields = marc035.get(0).getSubFields().get("a");
+                                List<SubField> subFields = marc035.getFirst().getSubFields().get("a");
                                 // do zadosti 
-                                DuplicateUtils.LOGGER.warning(String.format("marc_035a and controlField 001 doesnt match (%s, %s, %s)",subFields.get(0).getValue(), controlField001,  skcIdent.get(0).getValue()));
+                                DuplicateUtils.LOGGER.warning(String.format("marc_035a and controlField 001 doesnt match (%s, %s, %s)",subFields.getFirst().getValue(), controlField001,  skcIdent.getFirst().getValue()));
                             }
                         }
                     }
@@ -69,7 +69,7 @@ public class DuplicateDNTUtils {
     private static boolean checkControl001AndMarc35a(DataField dataField, String controlField001) {
         List<SubField> subFields = dataField.getSubFields().get("a");
         if (!subFields.isEmpty()) {
-            String value = subFields.get(0).getValue();
+            String value = subFields.getFirst().getValue();
             if (value.contains(controlField001)) {
                 return true;
             }

@@ -254,8 +254,7 @@ public class MarcRecord {
   static MarcRecord fromIndex( SolrClient client, SolrQuery q) throws SolrServerException, IOException {
     SolrDocumentList dlist = client.query(DataCollections.catalog.name(), q).getResults();
     if (dlist.getNumFound() > 0) {
-      SolrDocument doc = dlist.get(0);;
-      //.get(0);
+      SolrDocument doc = dlist.getFirst();//.get(0);
       MarcRecord mr = fromSolrDoc(doc);
 
       return mr;
@@ -519,7 +518,7 @@ public class MarcRecord {
                 JSONObject gr = masterlinks.getJSONObject(i);
                   xml.append("<marc:subfield code=\"u\" >").append(gr.optString("link")).append("</marc:subfield>");
                   if (this.dntstav != null && this.dntstav.size() > 0) {
-                      String stav = this.dntstav.get(0);
+                      String stav = this.dntstav.getFirst();
                       xml.append("<marc:subfield code=\"9\" >").append(stav).append("</marc:subfield>");
                   }
               xml.append("</marc:datafield>");
@@ -804,7 +803,7 @@ public class MarcRecord {
   private void changedState( String user, String publicState, String kuratorState, String license, String comment) {
     toSolrDoc();
     Date now = Calendar.getInstance().getTime();
-    if (this.dntstav == null || (publicState != null && !this.dntstav.isEmpty() && ( !StringUtils.match(publicState, this.dntstav.get(0)) || !StringUtils.match(license, this.license))) ) {
+    if (this.dntstav == null || (publicState != null && !this.dntstav.isEmpty() && ( !StringUtils.match(publicState, this.dntstav.getFirst()) || !StringUtils.match(license, this.license))) ) {
 
 
       this.dntstav = Arrays.asList(publicState);

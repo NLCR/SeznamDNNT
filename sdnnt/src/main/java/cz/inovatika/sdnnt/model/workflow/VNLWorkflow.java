@@ -117,14 +117,14 @@ public class VNLWorkflow extends Workflow {
         }
         if (state == null) return debug ? debug_vnl_0_5wd : period_vln_0_5wd;
         else {
-            switch(state) {
-                case NPA: return debug ? debug_vnl_0_5wd : period_vln_0_5wd;
-                case PA: return debug ? debug_vnl_0_5wd : period_vln_0_5wd;
-                case PN: return debug ? debug_vnl_0_5wd : period_vln_0_5wd;
-                case NLX: return debug ? debug_vnl_3_5wd : period_vln_3_5wd;
-                case NL: return debug ? debug_vnl_2_18m : period_vln_2_18m;
-                default: return null;
-            }
+            return switch(state) {
+                case NPA -> debug ? debug_vnl_0_5wd : period_vln_0_5wd;
+                case PA -> debug ? debug_vnl_0_5wd : period_vln_0_5wd;
+                case PN -> debug ? debug_vnl_0_5wd : period_vln_0_5wd;
+                case NLX -> debug ? debug_vnl_3_5wd : period_vln_3_5wd;
+                case NL -> debug ? debug_vnl_2_18m : period_vln_2_18m;
+                default -> null;
+            };
         }
     }
 

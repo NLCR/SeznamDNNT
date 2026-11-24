@@ -36,12 +36,12 @@ public class DocumentWorkflowFactory {
     public static List<ZadostTypNavrh> canBePartOfZadost(List<String> kuratorstav, List<String> stav, String license) {
         CuratorItemState curatorItemState = null;
         if (kuratorstav != null && !kuratorstav.isEmpty()) {
-            curatorItemState = CuratorItemState.valueOf(kuratorstav.get(0));
+            curatorItemState = CuratorItemState.valueOf(kuratorstav.getFirst());
         }
 
         PublicItemState publicItemState = null;
         if (stav != null && !stav.isEmpty()) {
-            publicItemState = PublicItemState.valueOf(stav.get(0));
+            publicItemState = PublicItemState.valueOf(stav.getFirst());
         }
 
         DocumentCheckProxy checkProxy = new DocumentCheckProxy(curatorItemState, publicItemState, license);

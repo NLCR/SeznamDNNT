@@ -76,11 +76,11 @@ public class VNZWorkflow extends Workflow {
         }
         if (license == null) return debug ? debug_vnl_0_5wd : period_vln_0_5wd;
         else {
-            switch(state) {
-                case A: return debug ? debug_vnl_0_5wd : period_vln_0_5wd;
-                case PA: return debug ? debug_vnl_0_5wd : period_vln_0_5wd;
-                default: return null;
-            }
+            return switch(state) {
+                case A -> debug ? debug_vnl_0_5wd : period_vln_0_5wd;
+                case PA -> debug ? debug_vnl_0_5wd : period_vln_0_5wd;
+                default -> null;
+            };
         }
     }
     

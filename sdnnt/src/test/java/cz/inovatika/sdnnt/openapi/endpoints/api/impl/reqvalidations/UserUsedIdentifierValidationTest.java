@@ -139,7 +139,7 @@ public class UserUsedIdentifierValidationTest {
         
         List<Detail> errorDetails = val.getErrorDetails("NZN");
         for (Detail detail : errorDetails) {
-            System.out.println(detail);
+            IO.println(detail);
         }
 
         //Assert.assertEquals(val.getDividedIdentifiers(identifiers), result);

@@ -34,7 +34,7 @@ public class IterationTest {
         do {
             
             String url = localhostUrl +"&resumptionToken="+resumptionToken;
-            System.out.println(url);
+            IO.println(url);
             JSONObject jsonObject = new JSONObject(SimpleGET.get(url));
             JSONArray items = jsonObject.getJSONArray("items");
             items.forEach(item-> {

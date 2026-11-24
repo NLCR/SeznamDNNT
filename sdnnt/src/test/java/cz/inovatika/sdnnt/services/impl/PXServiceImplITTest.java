@@ -68,11 +68,11 @@ public class PXServiceImplITTest {
                 + " \"https://www.digitalniknihovna.cz/mzk/\":{\"api\":\"https://kramerius.mzk.cz/search/\",\"skip\":false},\"http://www.digitalniknihovna.cz/mlp/\":{\"api\":\"https://kramerius4.mlp.cz/search/\",\"skip\":false},\"http://www.digitalniknihovna.cz/mzk/\":{\"api\":\"https://kramerius.mzk.cz/search/\",\"skip\":false},\"https://digitalniknihovna.mlp.cz/\":{\"api\":\"https://kramerius4.mlp.cz/search/\",\"skip\":false},\"https://kramerius.lib.cas.cz/\":{\"api\":\"https://kramerius.lib.cas.cz/search/\",\"skip\":false},\"https://kramerius.techlib.cz/kramerius-web-client/\":{\"api\":\"https://kramerius.techlib.cz/search/\",\"skip\":false},\"http://krameriusndk.mzk.cz/search\":{\"api\":\"https://kramerius.mzk.cz/search/\",\"skip\":false},\"https://krameriusndk.mzk.cz/search\":{\"api\":\"https://kramerius.mzk.cz/search/\",\"skip\":false}}}}";
 
         JSONObject optionsConfigJSONObject = new JSONObject(optionsConfig);
-        System.out.println(optionsConfigJSONObject.toString(2));
+        IO.println(optionsConfigJSONObject.toString(2));
         
         String jonbConfig="{\"iteration\":{\"date_range\":\"[* TO 2020]\"},\"results\":{\"ctx\":true}}";
         JSONObject jobJSONObject = new JSONObject(jonbConfig);
-        System.out.println(jonbConfig);
+        IO.println(jonbConfig);
         
         PXKrameriusServiceImpl pxService = EasyMock.createMockBuilder(PXKrameriusServiceImpl.class)
                 .withConstructor("test-logger",jobJSONObject.getJSONObject("iteration"),jobJSONObject.getJSONObject("results"))
@@ -223,7 +223,7 @@ public class PXServiceImplITTest {
             try {
                 SolrDocumentList docs = client.query(DataCollections.catalog.name(), query).getResults();
                 Assert.assertTrue(docs.getNumFound() == 1);
-                SolrDocument document = docs.get(0);
+                SolrDocument document = docs.getFirst();
                 Object flag = document.getFieldValue(MarcRecordFields.FLAG_PUBLIC_IN_DL);
                 Assert.assertNull(flag);
                 Object cStav = document.getFieldValue(MarcRecordFields.KURATORSTAV_FIELD);
@@ -281,7 +281,7 @@ public class PXServiceImplITTest {
             try {
                 SolrDocumentList docs = client.query(DataCollections.catalog.name(), query).getResults();
                 Assert.assertTrue(docs.getNumFound() == 1);
-                SolrDocument document = docs.get(0);
+                SolrDocument document = docs.getFirst();
                 Object flag = document.getFieldValue(MarcRecordFields.FLAG_PUBLIC_IN_DL);
                 Assert.assertNotNull(flag);
                 Object cStav = document.getFieldValue(MarcRecordFields.KURATORSTAV_FIELD);
@@ -335,7 +335,7 @@ public class PXServiceImplITTest {
             try {
                 SolrDocumentList docs = client.query(DataCollections.catalog.name(), query).getResults();
                 Assert.assertTrue(docs.getNumFound() == 1);
-                SolrDocument document = docs.get(0);
+                SolrDocument document = docs.getFirst();
                 Object flag = document.getFieldValue(MarcRecordFields.FLAG_PUBLIC_IN_DL);
                 Assert.assertNotNull(flag);
                 Object cStav = document.getFieldValue(MarcRecordFields.KURATORSTAV_FIELD);
@@ -403,7 +403,7 @@ public class PXServiceImplITTest {
         try {
             SolrDocumentList docs = client.query(DataCollections.zadost.name(), query).getResults();
             Assert.assertTrue(docs.getNumFound() == 1);
-            SolrDocument document = docs.get(0);
+            SolrDocument document = docs.getFirst();
             Collection<Object> identifiers = document.getFieldValues("identifiers");
             Assert.assertTrue(CatalogSupport.A_IDENTIFIERS.size() == identifiers.size());
             Assert.assertTrue( document.getFieldValue("navrh").equals("PXN"));

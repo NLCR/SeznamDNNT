@@ -34,8 +34,7 @@ public class MarcModelTestsUtils {
                 Object o = jsonObject.get(key);
                 if (o instanceof String) {
                     document.setField(key, o);
-                } else if (o instanceof JSONArray) {
-                    JSONArray jArr = (JSONArray) o;
+                } else if (o instanceof JSONArray jArr) {
                     if (Arrays.asList("historie_stavu", "granularity").contains(key)) {
                         document.setField(key, jArr.toString());
                     } else {

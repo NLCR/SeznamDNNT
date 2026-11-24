@@ -26,7 +26,7 @@ public class UserValidationTest {
         UsersUtils.userValidation(noName.toJSONObject(), (erroFields, validationId) -> {
             Assert.assertTrue(validationId.equals(EmptyFieldsValidation.class.getName()));
             Assert.assertTrue(erroFields.size() == 1);
-            Assert.assertTrue(erroFields.get(0).equals(User.JMENO_KEY));
+            Assert.assertTrue(erroFields.getFirst().equals(User.JMENO_KEY));
             errorDetect.set(true);
         });
 
@@ -44,7 +44,7 @@ public class UserValidationTest {
         UsersUtils.userValidation(noName.toJSONObject(), (erroFields, validationId) -> {
             Assert.assertTrue(validationId.equals(EmptyFieldsValidation.class.getName()));
             Assert.assertTrue(erroFields.size() == 1);
-            Assert.assertTrue(erroFields.get(0).equals(User.JMENO_KEY));
+            Assert.assertTrue(erroFields.getFirst().equals(User.JMENO_KEY));
             errorDetect.set(true);
         });
         Assert.assertTrue(errorDetect.get());
@@ -62,7 +62,7 @@ public class UserValidationTest {
         UsersUtils.userValidation(noSurname.toJSONObject(), (erroFields, validationId) -> {
             Assert.assertTrue(validationId.equals(EmptyFieldsValidation.class.getName()));
             Assert.assertTrue(erroFields.size() == 1);
-            Assert.assertTrue(erroFields.get(0).equals(User.PRIJMENI_KEY));
+            Assert.assertTrue(erroFields.getFirst().equals(User.PRIJMENI_KEY));
             errorDetect.set(true);
         });
         Assert.assertTrue(errorDetect.get());

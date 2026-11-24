@@ -117,10 +117,10 @@ public class OAIHarvestDeleteServiceTTest {
                         .setRows(1000);
                 SolrDocumentList catalogDocs = client.query(DataCollections.catalog.name(), catalogQuery).getResults();
                 Assert.assertTrue(catalogDocs.size() == 1);
-                Assert.assertTrue(catalogDocs.get(0).containsKey(MarcRecordFields.DNTSTAV_FIELD));
-                Assert.assertTrue(catalogDocs.get(0).getFirstValue(MarcRecordFields.DNTSTAV_FIELD).equals(PublicItemState.PA.name()));
+                Assert.assertTrue(catalogDocs.getFirst().containsKey(MarcRecordFields.DNTSTAV_FIELD));
+                Assert.assertTrue(catalogDocs.getFirst().getFirstValue(MarcRecordFields.DNTSTAV_FIELD).equals(PublicItemState.PA.name()));
                 
-                Object firstValue = catalogDocs.get(0).getFirstValue(MarcRecordFields.HISTORIE_STAVU_FIELD);
+                Object firstValue = catalogDocs.getFirst().getFirstValue(MarcRecordFields.HISTORIE_STAVU_FIELD);
                 JSONArray inputArr = new JSONArray(firstValue.toString());
                 Assert.assertTrue(inputArr.length() == 3);
 
@@ -190,7 +190,7 @@ public class OAIHarvestDeleteServiceTTest {
                         .setRows(1000);
                 SolrDocumentList catalogDocs = client.query(DataCollections.catalog.name(), catalogQuery).getResults();
                 Assert.assertTrue(catalogDocs.size() == 1);
-                Assert.assertFalse(catalogDocs.get(0).containsKey(MarcRecordFields.DNTSTAV_FIELD));
+                Assert.assertFalse(catalogDocs.getFirst().containsKey(MarcRecordFields.DNTSTAV_FIELD));
             }
         } catch (IOException e) {
             Assert.fail(e.getMessage());
@@ -328,7 +328,7 @@ public class OAIHarvestDeleteServiceTTest {
                 SolrDocumentList catalogDocs = client.query(DataCollections.catalog.name(), catalogQuery).getResults();
                 Assert.assertTrue(catalogDocs.size() == 1);
                 
-                MarcRecord fDoc = MarcRecord.fromDocDep(catalogDocs.get(0));
+                MarcRecord fDoc = MarcRecord.fromDocDep(catalogDocs.getFirst());
 
                 Assert.assertNotNull(fDoc.dntstav);
                 Assert.assertTrue(fDoc.dntstav.equals(Arrays.asList("A")));

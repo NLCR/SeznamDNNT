@@ -84,7 +84,7 @@ public class DNNTListApiServiceImpl extends ListsApiService {
     public static int DEFAULT_CONCURRENT_CSV_CLIENTS = Options.getInstance().intKey("openapi.threads.csv", 12);
     public static int DEFAULT_CONCURRENT_JSON_CLIENTS = Options.getInstance().intKey("openapi.threads.csv", 22);
 
-    public static int MAXIMAL_NUMBER_OF_ITEMS_IN_REQUEST = Options.getInstance().intKey("openapi.maximumrows", 8000);;
+    public static int MAXIMAL_NUMBER_OF_ITEMS_IN_REQUEST = Options.getInstance().intKey("openapi.maximumrows", 8000);
 
     protected static final Semaphore CSV_SEMAPHORE = new Semaphore(DEFAULT_CONCURRENT_CSV_CLIENTS);
     protected static final Semaphore JSON_SEMAPHORE = new Semaphore(DEFAULT_CONCURRENT_JSON_CLIENTS);
@@ -159,7 +159,7 @@ public class DNNTListApiServiceImpl extends ListsApiService {
         Collection<Object> fieldValues = resultDoc.getFieldValues(LICENSE_FIELD);
         if (fieldValues != null) {
             List<String> collect = fieldValues.stream().map(Object::toString).collect(Collectors.toList());
-            return collect != null && collect.size() > 0 ? collect.get(0) : "";
+            return collect != null && collect.size() > 0 ? collect.getFirst() : "";
         } else  return "";
     }
 

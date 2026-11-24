@@ -44,8 +44,8 @@ public class PXYearServiceImplTest {
         SolrDocumentList docs = client.query(DataCollections.catalog.name(), query).getResults();
         Assert.assertTrue(docs.getNumFound() == 1);
         
-        boolean checkYP1 = PXYearServiceImpl.checkYP1(docs.get(0));
-        System.out.println(checkYP1);
+        boolean checkYP1 = PXYearServiceImpl.checkYP1(docs.getFirst());
+        IO.println(checkYP1);
         
         
     }

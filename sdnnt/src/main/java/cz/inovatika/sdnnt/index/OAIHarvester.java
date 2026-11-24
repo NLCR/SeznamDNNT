@@ -127,7 +127,7 @@ public JSONObject full(String set, String core, boolean merge, boolean update, b
       df.setTimeZone(tz);
       SolrDocumentList docs = solr.query(collection, q).getResults();
       if (docs.getNumFound() > 0) {
-        last = df.format((Date) docs.get(0).getFirstValue("datestamp"));
+        last = df.format((Date) docs.getFirst().getFirstValue("datestamp"));
       }
       solr.close();
     } catch (SolrServerException | IOException ex) {

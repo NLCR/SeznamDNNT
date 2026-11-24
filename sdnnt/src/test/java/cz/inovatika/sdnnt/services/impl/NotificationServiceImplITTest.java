@@ -135,7 +135,7 @@ public class NotificationServiceImplITTest {
         long numFound = catalog.getResults().getNumFound();
         Assert.assertTrue(numFound == 2);
         // saved marc record
-        MarcRecord solrMarc1 = MarcRecord.fromDocDep(catalog.getResults().get(0));
+        MarcRecord solrMarc1 = MarcRecord.fromDocDep(catalog.getResults().getFirst());
         MarcRecord solrMarc2 = MarcRecord.fromDocDep(catalog.getResults().get(1));
         
         solrMarc1.setKuratorStav("A", "A", License.dnnto.name(), "testuser", "poznamka");
@@ -263,7 +263,7 @@ public class NotificationServiceImplITTest {
         long numFound = catalog.getResults().getNumFound();
         Assert.assertTrue(numFound == 2);
         // saved marc record
-        MarcRecord solrMarc1 = MarcRecord.fromDocDep(catalog.getResults().get(0));
+        MarcRecord solrMarc1 = MarcRecord.fromDocDep(catalog.getResults().getFirst());
         MarcRecord solrMarc2 = MarcRecord.fromDocDep(catalog.getResults().get(1));
         
         
@@ -338,7 +338,7 @@ public class NotificationServiceImplITTest {
                 Pair<String,String> pair = (Pair<String, String>) EasyMock.getCurrentArguments()[0];
                 List<Map<String,String>> documents = (List<Map<String, String>>) EasyMock.getCurrentArguments()[1];
                 Assert.assertTrue(pair.getLeft().equals("test@testovic.cz") || pair.getLeft().equals("shib_test@testovic.cz"));
-                System.out.println("Document size "+ documents.size());
+                IO.println("Document size " + documents.size());
                 //Assert.assertTrue(documents.size()  == 2);
                 documents.stream().forEach(d-> {
                     Assert.assertTrue(d.containsKey("license"));
@@ -395,7 +395,7 @@ public class NotificationServiceImplITTest {
         long numFound = catalog.getResults().getNumFound();
         Assert.assertTrue(numFound == 2);
         // saved marc record
-        MarcRecord solrMarc1 = MarcRecord.fromDocDep(catalog.getResults().get(0));
+        MarcRecord solrMarc1 = MarcRecord.fromDocDep(catalog.getResults().getFirst());
         MarcRecord solrMarc2 = MarcRecord.fromDocDep(catalog.getResults().get(1));
         
         
@@ -532,7 +532,7 @@ public class NotificationServiceImplITTest {
         long numFound = catalog.getResults().getNumFound();
         Assert.assertTrue(numFound == 2);
         // saved marc record
-        MarcRecord solrMarc1 = MarcRecord.fromDocDep(catalog.getResults().get(0));
+        MarcRecord solrMarc1 = MarcRecord.fromDocDep(catalog.getResults().getFirst());
         MarcRecord solrMarc2 = MarcRecord.fromDocDep(catalog.getResults().get(1));
         
         
@@ -668,7 +668,7 @@ public class NotificationServiceImplITTest {
         long numFound = catalog.getResults().getNumFound();
         Assert.assertTrue(numFound == 2);
         // saved marc record
-        MarcRecord solrMarc1 = MarcRecord.fromDocDep(catalog.getResults().get(0));
+        MarcRecord solrMarc1 = MarcRecord.fromDocDep(catalog.getResults().getFirst());
         MarcRecord solrMarc2 = MarcRecord.fromDocDep(catalog.getResults().get(1));
         
         
@@ -795,7 +795,7 @@ public class NotificationServiceImplITTest {
         long numFound = catalog.getResults().getNumFound();
         Assert.assertTrue(numFound == 1);
         // saved marc record
-        MarcRecord solrMarc1 = MarcRecord.fromDocDep(catalog.getResults().get(0));
+        MarcRecord solrMarc1 = MarcRecord.fromDocDep(catalog.getResults().getFirst());
         
         
         solrMarc1.setKuratorStav("A", "A", License.dnntt.name(), "testuser", "poznamka");
@@ -844,7 +844,7 @@ public class NotificationServiceImplITTest {
                 Pair<String,String> pair = (Pair<String, String>) EasyMock.getCurrentArguments()[0];
                 List<Map<String,String>> documents = (List<Map<String, String>>) EasyMock.getCurrentArguments()[1];
                 Assert.assertTrue(pair.getLeft().equals("test@testovic.cz"));
-                System.out.println("Document size "+ documents.size());
+                IO.println("Document size " + documents.size());
                 Assert.assertTrue(documents.size()  == 1);
                 return null;
             }
@@ -885,7 +885,7 @@ public class NotificationServiceImplITTest {
         QueryResponse catalog = SolrTestServer.getClient().query("catalog", solrQuery);
         Assert.assertEquals(1, catalog.getResults().getNumFound());
 
-        MarcRecord solrMarc = MarcRecord.fromDocDep(catalog.getResults().get(0));
+        MarcRecord solrMarc = MarcRecord.fromDocDep(catalog.getResults().getFirst());
 
         solrMarc.setKuratorStav("A", "A", License.dnnto.name(), "testuser", "puvodni stav");
         solrMarc.setKuratorStav("N", "N", null, "testuser", "zmena stavu");
@@ -927,9 +927,9 @@ public class NotificationServiceImplITTest {
                 List<Map<String,String>> documents = (List<Map<String, String>>) EasyMock.getCurrentArguments()[1];
                 Assert.assertEquals("test@testovic.cz", pair.getLeft());
                 Assert.assertEquals(1, documents.size());
-                Assert.assertEquals("N", documents.get(0).get("dntstav"));
-                Assert.assertEquals(solrMarc.identifier, documents.get(0).get("identifier"));
-                Assert.assertTrue(documents.get(0).containsKey("historie_kurator_stavu"));
+                Assert.assertEquals("N", documents.getFirst().get("dntstav"));
+                Assert.assertEquals(solrMarc.identifier, documents.getFirst().get("identifier"));
+                Assert.assertTrue(documents.getFirst().containsKey("historie_kurator_stavu"));
                 return null;
             }
         }).times(1);
@@ -967,7 +967,7 @@ public class NotificationServiceImplITTest {
         QueryResponse catalog = SolrTestServer.getClient().query("catalog", solrQuery);
         Assert.assertEquals(1, catalog.getResults().getNumFound());
 
-        MarcRecord solrMarc = MarcRecord.fromDocDep(catalog.getResults().get(0));
+        MarcRecord solrMarc = MarcRecord.fromDocDep(catalog.getResults().getFirst());
         solrMarc.setKuratorStav("A", "A", License.dnnto.name(), "testuser", "puvodni stav");
         solrMarc.setKuratorStav("N", "N", null, "testuser", "zmena stavu");
         solrMarc.datum_stavu = Calendar.getInstance().getTime();
@@ -1016,7 +1016,7 @@ public class NotificationServiceImplITTest {
                 List<Map<String,String>> documents = (List<Map<String, String>>) EasyMock.getCurrentArguments()[2];
                 Assert.assertEquals("test1", user.getUsername());
                 Assert.assertEquals(1, documents.size());
-                Assert.assertEquals(solrMarc.identifier, documents.get(0).get("identifier"));
+                Assert.assertEquals(solrMarc.identifier, documents.getFirst().get("identifier"));
                 return null;
             }
         }).times(1);
@@ -1054,7 +1054,7 @@ public class NotificationServiceImplITTest {
         QueryResponse catalog = SolrTestServer.getClient().query("catalog", solrQuery);
         Assert.assertEquals(1, catalog.getResults().getNumFound());
 
-        MarcRecord solrMarc = MarcRecord.fromDocDep(catalog.getResults().get(0));
+        MarcRecord solrMarc = MarcRecord.fromDocDep(catalog.getResults().getFirst());
         solrMarc.setKuratorStav("A", "A", License.dnnto.name(), "testuser", "puvodni stav");
         solrMarc.setKuratorStav("N", "N", null, "testuser", "zmena stavu");
         solrMarc.datum_stavu = Calendar.getInstance().getTime();
@@ -1103,7 +1103,7 @@ public class NotificationServiceImplITTest {
                         .addFilterQuery("status:ready"));
 
         Assert.assertEquals(1, response.getResults().getNumFound());
-        SolrDocument event = response.getResults().get(0);
+        SolrDocument event = response.getResults().getFirst();
         Assert.assertEquals("email", event.getFieldValue("channel"));
         Assert.assertEquals("NotificationServiceImpl", event.getFieldValue("source"));
         Assert.assertEquals("test1", event.getFieldValue("subject_id"));

@@ -34,7 +34,7 @@ public class MockHTTPServletInvocationHandler implements InvocationHandler {
 
         @Override
         public String nextElement() {
-            return this.list.remove(0);
+            return this.list.removeFirst();
         }
     }
 

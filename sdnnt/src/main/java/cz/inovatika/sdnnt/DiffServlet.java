@@ -143,7 +143,7 @@ public class DiffServlet extends HttpServlet {
         };
         public abstract void doPerform(HttpServletRequest req, HttpServletResponse response) throws Exception;
 
-    };
+    }
 
 
 }

@@ -247,7 +247,7 @@ public class GeneratePozIstUpdateBatches {
             }
         } else if (notes.size() == 1) {
             for (IstField istField : targetIst) {
-                result.add(new HistoryNote(istField.state, istField.user, notes.get(0)));
+                result.add(new HistoryNote(istField.state, istField.user, notes.getFirst()));
             }
         } else {
             int size = Math.min(notes.size(), targetIst.size());
@@ -404,19 +404,19 @@ public class GeneratePozIstUpdateBatches {
     }
 
     private static void printHelp() {
-        System.out.println("Usage: GeneratePozIstUpdateBatches [options]");
-        System.out.println();
-        System.out.println("Options:");
-        System.out.println("  --solr <url>                 Solr base URL, default: " + DEFAULT_SOLR_URL);
-        System.out.println("  --collection <name>          Collection/core, default: " + DEFAULT_COLLECTION);
-        System.out.println("  --query <solr-query>         Query to scan, default: " + DEFAULT_QUERY);
-        System.out.println("  --outDir <dir>               Output directory, default: solr-update-batches");
-        System.out.println("  --rows <n>                   Cursor page size, default: " + DEFAULT_ROWS);
-        System.out.println("  --batchSize <n>              Updates per output file, default: " + DEFAULT_BATCH_SIZE);
-        System.out.println("  --limit <n>                  Stop after n matching source records, default: no limit");
-        System.out.println("  --historyField <name>        Target history field, default: historie_stavu");
-        System.out.println("  --curatorHistoryField <name> Target curator history field, default: historie_kurator_stavu");
-        System.out.println("  --skippedFile <file>         TSV report for skipped records, default: skipped-poz-ist.tsv");
+        IO.println("Usage: GeneratePozIstUpdateBatches [options]");
+        IO.println();
+        IO.println("Options:");
+        IO.println("  --solr <url>                 Solr base URL, default: " + DEFAULT_SOLR_URL);
+        IO.println("  --collection <name>          Collection/core, default: " + DEFAULT_COLLECTION);
+        IO.println("  --query <solr-query>         Query to scan, default: " + DEFAULT_QUERY);
+        IO.println("  --outDir <dir>               Output directory, default: solr-update-batches");
+        IO.println("  --rows <n>                   Cursor page size, default: " + DEFAULT_ROWS);
+        IO.println("  --batchSize <n>              Updates per output file, default: " + DEFAULT_BATCH_SIZE);
+        IO.println("  --limit <n>                  Stop after n matching source records, default: no limit");
+        IO.println("  --historyField <name>        Target history field, default: historie_stavu");
+        IO.println("  --curatorHistoryField <name> Target curator history field, default: historie_kurator_stavu");
+        IO.println("  --skippedFile <file>         TSV report for skipped records, default: skipped-poz-ist.tsv");
     }
 
     private static final class BatchWriter {
@@ -505,7 +505,7 @@ public class GeneratePozIstUpdateBatches {
                 if (docs.isEmpty()) {
                     result.add(new ResolvedSuccessor(identifier, false, "naslednik nenalezen"));
                 } else {
-                    SolrDocument doc = docs.get(0);
+                    SolrDocument doc = docs.getFirst();
                     Collection<Object> states = doc.getFieldValues("dntstav");
                     if (containsStateD(states)) {
                         Collection<Object> followers = doc.getFieldValues("followers");

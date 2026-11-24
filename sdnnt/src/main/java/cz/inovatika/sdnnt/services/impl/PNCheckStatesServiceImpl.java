@@ -138,7 +138,7 @@ public class PNCheckStatesServiceImpl extends AbstractRequestService implements 
                         QueryResponse resp = solrClient.query(DataCollections.imports_documents.name(), q);
                         SolrDocumentList results = resp.getResults();
                         if (results.size() > 0) {
-                            String foundEan = (String) results.get(0).getFieldValue("ean");
+                            String foundEan = (String) results.getFirst().getFieldValue("ean");
                             if (foundEan != null) {
                                 Pair<String,String> pair = Pair.of(identifier.toString(), foundEan);
 

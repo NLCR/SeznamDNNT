@@ -33,11 +33,11 @@ public class MarcModelTests {
         String jsonString = IOUtils.toString(resourceAsStream, "UTF-8");
         MarcRecord marcRecord = MarcRecord.fromRAWJSON(jsonString);
         marcRecord.dntstav = new ArrayList<>(Arrays.asList("PA"));
-        System.out.println(marcRecord.license);
-        System.out.println(marcRecord.dntstav);
+        IO.println(marcRecord.license);
+        IO.println(marcRecord.dntstav);
         ChangeProcessStatesUtility.changeProcessState("A", marcRecord, "scheduler", "message");
-        System.out.println(marcRecord.dntstav);
-        System.out.println(marcRecord.license);
+        IO.println(marcRecord.dntstav);
+        IO.println(marcRecord.license);
     }
     
     @Test
@@ -102,17 +102,17 @@ public class MarcModelTests {
         Assert.assertNotNull(marcRecord.datum_stavu);
         Assert.assertNotNull(marcRecord.dntstav);
         Assert.assertTrue(marcRecord.dntstav.size() == 1);
-        Assert.assertTrue(marcRecord.dntstav.get(0).equals("PA"));
+        Assert.assertTrue(marcRecord.dntstav.getFirst().equals("PA"));
 
     }
 
     @Test
     public void readFromSolrDoc2() throws IOException, SolrServerException {
-        MarcRecord marcRecord = MarcRecord.fromDocDep(prepareResultList("oai:aleph-nkp.cz:DNT01-000157317".replaceAll("\\:","_")).get(0));
+        MarcRecord marcRecord = MarcRecord.fromDocDep(prepareResultList("oai:aleph-nkp.cz:DNT01-000157317".replaceAll("\\:","_")).getFirst());
         Assert.assertNotNull(marcRecord.datum_stavu);
         Assert.assertNotNull(marcRecord.dntstav);
         Assert.assertTrue(marcRecord.dntstav.size() == 1);
-        Assert.assertTrue(marcRecord.dntstav.get(0).equals("PA"));
+        Assert.assertTrue(marcRecord.dntstav.getFirst().equals("PA"));
 
         // nenastaveny kuratorsky stav; vyplni dle verejneho stavu
         Assert.assertNotNull(marcRecord.kuratorstav);
@@ -125,12 +125,12 @@ public class MarcModelTests {
 
     @Test
     public void readFromSolrDoc4() throws IOException, SolrServerException {
-        MarcRecord marcRecord = MarcRecord.fromDocDep(prepareResultList("oai:aleph-nkp.cz:DNT01-000106789".replaceAll("\\:","_")).get(0));
+        MarcRecord marcRecord = MarcRecord.fromDocDep(prepareResultList("oai:aleph-nkp.cz:DNT01-000106789".replaceAll("\\:","_")).getFirst());
         Assert.assertNotNull(marcRecord.datum_stavu);
         Assert.assertNotNull(marcRecord.dntstav);
         Assert.assertTrue(marcRecord.dntstav.size() == 1);
 
-        Assert.assertTrue(marcRecord.dntstav.get(0).equals("N"));
+        Assert.assertTrue(marcRecord.dntstav.getFirst().equals("N"));
         Assert.assertNotNull(marcRecord.historie_stavu);
         Assert.assertNotNull(marcRecord.datum_stavu);
 

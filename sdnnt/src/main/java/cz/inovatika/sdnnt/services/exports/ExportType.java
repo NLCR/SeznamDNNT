@@ -4,6 +4,6 @@ public enum ExportType {
     
     //euipo_import;
     include,
-    discard;
+    discard
     
 }

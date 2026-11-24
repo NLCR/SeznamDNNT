@@ -28,7 +28,7 @@ public class ModelDocumentOutputTest {
         output.output(null, record, Collections.emptyList(), null, false);
 
         assertEquals(1, items.size());
-        Listitem item = items.get(0);
+        Listitem item = items.getFirst();
         assertEquals("oai:aleph-nkp.cz:SKC01-002171136", item.getCatalogIdentifier());
         assertEquals("A", item.getState());
         assertEquals("dnnto", item.getLicense());

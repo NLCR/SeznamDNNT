@@ -78,7 +78,7 @@ public class DuplicateUtilsTTest {
                 SolrQuery id = new SolrQuery("identifier:\"oai:aleph-nkp.cz:DNT01-000102092\"").setRows(1);
                 docs = client.query(DataCollections.catalog.name(), query).getResults();
                     
-                MarcRecord fromDoc = MarcRecord.fromDocDep(docs.get(0));
+                MarcRecord fromDoc = MarcRecord.fromDocDep(docs.getFirst());
                 Assert.assertNotNull(fromDoc);
                 
                 Pair<Case,List<String>> findDNTFollowers = DuplicateDNTUtils.findDNTFollowers(client, fromDoc);
@@ -123,14 +123,14 @@ public class DuplicateUtilsTTest {
                 SolrQuery id = new SolrQuery("identifier:\"oai:aleph-nkp.cz:SKC01-000995692\"").setRows(1);
                 docs = client.query(DataCollections.catalog.name(), query).getResults();
                     
-                MarcRecord fromDoc = MarcRecord.fromDocDep(docs.get(0));
+                MarcRecord fromDoc = MarcRecord.fromDocDep(docs.getFirst());
                 Assert.assertNotNull(fromDoc);
                 Assert.assertTrue(fromDoc.identifier.equals("oai:aleph-nkp.cz:SKC01-000995692"));
              
                 Pair<Case,List<String>> findSKCFollowers = DuplicateSKCUtils.findSKCFollowers(client, fromDoc);
                 Assert.assertTrue(findSKCFollowers.getKey().equals(Case.SKC_1));
                 Assert.assertTrue(findSKCFollowers.getValue().size() == 1);
-                Assert.assertTrue(findSKCFollowers.getValue().get(0).equals("oai:aleph-nkp.cz:SKC01-000999999"));
+                Assert.assertTrue(findSKCFollowers.getValue().getFirst().equals("oai:aleph-nkp.cz:SKC01-000999999"));
             }
         } catch (IOException e) {
               Assert.fail(e.getMessage());
@@ -168,13 +168,13 @@ public class DuplicateUtilsTTest {
                 SolrQuery id = new SolrQuery("identifier:\"oai:aleph-nkp.cz:SKC01-000995692\"").setRows(1);
                 docs = client.query(DataCollections.catalog.name(), query).getResults();
                     
-                MarcRecord fromDoc = MarcRecord.fromDocDep(docs.get(0));
+                MarcRecord fromDoc = MarcRecord.fromDocDep(docs.getFirst());
                 Assert.assertNotNull(fromDoc);
                 Assert.assertTrue(fromDoc.identifier.equals("oai:aleph-nkp.cz:SKC01-000995692"));
                 
                 Pair<Case,List<String>> findSKCFollowers = DuplicateSKCUtils.findSKCFollowers(client, fromDoc);
                 Assert.assertTrue(findSKCFollowers.getValue().size() == 1);
-                Assert.assertTrue(findSKCFollowers.getValue().get(0).equals("oai:aleph-nkp.cz:SKC01-00099999c"));
+                Assert.assertTrue(findSKCFollowers.getValue().getFirst().equals("oai:aleph-nkp.cz:SKC01-00099999c"));
                 Assert.assertTrue(findSKCFollowers.getKey().equals(Case.SKC_1));
 
             }
@@ -213,7 +213,7 @@ public class DuplicateUtilsTTest {
                 SolrQuery id = new SolrQuery("identifier:\"oai:aleph-nkp.cz:SKC01-000995692\"").setRows(1);
                 docs = client.query(DataCollections.catalog.name(), query).getResults();
                     
-                MarcRecord fromDoc = MarcRecord.fromDocDep(docs.get(0));
+                MarcRecord fromDoc = MarcRecord.fromDocDep(docs.getFirst());
                 Assert.assertNotNull(fromDoc);
                 Assert.assertTrue(fromDoc.identifier.equals("oai:aleph-nkp.cz:SKC01-000995692"));
                 
@@ -256,13 +256,13 @@ public class DuplicateUtilsTTest {
                 SolrQuery id = new SolrQuery("identifier:\"oai:aleph-nkp.cz:SKC01-008768253\"").setRows(1);
                 docs = client.query(DataCollections.catalog.name(), id).getResults();
                 
-                MarcRecord fromDoc = MarcRecord.fromDocDep(docs.get(0));
+                MarcRecord fromDoc = MarcRecord.fromDocDep(docs.getFirst());
                 Assert.assertNotNull(fromDoc);
                 Assert.assertTrue(fromDoc.identifier.equals("oai:aleph-nkp.cz:SKC01-008768253"));
                 
                 Pair<Case,List<String>> findSKCFollowers = DuplicateSKCUtils.findSKCFollowers(client, fromDoc);
                 Assert.assertTrue(findSKCFollowers.getValue().size() == 1);
-                Assert.assertTrue(findSKCFollowers.getValue().get(0).equals("oai:aleph-nkp.cz:SKC01-000890002"));
+                Assert.assertTrue(findSKCFollowers.getValue().getFirst().equals("oai:aleph-nkp.cz:SKC01-000890002"));
 
             }
         } catch (IOException e) {

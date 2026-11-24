@@ -8,7 +8,7 @@ public enum NotificationInterval {
     den,
     tyden,
     mesic,
-    none;
+    none
 
 }
 

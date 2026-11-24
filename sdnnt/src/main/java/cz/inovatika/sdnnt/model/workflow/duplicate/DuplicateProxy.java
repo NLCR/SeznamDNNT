@@ -74,10 +74,10 @@ public class DuplicateProxy extends DocumentProxy {
             if (mr.kuratorstav!= null && mr.kuratorstav.size() > 0) {
                 
                 // pokud je dx, musi se pri zmene stavu vratit stav z historie
-                if (mr.kuratorstav.get(0).equals(CuratorItemState.DX.name())) {
+                if (mr.kuratorstav.getFirst().equals(CuratorItemState.DX.name())) {
                     List<String> previous = mr.kuratorstav;
                     mr.kuratorstav = mr.dntstav; // ?? Verejny stav ?? 
-                    JSONObject historyObject = HistoryObjectUtils.historyObjectParent(mr.kuratorstav.get(0), mr.license, originator, user, poznamka, MarcRecord.FORMAT.format(new Date()));
+                    JSONObject historyObject = HistoryObjectUtils.historyObjectParent(mr.kuratorstav.getFirst(), mr.license, originator, user, poznamka, MarcRecord.FORMAT.format(new Date()));
                     mr.historie_kurator_stavu.put(historyObject);
                     mr.previousKuratorstav = previous;
                 }
@@ -122,13 +122,13 @@ public class DuplicateProxy extends DocumentProxy {
 
         if (this.marcRecord.kuratorstav!=null && 
             this.marcRecord.kuratorstav.size() > 0 && 
-            this.marcRecord.kuratorstav.get(0).equals(CuratorItemState.DX.name()) &&
+            this.marcRecord.kuratorstav.getFirst().equals(CuratorItemState.DX.name()) &&
             this.marcRecord.dntstav != null &&
             this.marcRecord.dntstav.size() > 0) {
 
             // if marc  record has kontext 
             List<String> dntstav = this.marcRecord.dntstav;
-            CuratorItemState itm = CuratorItemState.valueOf(dntstav.get(0));
+            CuratorItemState itm = CuratorItemState.valueOf(dntstav.getFirst());
             super.switchWorkflowState(null, null, itm, getLicense(), false, null, originator, user, poznamka);
 
             this.marcRecord.followers = this.affectedFollowers.stream().map(m-> {

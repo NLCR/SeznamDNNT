@@ -646,11 +646,12 @@ public class Job implements InterruptableJob {
                         
                         
                         List<String> checkBK = impl.check("BK");
-                        List<Integer> updated = new ArrayList<>();
-                        int updatedBKCount = impl.update("BK", checkBK);
+                        //int updatedBKCount = 
+                        impl.update("BK", checkBK);
     
                         List<String> checkSE = impl.check("SE");
-                        int updatedSECount = impl.update("SE", checkSE);
+                        //int updatedSECount = 
+                        impl.update("SE", checkSE);
 
                     } catch (Exception e) {
                         impl.getLogger().log(Level.SEVERE, e.getMessage(), e);

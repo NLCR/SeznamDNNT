@@ -95,15 +95,15 @@ public class VNWorkflow extends Workflow {
         }
         if (state == null) return debug ? debug_vn_0_28d : period_vn_0_28d;
         else {
-            switch(state) {
-                case PX: return debug ? debug_vn_0_28d : period_vn_0_28d;
-                case X: return debug ? debug_vn_0_28d : period_vn_0_28d;
-                case A: return debug ? debug_vn_0_28d : period_vn_0_28d;
-                case PA: return debug ? debug_vn_0_28d : period_vn_0_28d;
-                case NL: return debug ? debug_vn_0_28d : period_vn_0_28d;
-                case NLX: return debug ? debug_vn_0_28d : period_vn_0_28d;
-                default: return null;
-            }
+            return switch(state) {
+                case PX -> debug ? debug_vn_0_28d : period_vn_0_28d;
+                case X -> debug ? debug_vn_0_28d : period_vn_0_28d;
+                case A -> debug ? debug_vn_0_28d : period_vn_0_28d;
+                case PA -> debug ? debug_vn_0_28d : period_vn_0_28d;
+                case NL -> debug ? debug_vn_0_28d : period_vn_0_28d;
+                case NLX -> debug ? debug_vn_0_28d : period_vn_0_28d;
+                default -> null;
+            };
         }
     }
 

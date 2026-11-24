@@ -80,16 +80,16 @@ public class DuplicateSKCUtils {
         }
         if (!retvals.isEmpty()) {
             if (retvals.size() == 1) {
-                String dntstav = retvals.get(0).getMiddle();
-                String license = retvals.get(0).getRight();
+                String dntstav = retvals.getFirst().getMiddle();
+                String license = retvals.getFirst().getRight();
                 if (dntstav == null && license == null) {
-                    return Pair.of(Case.SKC_1, Arrays.asList(retvals.get(0).getLeft()));
+                    return Pair.of(Case.SKC_1, Arrays.asList(retvals.getFirst().getLeft()));
                     //return Arrays.asList(Pair.of(retvals.get(0).getLeft(), Case.SKC_1));
                 } else {
                     if (matchLicenseAndState(origin, dntstav, license)) {
-                        return Pair.of(Case.SKC_2a, Arrays.asList(retvals.get(0).getLeft()));
+                        return Pair.of(Case.SKC_2a, Arrays.asList(retvals.getFirst().getLeft()));
                     } else {
-                        return Pair.of(Case.SKC_2b, Arrays.asList(retvals.get(0).getLeft()));
+                        return Pair.of(Case.SKC_2b, Arrays.asList(retvals.getFirst().getLeft()));
                     }
                 }
             } else if (retvals.size() > 1){
@@ -106,16 +106,16 @@ public class DuplicateSKCUtils {
         // rozhodnuto na zaklade parovani
         } else if (!cartesianRetVals.isEmpty()) {
             
-            String dntstav = cartesianRetVals.get(0).getMiddle();
-            String license = cartesianRetVals.get(0).getRight();
+            String dntstav = cartesianRetVals.getFirst().getMiddle();
+            String license = cartesianRetVals.getFirst().getRight();
             if (cartesianRetVals.size() == 1) {
                 if (dntstav == null && license == null) {
-                    return Pair.of(Case.SKC_1, Arrays.asList(cartesianRetVals.get(0).getLeft()));
+                    return Pair.of(Case.SKC_1, Arrays.asList(cartesianRetVals.getFirst().getLeft()));
                 } else {
                     if (matchLicenseAndState(origin, dntstav, license)) {
-                        return Pair.of(Case.SKC_2a, Arrays.asList(cartesianRetVals.get(0).getLeft()));
+                        return Pair.of(Case.SKC_2a, Arrays.asList(cartesianRetVals.getFirst().getLeft()));
                     } else {
-                        return Pair.of(Case.SKC_2b, Arrays.asList(cartesianRetVals.get(0).getLeft()));
+                        return Pair.of(Case.SKC_2b, Arrays.asList(cartesianRetVals.getFirst().getLeft()));
                     }
                 }
             } else if (cartesianRetVals.size() > 1){
@@ -148,7 +148,7 @@ public class DuplicateSKCUtils {
     }
 
     static boolean matchLicenseAndState(MarcRecord origin, String dntstav, String license) {
-        String originStav = origin.dntstav != null && origin.dntstav.size() > 0 ? origin.dntstav.get(0) : null;
+        String originStav = origin.dntstav != null && origin.dntstav.size() > 0 ? origin.dntstav.getFirst() : null;
         boolean matchState = StringUtils.match(originStav , dntstav);
         boolean matchLicense = StringUtils.match(origin.license, license);
         return matchState && matchLicense;

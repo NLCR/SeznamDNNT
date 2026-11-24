@@ -73,12 +73,12 @@ public class PeriodTests {
         
         String format = SIMPLE_DATE_FORMAT_2.format(period_nzn_2_6m.defineDeadline(SIMPLE_DATE_FORMAT_2.parse("2022-08-31 22:09:48.915")));
         //Assert.assertEquals("1993-09-02 00:00:00", format);
-        System.out.println(format);
+        IO.println(format);
         
         //2022-09-01 05:35:54.059
         format = SIMPLE_DATE_FORMAT_2.format(period_nzn_2_6m.defineDeadline(SIMPLE_DATE_FORMAT_2.parse("2022-09-01 05:35:54")));
         //Assert.assertEquals("1996-03-02 00:00:00", format);
-        System.out.println(format);
+        IO.println(format);
         
 //
 //        format = SIMPLE_DATE_FORMAT_2.format(period_nzn_2_6m.defineDeadline(SIMPLE_DATE_FORMAT_2.parse("2021-07-02 03:03:03")));
@@ -92,7 +92,7 @@ public class PeriodTests {
     public void testPeriod_2() throws ParseException {
         // +1 month deadline
         String format = SIMPLE_DATE_FORMAT_2.format(period_vn_0_28d.defineDeadline(SIMPLE_DATE_FORMAT_2.parse("1993-03-02 03:03:03")));
-        System.out.println(format);
+        IO.println(format);
         Assert.assertEquals("1993-03-30 00:00:00", format);
 
         format = SIMPLE_DATE_FORMAT_2.format(period_vn_0_28d.defineDeadline(SIMPLE_DATE_FORMAT_2.parse("1995-01-31 03:03:03")));

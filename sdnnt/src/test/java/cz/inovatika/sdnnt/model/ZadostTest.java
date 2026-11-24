@@ -203,9 +203,9 @@ public class ZadostTest {
             JSONObject serialized = zadost.toJSON();
             boolean equalsJSON = doc.keySet().equals(serialized.keySet());
             if (!equalsJSON) {
-                System.out.println(doc.keySet());
-                System.out.println(serialized.keySet());
-                System.out.println(String.format("Invalid item %d", i));
+                IO.println(doc.keySet());
+                IO.println(serialized.keySet());
+                IO.println(String.format("Invalid item %d", i));
             }
 
             Assert.assertTrue(equalsJSON);
@@ -223,9 +223,9 @@ public class ZadostTest {
 
             boolean equalsSOLR = doc.keySet().equals(new HashSet<>(fieldNames));
             if (!equalsSOLR) {
-                System.out.println(doc.keySet());
-                System.out.println(new HashSet<>(fieldNames));
-                System.out.println(String.format("Invalid item %d", i));
+                IO.println(doc.keySet());
+                IO.println(new HashSet<>(fieldNames));
+                IO.println(String.format("Invalid item %d", i));
 
             }
             Assert.assertTrue(doc.keySet().equals(new HashSet<>(fieldNames)));

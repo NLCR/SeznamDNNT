@@ -20,13 +20,13 @@ public class ZadostWorkflowTest {
         Workflow workflow = ZadostWorkflowFactory.create(zadost);
         while((state = workflow.nextState()) != null && !state.isFinalSate()) {
             state.switchState("mojeid", zadost.getUser(), zadost.getId(), null, null);
-            Assert.assertTrue(state.getCuratorState().name().equals(expectedStates.remove(0)));
+            Assert.assertTrue(state.getCuratorState().name().equals(expectedStates.removeFirst()));
             Assert.assertTrue(state.getLicense() == null || state.getLicense().name().equals("dnnto"));
         }
         Assert.assertTrue(state.isFinalSate());
         if (state.isFinalSate()) {
             state.switchState("mojeid", zadost.getUser(), zadost.getId(), null, null);
-            Assert.assertTrue(state.getCuratorState().name().equals(expectedStates.remove(0)));
+            Assert.assertTrue(state.getCuratorState().name().equals(expectedStates.removeFirst()));
             Assert.assertTrue(state.getLicense().name().equals("dnnto"));
         }
     }
@@ -59,7 +59,7 @@ public class ZadostWorkflowTest {
         map.put("A", "dnnto");
 
         while((state = workflow.nextState()) != null && !state.isFinalSate()) {
-            String remove = expectedStates.remove(0);
+            String remove = expectedStates.removeFirst();
             Assert.assertEquals(CuratorItemState.valueOf(remove), state.getCuratorState());
             if (map.containsKey(remove)) {
                 Assert.assertEquals(state.getLicense(), License.valueOf(map.get(remove)));
@@ -68,7 +68,7 @@ public class ZadostWorkflowTest {
         }
 
         if (state.isFinalSate()) {
-            String remove = expectedStates.remove(0);
+            String remove = expectedStates.removeFirst();
             Assert.assertEquals(CuratorItemState.valueOf(remove), state.getCuratorState());
             if (map.containsKey(remove)) {
                 Assert.assertEquals(state.getLicense(), License.valueOf(map.get(remove)));
@@ -125,7 +125,7 @@ public class ZadostWorkflowTest {
             owner.switchWorkflowState(null, null, state.getCuratorState() ,  null,false , state.getPeriod(), "mojeid", zadost.getUser(), zadost.getId());
         }
         if (state.isFinalSate()) {
-            System.out.println(state.getCuratorState());
+            IO.println(state.getCuratorState());
             Assert.assertEquals(state.getCuratorState(), CuratorItemState.D);
             Assert.assertTrue(state.getLicense() == null);
         }

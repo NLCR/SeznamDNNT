@@ -59,8 +59,8 @@ public class MarcRecordUtilsToRefactor {
                           //List<SubField> list = df.getSubFields().get(code);
                           
                           if (df.getSubFields().get(code) != null && 
-                                  df.getSubFields().get(code).get(0) != null && 
-                                  df.getSubFields().get(code).get(0).getValue() != null) {
+                                  df.getSubFields().get(code).getFirst() != null && 
+                                  df.getSubFields().get(code).getFirst().getValue() != null) {
 
                               List<SubField> list2 = df.getSubFields().get(code);
                               for (SubField sField : list2) {
@@ -82,13 +82,13 @@ public class MarcRecordUtilsToRefactor {
             datum_stavu.setTime(0);
             for (DataField df : dataFields.get("992")) {
               JSONObject h = new JSONObject();
-              String stav = df.getSubFields().get("s").get(0).getValue();
+              String stav = df.getSubFields().get("s").getFirst().getValue();
               //List<String> states = df.getSubFields().get("s").stream().map(SubField::getValue).collect(Collectors.toList());
               if (df.getSubFields().containsKey("s")) {
                 h.put("stav", stav);
               }
               if (df.getSubFields().containsKey("a")) {
-                String ds = df.getSubFields().get("a").get(0).getValue();
+                String ds = df.getSubFields().get("a").getFirst().getValue();
                 try {
                   Date d = dformat.parse(ds);
                   h.put("date", ds);
@@ -103,7 +103,7 @@ public class MarcRecordUtilsToRefactor {
 
               }
               if (df.getSubFields().containsKey("b")) {
-                h.put("user", df.getSubFields().get("b").get(0).getValue());
+                h.put("user", df.getSubFields().get("b").getFirst().getValue());
               }
                   
               
@@ -144,9 +144,9 @@ public class MarcRecordUtilsToRefactor {
                 } else if (isPXCombination(states)) {
                   List<DataField> list = dataFields.get("992");
                   List<String> collectedstates = collectHistoryStates(list);
-                  String lastState = !collectedstates.isEmpty()  ? collectedstates.remove(collectedstates.size() - 1) : "PX";
+                  String lastState = !collectedstates.isEmpty()  ? collectedstates.removeLast() : "PX";
                   if (lastState.equals("PX") && !collectedstates.isEmpty()) {
-                      lastState  = collectedstates.remove(collectedstates.size() -1);
+                      lastState  = collectedstates.removeLast();
                   }
                   sdoc.setField("dntstav", Arrays.asList(lastState));
                   sdoc.setField(KURATORSTAV_FIELD, Arrays.asList("PX"));
@@ -191,7 +191,7 @@ public class MarcRecordUtilsToRefactor {
             for (DataField df : dataFields.get("956")) {
               JSONObject h = new JSONObject();
               if (df.getSubFields().containsKey("u")) {
-                h.put("link", df.getSubFields().get("u").get(0).getValue());
+                h.put("link", df.getSubFields().get("u").getFirst().getValue());
               }
               if (df.getSubFields().containsKey("9")) {
                 for (SubField sf: df.getSubFields().get("9")) {
@@ -226,10 +226,10 @@ public class MarcRecordUtilsToRefactor {
                 //if (h.getJSONArray("stav"))
               }
               if (df.getSubFields().containsKey("x")) {
-                h.put("cislo", df.getSubFields().get("x").get(0).getValue());
+                h.put("cislo", df.getSubFields().get("x").getFirst().getValue());
               }
               if (df.getSubFields().containsKey("y")) {
-                h.put("rocnik", df.getSubFields().get("y").get(0).getValue());
+                h.put("rocnik", df.getSubFields().get("y").getFirst().getValue());
               }
 
               sdoc.addField("granularity", h.toString());
@@ -273,7 +273,7 @@ public class MarcRecordUtilsToRefactor {
 
 
     public static boolean isOnlyACombiation(List<String> states) {
-      return states.size() == 1 && (states.get(0).equals("A") || (states.get(0).equals("PA")));
+      return states.size() == 1 && (states.getFirst().equals("A") || (states.getFirst().equals("PA")));
     }
 
     public static void addEAN(SolrInputDocument sdoc, Map<String, List<DataField>> dataFields ) {
@@ -342,7 +342,7 @@ public class MarcRecordUtilsToRefactor {
         //Obratit v pripade ind1=1, jinak nechat)
         String f100a = (String) sdoc.getFieldValue("marc_100a");
         if (dataFields.containsKey("100") && f100a != null) {
-          String ind1 = dataFields.get("100").get(0).ind1;
+          String ind1 = dataFields.get("100").getFirst().ind1;
           if ("1".equals(ind1) && !"".equals(f100a)) {
             String[] split = f100a.split(",", 2);
             if (split.length == 2) {
@@ -444,8 +444,8 @@ public class MarcRecordUtilsToRefactor {
       String author = "";
       if (sdoc.containsKey("marc_" + tag + "a")) {
         // If an author exists, combine it with a title
-        String ind1 = dataFields.get(tag).get(0).ind1;
-        String f = dataFields.get(tag).get(0).subFields.get("a").get(0).value;
+        String ind1 = dataFields.get(tag).getFirst().ind1;
+        String f = dataFields.get(tag).getFirst().subFields.get("a").getFirst().value;
         if ("1".equals(ind1)) {
           String[] split = f.split(",", 2);
           if (split.length == 2) {
@@ -521,7 +521,7 @@ public class MarcRecordUtilsToRefactor {
 
     // license
     Object fieldValue = doc.getFieldValue(LICENSE_FIELD);
-    mr.license = (fieldValue instanceof  List  && !((List<?>)fieldValue).isEmpty()) ? ((List<?>) fieldValue).get(0).toString() : (String) fieldValue;
+    mr.license = (fieldValue instanceof  List<?> l  && !l.isEmpty()) ? l.getFirst().toString() : (String) fieldValue;
     mr.licenseHistory = (List<String>) doc.getFieldValues(LICENSE_HISTORY_FIELD);
 
     if (doc.containsKey(GRANULARITY_FIELD)) {

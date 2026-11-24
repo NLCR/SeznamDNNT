@@ -15,13 +15,13 @@ import java.util.Set;
 public interface PXKrameriusService extends RequestService, LoggerAware {
     
     public enum CheckResults {
-        public_dl_results, disable_ctx_results;
+        public_dl_results, disable_ctx_results
     }
     
     
     public enum DataTypeCheck {
         live, // live instance
-        granularity; // previous granularity fetch
+        granularity // previous granularity fetch
     }
     
     public Map<CheckResults,Set<String>> check();

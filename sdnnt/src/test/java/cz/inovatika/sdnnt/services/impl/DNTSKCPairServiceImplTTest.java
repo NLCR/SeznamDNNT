@@ -96,12 +96,12 @@ public class DNTSKCPairServiceImplTTest {
                     .setStart(0);
             SolrDocumentList docs = client.query(DataCollections.catalog.name(), query).getResults();
             Assert.assertTrue(docs.getNumFound() == 1);
-            MarcRecord origin = MarcRecord.fromDocDep(docs.get(0));
+            MarcRecord origin = MarcRecord.fromDocDep(docs.getFirst());
             Assert.assertTrue(origin.dntstav != null);
             Assert.assertTrue(origin.kuratorstav != null);
-            Assert.assertTrue(origin.dntstav.get(0).equals("D"));
-            Assert.assertTrue(origin.kuratorstav.get(0).equals("D"));
-            Assert.assertTrue(origin.kuratorstav.get(0).equals("D"));
+            Assert.assertTrue(origin.dntstav.getFirst().equals("D"));
+            Assert.assertTrue(origin.kuratorstav.getFirst().equals("D"));
+            Assert.assertTrue(origin.kuratorstav.getFirst().equals("D"));
             Assert.assertTrue(origin.followers != null);
             Assert.assertTrue(origin.followers.equals(Arrays.asList("oai:aleph-nkp.cz:SKC01-000995692")));
             
@@ -112,11 +112,11 @@ public class DNTSKCPairServiceImplTTest {
                     .setStart(0);
             docs = client.query(DataCollections.catalog.name(), query).getResults();
             Assert.assertTrue(docs.getNumFound() == 1);
-            MarcRecord follower = MarcRecord.fromDocDep(docs.get(0));
+            MarcRecord follower = MarcRecord.fromDocDep(docs.getFirst());
             Assert.assertTrue(follower.dntstav != null);
             Assert.assertTrue(follower.kuratorstav != null);
-            Assert.assertTrue(follower.dntstav.get(0).equals("A"));
-            Assert.assertTrue(follower.kuratorstav.get(0).equals("A"));
+            Assert.assertTrue(follower.dntstav.getFirst().equals("A"));
+            Assert.assertTrue(follower.kuratorstav.getFirst().equals("A"));
             Assert.assertTrue(follower.license.equals("dnnto"));
         }
     }

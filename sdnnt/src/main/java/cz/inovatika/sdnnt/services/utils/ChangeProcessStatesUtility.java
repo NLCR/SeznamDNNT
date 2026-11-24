@@ -76,14 +76,12 @@ public class ChangeProcessStatesUtility {
         if (gItem.has(key)) {
             boolean shoudRemove = false;
             Object object = gItem.get(key);
-            if (object instanceof JSONArray) {
-                JSONArray stavArray = (JSONArray) object;
+            if (object instanceof JSONArray stavArray) {
                 if (stavArray.length() > 0 && stavArray.getString(0).equals(expectedPrev.name())) {
                     stavArray.remove(0);
                     shoudRemove = true;
                 }
-            } else if (object instanceof String) {
-                String stv = (String) object;
+            } else if (object instanceof String stv) {
                 if(stv.equals(expectedPrev.name())) {
                     shoudRemove = true;
                 }

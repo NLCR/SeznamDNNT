@@ -211,7 +211,7 @@ public class ChangeStateFromCurratorActionImpl implements ChangeStateFromCurrato
         
         ChangeStateFromCurratorActionImpl set = new ChangeStateFromCurratorActionImpl("", iteration, results);
         List<String> check = set.check();
-        System.out.println(check);
+        IO.println(check);
         set.update(check);
         
     }

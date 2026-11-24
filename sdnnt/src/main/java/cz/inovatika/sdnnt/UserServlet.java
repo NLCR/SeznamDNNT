@@ -679,8 +679,7 @@ public class UserServlet extends HttpServlet {
                 JSONArray institutions = Options.getInstance().getJSONArray("institutions");
                 if (institutions != null) {
                     institutions.forEach(i-> { 
-                        if (i instanceof JSONObject) {
-                            JSONObject iObj = (JSONObject) i;
+                        if (i instanceof JSONObject iObj) {
                             config.add(iObj.optString("acronym"));
                         }
                     });
@@ -716,8 +715,7 @@ public class UserServlet extends HttpServlet {
                     JSONArray institutions = Options.getInstance().getJSONArray("institutions");
                     if (institutions != null) {
                         for (Object i : institutions) {
-                            if (i instanceof JSONObject) {
-                                JSONObject iObj = (JSONObject) i;
+                            if (i instanceof JSONObject iObj) {
                                 registerInstitution.add(iObj.optString("acronym"));
                             }
                             

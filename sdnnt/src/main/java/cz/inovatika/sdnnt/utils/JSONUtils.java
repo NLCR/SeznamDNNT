@@ -14,8 +14,7 @@ public class JSONUtils {
     public static List<String> list(JSONObject parent, String key) {
         Object opt = parent.opt(key);
         if (opt != null) {
-            if (opt instanceof JSONArray) {
-                JSONArray arr = (JSONArray) opt;
+            if (opt instanceof JSONArray arr) {
                 List<String> retvals = new ArrayList<>();
                 for (int i = 0; i < arr.length(); i++) {
                     retvals.add(arr.get(i).toString());
@@ -31,8 +30,7 @@ public class JSONUtils {
     
     public static String first(JSONObject parent, String key) {
         Object opt = parent.opt(key);
-        if (opt instanceof JSONArray) {
-            JSONArray arr = (JSONArray) opt;
+        if (opt instanceof JSONArray arr) {
             return arr.getString(0);
         } else {
             return (String) opt;

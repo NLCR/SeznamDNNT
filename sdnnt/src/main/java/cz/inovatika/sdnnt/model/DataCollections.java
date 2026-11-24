@@ -12,5 +12,5 @@ public enum DataCollections {
     imports,
     imports_documents,
     
-    institutions;
+    institutions
 }

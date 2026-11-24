@@ -488,7 +488,7 @@ public class DNNTRequestApiServiceImpl extends RequestApiService {
                 String m910x = splitted[1].trim();
                 List<String> found = DuplicateUtils.findBy910ax(solr, m910a, m910x);
                 if (found.size() == 1) {
-                    documentId = found.get(0);
+                    documentId = found.getFirst();
                 }
             }
         }

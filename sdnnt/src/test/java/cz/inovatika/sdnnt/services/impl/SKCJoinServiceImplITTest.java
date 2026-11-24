@@ -84,9 +84,9 @@ public class SKCJoinServiceImplITTest {
                         .setSort("subject_id", SolrQuery.ORDER.asc));
 
         Assert.assertEquals(2, response.getResults().getNumFound());
-        Assert.assertEquals("SKCJoinServiceImpl", response.getResults().get(0).getFieldValue("source"));
+        Assert.assertEquals("SKCJoinServiceImpl", response.getResults().getFirst().getFieldValue("source"));
 
-        JSONObject firstPayload = new JSONObject(response.getResults().get(0).getFieldValue("payload").toString());
+        JSONObject firstPayload = new JSONObject(response.getResults().getFirst().getFieldValue("payload").toString());
         JSONObject secondPayload = new JSONObject(response.getResults().get(1).getFieldValue("payload").toString());
         Assert.assertEquals("SKC_1", firstPayload.getString("detected_case"));
         Assert.assertEquals("SKC_4", firstPayload.getString("previous_comment"));
@@ -130,15 +130,15 @@ public class SKCJoinServiceImplITTest {
                         .addFilterQuery("status:ready"));
 
         Assert.assertEquals(1, response.getResults().getNumFound());
-        Assert.assertEquals("curator", response.getResults().get(0).getFieldValue("channel"));
-        Assert.assertEquals("SKCJoinServiceImpl", response.getResults().get(0).getFieldValue("source"));
-        Assert.assertEquals("catalog", response.getResults().get(0).getFieldValue("subject_type"));
+        Assert.assertEquals("curator", response.getResults().getFirst().getFieldValue("channel"));
+        Assert.assertEquals("SKCJoinServiceImpl", response.getResults().getFirst().getFieldValue("source"));
+        Assert.assertEquals("catalog", response.getResults().getFirst().getFieldValue("subject_type"));
         Assert.assertEquals("oai:aleph-nkp.cz:DNT01-000000001",
-                response.getResults().get(0).getFieldValue("subject_id"));
+                response.getResults().getFirst().getFieldValue("subject_id"));
         Assert.assertEquals("oai:aleph-nkp.cz:DNT01-000000001",
-                response.getResults().get(0).getFieldValue("origin_identifier"));
+                response.getResults().getFirst().getFieldValue("origin_identifier"));
 
-        JSONObject payload = new JSONObject(response.getResults().get(0).getFieldValue("payload").toString());
+        JSONObject payload = new JSONObject(response.getResults().getFirst().getFieldValue("payload").toString());
         Assert.assertEquals("oai:aleph-nkp.cz:DNT01-000000001", payload.getString("identifier"));
         Assert.assertEquals("SKC_2a", payload.getString("detected_case"));
         Assert.assertEquals("SKC_4b", payload.getString("previous_comment"));
@@ -219,7 +219,7 @@ public class SKCJoinServiceImplITTest {
 
                 Assert.assertEquals("from@testovic.cz", from.getLeft());
                 Assert.assertEquals(1, recipients.size());
-                Assert.assertEquals("kurator@testovic.cz", recipients.get(0).getLeft());
+                Assert.assertEquals("kurator@testovic.cz", recipients.getFirst().getLeft());
                 Assert.assertEquals("SKCJoin test", subject);
                 Assert.assertTrue(text.contains("Pocet zaznamu: 2"));
                 Assert.assertTrue(text.contains("oai:aleph-nkp.cz:DNT01-000000001"));
@@ -290,7 +290,7 @@ public class SKCJoinServiceImplITTest {
                 String text = (String) EasyMock.getCurrentArguments()[3];
 
                 Assert.assertEquals(2, recipients.size());
-                Assert.assertEquals("kurator@testovic.cz", recipients.get(0).getLeft());
+                Assert.assertEquals("kurator@testovic.cz", recipients.getFirst().getLeft());
                 Assert.assertEquals("main@testovic.cz", recipients.get(1).getLeft());
                 Assert.assertTrue(text.contains("Pocet zaznamu: 2"));
                 Assert.assertTrue(text.contains("oai:aleph-nkp.cz:DNT01-000000001"));

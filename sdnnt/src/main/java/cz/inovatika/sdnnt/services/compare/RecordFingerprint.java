@@ -144,7 +144,7 @@ public final class RecordFingerprint {
             Set<Pair<String,String>> diff = diff(oldFp.masterlinks, masterlinks);
             if (diff != null && diff.size() == 0) {
                 boolean b = Objects.equals(this.masterlinks, oldFp.masterlinks);
-                System.out.println(b);
+                IO.println(b);
             }
             sb.append(String.format("  [MASTERLINKS]: Změna v odkazech (Pocet rozdílů %d, rozdily: %s)\n", diff.size(), diff));
         }
@@ -259,9 +259,8 @@ public final class RecordFingerprint {
             Object value = json.get(key);
 
             sb.append("\"").append(key).append("\":");
-            if (value instanceof JSONArray) {
+            if (value instanceof JSONArray arr) {
                 List<String> list = new ArrayList<>();
-                JSONArray arr = (JSONArray) value;
                 for (int j = 0; j < arr.length(); j++) {
                     list.add(arr.get(j).toString());
                 }

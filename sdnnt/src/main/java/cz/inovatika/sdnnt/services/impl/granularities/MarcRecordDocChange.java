@@ -36,7 +36,7 @@ public class MarcRecordDocChange extends GranularityDocChange {
     
     protected String getDNTStav() {
         if (this.rec != null && this.rec != null && !this.rec.dntstav.isEmpty()) {
-            return this.rec.dntstav.get(0);
+            return this.rec.dntstav.getFirst();
         } else return null;
     }
     

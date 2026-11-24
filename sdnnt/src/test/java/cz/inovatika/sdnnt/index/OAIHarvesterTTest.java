@@ -72,7 +72,7 @@ public class OAIHarvesterTTest {
                 SolrDocumentList catalogDocs = client.query(DataCollections.catalog.name(), catalogQuery).getResults();
                 Assert.assertTrue(catalogDocs.size() == 1);
                 
-                MarcRecord fDoc = MarcRecord.fromDocDep(catalogDocs.get(0));
+                MarcRecord fDoc = MarcRecord.fromDocDep(catalogDocs.getFirst());
 
                 Assert.assertNotNull(fDoc.dntstav);
                 Assert.assertTrue(fDoc.dntstav.equals(Arrays.asList("A")));
@@ -117,14 +117,14 @@ public class OAIHarvesterTTest {
                 SolrDocumentList catalogDocs = client.query(DataCollections.catalog.name(), catalogQuery).getResults();
                 Assert.assertTrue(catalogDocs.size() == 1);
                 
-                MarcRecord changedFormatDoc = MarcRecord.fromDocDep(catalogDocs.get(0));
+                MarcRecord changedFormatDoc = MarcRecord.fromDocDep(catalogDocs.getFirst());
                 Assert.assertTrue("VM".equals(changedFormatDoc.fmt));
 
                 catalogQuery = new SolrQuery("identifier:\"oai:aleph-nkp.cz:SKC01-001579047\"")
                         .setRows(1000);
                 catalogDocs = client.query(DataCollections.catalog.name(), catalogQuery).getResults();
                 Assert.assertTrue(catalogDocs.size() == 1);
-                MarcRecord changedPlace = MarcRecord.fromDocDep(catalogDocs.get(0));
+                MarcRecord changedPlace = MarcRecord.fromDocDep(catalogDocs.getFirst());
                 //System.out.println("control field "+changedPlace.controlFields.get("008"));
                 SolrInputDocument solrDoc = changedPlace.toSolrDoc();
                 Assert.assertTrue(solrDoc.containsKey("place_of_pub"));

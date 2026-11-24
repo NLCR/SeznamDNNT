@@ -30,9 +30,9 @@ public class PublisherInfoCleaner {
         String input3 = "Albatros Media a.s.";
         String input4 = "Nakladatelství XYZ";
 
-        System.out.println(normalizePublisher(input1)); // [sro]
-        System.out.println(normalizePublisher(input2)); // [as]
-        System.out.println(normalizePublisher(input3)); // [as]
-        System.out.println(normalizePublisher(input4)); // [nakladatelstvi]
+        IO.println(normalizePublisher(input1)); // [sro]
+        IO.println(normalizePublisher(input2)); // [as]
+        IO.println(normalizePublisher(input3)); // [as]
+        IO.println(normalizePublisher(input4)); // [nakladatelstvi]
     }
 }

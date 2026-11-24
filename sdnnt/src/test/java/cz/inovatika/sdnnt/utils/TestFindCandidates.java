@@ -83,7 +83,7 @@ public class TestFindCandidates {
         Pair<Case,List<String>> findSKCFollowers = null;
         if (mRec != null) {
             findSKCFollowers = DuplicateSKCUtils.findSKCFollowers(client, mRec);
-            System.out.println(id+" => "+findSKCFollowers);
+            IO.println(id + " => " + findSKCFollowers);
         }
         return findSKCFollowers;
     }
@@ -92,80 +92,80 @@ public class TestFindCandidates {
             throws JsonProcessingException, SolrServerException, IOException {
 
         marcId(client,"oai:aleph-nkp.cz:SKC01-000443789");
-        System.out.println("Expecting oai:aleph-nkp.cz:SKC01-009552336");
+        IO.println("Expecting oai:aleph-nkp.cz:SKC01-009552336");
 
         marcId(client,"oai:aleph-nkp.cz:SKC01-001635354");
-        System.out.println("Expecting oai:aleph-nkp.cz:SKC01-009552640");
+        IO.println("Expecting oai:aleph-nkp.cz:SKC01-009552640");
 
         marcId(client,"oai:aleph-nkp.cz:SKC01-000496649");
-        System.out.println("Expecting oai:aleph-nkp.cz:SKC01-009544838");
+        IO.println("Expecting oai:aleph-nkp.cz:SKC01-009544838");
 
         marcId(client,"oai:aleph-nkp.cz:SKC01-000895870");
-        System.out.println("Expecting oai:aleph-nkp.cz:SKC01-002716444");
+        IO.println("Expecting oai:aleph-nkp.cz:SKC01-002716444");
 
         marcId(client,"oai:aleph-nkp.cz:SKC01-007244876");
-        System.out.println("Expecting oai:aleph-nkp.cz:SKC01-008202989");
+        IO.println("Expecting oai:aleph-nkp.cz:SKC01-008202989");
 
         marcId(client,"oai:aleph-nkp.cz:SKC01-000889174");
-        System.out.println("Expecting oai:aleph-nkp.cz:SKC01-002215428");
+        IO.println("Expecting oai:aleph-nkp.cz:SKC01-002215428");
         
         marcId(client,"oai:aleph-nkp.cz:SKC01-000433419");
-        System.out.println("Expecting oai:aleph-nkp.cz:SKC01-007863491");
+        IO.println("Expecting oai:aleph-nkp.cz:SKC01-007863491");
 
         marcId(client,"oai:aleph-nkp.cz:SKC01-000908631");
-        System.out.println("Expecting oai:aleph-nkp.cz:SKC01-005044279");
+        IO.println("Expecting oai:aleph-nkp.cz:SKC01-005044279");
 
         marcId(client,"oai:aleph-nkp.cz:SKC01-001038063");
-        System.out.println("Expecting oai:aleph-nkp.cz:SKC01-007545258");
+        IO.println("Expecting oai:aleph-nkp.cz:SKC01-007545258");
 
         marcId(client,"oai:aleph-nkp.cz:SKC01-000091644");
-        System.out.println("Expecting oai:aleph-nkp.cz:SKC01-009552821");
+        IO.println("Expecting oai:aleph-nkp.cz:SKC01-009552821");
 
         marcId(client,"oai:aleph-nkp.cz:SKC01-000567384");
-        System.out.println("No record");
+        IO.println("No record");
 
         marcId(client,"oai:aleph-nkp.cz:SKC01-000641203");
-        System.out.println("Expecting  oai:aleph-nkp.cz:SKC01-009553375");
+        IO.println("Expecting  oai:aleph-nkp.cz:SKC01-009553375");
 
         marcId(client,"oai:aleph-nkp.cz:SKC01-000782689");
-        System.out.println("Expecting  oai:aleph-nkp.cz:SKC01-000782688");
+        IO.println("Expecting  oai:aleph-nkp.cz:SKC01-000782688");
 
         marcId(client,"oai:aleph-nkp.cz:SKC01-000707837");
-        System.out.println("Expecting  oai:aleph-nkp.cz:SKC01-003209434");
+        IO.println("Expecting  oai:aleph-nkp.cz:SKC01-003209434");
 
         marcId(client,"oai:aleph-nkp.cz:SKC01-002320119");
-        System.out.println("Expecting  oai:aleph-nkp.cz:SKC01-000789960");
+        IO.println("Expecting  oai:aleph-nkp.cz:SKC01-000789960");
         
         marcId(client,"oai:aleph-nkp.cz:SKC01-000505245");
-        System.out.println("Expecting  oai:aleph-nkp.cz:SKC01-000635066");
+        IO.println("Expecting  oai:aleph-nkp.cz:SKC01-000635066");
         
         marcId(client,"oai:aleph-nkp.cz:SKC01-000596247");
-        System.out.println("Expecting  oai:aleph-nkp.cz:SKC01-000635066");
+        IO.println("Expecting  oai:aleph-nkp.cz:SKC01-000635066");
 
         
         marcId(client,"oai:aleph-nkp.cz:SKC01-000596247");
-        System.out.println("Expecting  oai:aleph-nkp.cz:SKC01-000635066");
+        IO.println("Expecting  oai:aleph-nkp.cz:SKC01-000635066");
 
         marcId(client,"oai:aleph-nkp.cz:SKC01-001066168");
-        System.out.println("Expecting  oai:aleph-nkp.cz:SKC01-002265469");
+        IO.println("Expecting  oai:aleph-nkp.cz:SKC01-002265469");
         
         marcId(client,"oai:aleph-nkp.cz:SKC01-000467799");
-        System.out.println("Expecting  oai:aleph-nkp.cz:SKC01-000464801");
+        IO.println("Expecting  oai:aleph-nkp.cz:SKC01-000464801");
         
         marcId(client,"oai:aleph-nkp.cz:SKC01-000587117");
-        System.out.println("Expecting  oai:aleph-nkp.cz:SKC01-000614648");
+        IO.println("Expecting  oai:aleph-nkp.cz:SKC01-000614648");
 
         marcId(client,"oai:aleph-nkp.cz:SKC01-002862937");
-        System.out.println("Expecting  oai:aleph-nkp.cz:SKC01-005598178");
+        IO.println("Expecting  oai:aleph-nkp.cz:SKC01-005598178");
 
         marcId(client,"oai:aleph-nkp.cz:SKC01-007152213");
-        System.out.println("Expecting  oai:aleph-nkp.cz:SKC01-000511554");
+        IO.println("Expecting  oai:aleph-nkp.cz:SKC01-000511554");
 
         marcId(client,"oai:aleph-nkp.cz:SKC01-003370848");
-        System.out.println("Expecting  oai:aleph-nkp.cz:SKC01-006805750");
+        IO.println("Expecting  oai:aleph-nkp.cz:SKC01-006805750");
 
         marcId(client,"oai:aleph-nkp.cz:SKC01-000909403");
-        System.out.println("Expecting  oai:aleph-nkp.cz:SKC01-005455737");
+        IO.println("Expecting  oai:aleph-nkp.cz:SKC01-005455737");
         //oai:aleph-nkp.cz:SKC01-000596247
         //oai:aleph-nkp.cz:SKC01-000505245
     }    
@@ -174,65 +174,65 @@ public class TestFindCandidates {
             throws JsonProcessingException, SolrServerException, IOException {
 
         marcId(client,"oai:aleph-nkp.cz:SKC01-002046715");
-        System.out.println("Expecting no record");
+        IO.println("Expecting no record");
 
         marcId(client,"oai:aleph-nkp.cz:SKC01-001813225");
-        System.out.println("Expecting no record");
+        IO.println("Expecting no record");
 
         marcId(client,"oai:aleph-nkp.cz:SKC01-000785658");
-        System.out.println("Expecting no record");
+        IO.println("Expecting no record");
 
         marcId(client,"oai:aleph-nkp.cz:SKC01-000785658");
-        System.out.println("Expecting no record");
+        IO.println("Expecting no record");
 
         marcId(client,"oai:aleph-nkp.cz:SKC01-008768253");
-        System.out.println("Expecting oai:aleph-nkp.cz:SKC01-000890002");
+        IO.println("Expecting oai:aleph-nkp.cz:SKC01-000890002");
 
         marcId(client,"oai:aleph-nkp.cz:SKC01-004947544");
-        System.out.println("Expecting oai:aleph-nkp.cz:SKC01-009552727");
+        IO.println("Expecting oai:aleph-nkp.cz:SKC01-009552727");
 
         marcId(client,"oai:aleph-nkp.cz:SKC01-002319979");
-        System.out.println("Expecting oai:aleph-nkp.cz:SKC01-004668043");
+        IO.println("Expecting oai:aleph-nkp.cz:SKC01-004668043");
 
         marcId(client,"oai:aleph-nkp.cz:SKC01-005965771");
-        System.out.println("Expecting oai:aleph-nkp.cz:SKC01-000427160");
+        IO.println("Expecting oai:aleph-nkp.cz:SKC01-000427160");
         
         marcId(client,"oai:aleph-nkp.cz:SKC01-005965772");
-        System.out.println("Expecting oai:aleph-nkp.cz:SKC01-000408694");
+        IO.println("Expecting oai:aleph-nkp.cz:SKC01-000408694");
         
         marcId(client,"oai:aleph-nkp.cz:SKC01-008120674");
-        System.out.println("Expecting oai:aleph-nkp.cz:SKC01-000592230");
+        IO.println("Expecting oai:aleph-nkp.cz:SKC01-000592230");
         
         marcId(client, "oai:aleph-nkp.cz:SKC01-008768214");
-        System.out.println("Expecting oai:aleph-nkp.cz:SKC01-001456465");
+        IO.println("Expecting oai:aleph-nkp.cz:SKC01-001456465");
 
         marcId(client, "oai:aleph-nkp.cz:SKC01-002363860");
-        System.out.println("Expecting oai:aleph-nkp.cz:SKC01-005965773");
+        IO.println("Expecting oai:aleph-nkp.cz:SKC01-005965773");
         
         marcId(client, "oai:aleph-nkp.cz:SKC01-002948691");
-        System.out.println("Expecting oai:aleph-nkp.cz:SKC01-008036353");
+        IO.println("Expecting oai:aleph-nkp.cz:SKC01-008036353");
         
         marcId(client, "oai:aleph-nkp.cz:SKC01-000421140");
-        System.out.println("Expecting oai:aleph-nkp.cz:SKC01-005965774");
+        IO.println("Expecting oai:aleph-nkp.cz:SKC01-005965774");
 
         marcId(client, "oai:aleph-nkp.cz:SKC01-003219768");
-        System.out.println("Expecting oai:aleph-nkp.cz:SKC01-000871973");
+        IO.println("Expecting oai:aleph-nkp.cz:SKC01-000871973");
 
         marcId(client, "oai:aleph-nkp.cz:SKC01-001779549");
-        System.out.println("Expecting oai:aleph-nkp.cz:SKC01-000409872");
+        IO.println("Expecting oai:aleph-nkp.cz:SKC01-000409872");
 
         marcId(client, "oai:aleph-nkp.cz:SKC01-001565724");
-        System.out.println("Expecting oai:aleph-nkp.cz:SKC01-000868935");
+        IO.println("Expecting oai:aleph-nkp.cz:SKC01-000868935");
 
         marcId(client, "oai:aleph-nkp.cz:SKC01-001095871");
-        System.out.println("No record");
+        IO.println("No record");
         
         marcId(client, "oai:aleph-nkp.cz:SKC01-000687659");
-        System.out.println("Expecting oai:aleph-nkp.cz:SKC01-009547277");
+        IO.println("Expecting oai:aleph-nkp.cz:SKC01-009547277");
         
 
         marcId(client, "oai:aleph-nkp.cz:SKC01-000687659");
-        System.out.println("Expecting oai:aleph-nkp.cz:SKC01-009547277");
+        IO.println("Expecting oai:aleph-nkp.cz:SKC01-009547277");
 
     }
 
@@ -245,7 +245,7 @@ public class TestFindCandidates {
         mRec = MarcRecord.fromSolrDoc(byId);
         if (mRec != null) {
             findSKCFollowers = DuplicateSKCUtils.findSKCFollowers(client, mRec);
-            System.out.println(id+" => "+findSKCFollowers);
+            IO.println(id + " => " + findSKCFollowers);
         }
     }
 
@@ -255,35 +255,35 @@ public class TestFindCandidates {
         Pair<Case,List<String>> findSKCFollowers = null;
         if (mRec != null) {
             findSKCFollowers = DuplicateSKCUtils.findSKCFollowers(client, mRec);
-            System.out.println("oai:aleph-nkp.cz:SKC01-002046715 => "+findSKCFollowers);
+            IO.println("oai:aleph-nkp.cz:SKC01-002046715 => " + findSKCFollowers);
         }
         
         mRec = MarcRecord.fromIndex("oai:aleph-nkp.cz:SKC01-001813225");
         if (mRec != null) {
             findSKCFollowers = DuplicateSKCUtils.findSKCFollowers(client, mRec);
-            System.out.println("oai:aleph-nkp.cz:SKC01-001813225 =>"+findSKCFollowers);
+            IO.println("oai:aleph-nkp.cz:SKC01-001813225 =>" + findSKCFollowers);
         }
 
         mRec = MarcRecord.fromIndex("oai:aleph-nkp.cz:SKC01-000785658");
         if (mRec != null) {
             findSKCFollowers = DuplicateSKCUtils.findSKCFollowers(client, mRec);
-            System.out.println("oai:aleph-nkp.cz:SKC01-000785658 => "+findSKCFollowers);
+            IO.println("oai:aleph-nkp.cz:SKC01-000785658 => " + findSKCFollowers);
         }
  
         mRec = MarcRecord.fromIndex("oai:aleph-nkp.cz:SKC01-004947544");
         if (mRec != null) {
             findSKCFollowers = DuplicateSKCUtils.findSKCFollowers(client, mRec);
-            System.out.println("oai:aleph-nkp.cz:SKC01-004947544 => "+findSKCFollowers);
+            IO.println("oai:aleph-nkp.cz:SKC01-004947544 => " + findSKCFollowers);
         }
         mRec = MarcRecord.fromIndex("oai:aleph-nkp.cz:SKC01-002319979");
         if (mRec != null) {
             findSKCFollowers = DuplicateSKCUtils.findSKCFollowers(client, mRec);
-            System.out.println("oai:aleph-nkp.cz:SKC01-002319979 => "+findSKCFollowers);
+            IO.println("oai:aleph-nkp.cz:SKC01-002319979 => " + findSKCFollowers);
         }
         mRec = MarcRecord.fromIndex("oai:aleph-nkp.cz:SKC01-002363860");
         if (mRec != null) {
             findSKCFollowers = DuplicateSKCUtils.findSKCFollowers(client, mRec);
-            System.out.println("oai:aleph-nkp.cz:SKC01-002363860 => "+findSKCFollowers);
+            IO.println("oai:aleph-nkp.cz:SKC01-002363860 => " + findSKCFollowers);
         }
 
         marcId(client, "oai:aleph-nkp.cz:SKC01-002948691");

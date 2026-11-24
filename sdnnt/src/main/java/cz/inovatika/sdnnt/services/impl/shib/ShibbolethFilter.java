@@ -137,8 +137,8 @@ public class ShibbolethFilter implements Filter {
     private void userProperties(HttpServletRequest hReq, JSONObject source, JSONObject destination, String firstname) {
         if (source.has(firstname)) {
             Object obj = source.get(firstname);
-            if (obj instanceof JSONObject) {
-                destination.put(firstname, processAttribute(hReq, (JSONObject) obj));
+            if (obj instanceof JSONObject object) {
+                destination.put(firstname, processAttribute(hReq, object));
             } else  {
                 destination.put(firstname, obj.toString());
             }

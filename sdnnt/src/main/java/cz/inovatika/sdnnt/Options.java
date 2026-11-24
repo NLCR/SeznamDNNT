@@ -146,8 +146,8 @@ public class Options {
   public JSONObject jsonObjKey(String key) {
       AtomicReference<JSONObject> reference = new AtomicReference<>();
       process(key, (c)-> {
-          if (c instanceof JSONObject) {
-              reference.set((JSONObject)c);
+          if (c instanceof JSONObject object) {
+              reference.set(object);
           }
       });
       return reference.get();
@@ -156,8 +156,8 @@ public class Options {
   public boolean boolKey(String key, boolean defaultVal) {
       AtomicReference<Boolean> reference = new AtomicReference<>();
       process(key, (c)-> {
-          if (c instanceof Boolean) {
-              reference.set((Boolean)c);
+          if (c instanceof Boolean bool) {
+              reference.set(bool);
           }
       });
       return reference.get() != null ? reference.get() : defaultVal;
@@ -166,8 +166,8 @@ public class Options {
   public int intKey(String key, int defaultVal) {
       AtomicReference<Integer> reference = new AtomicReference<>();
       process(key, (c)-> {
-          if (c instanceof Integer) {
-              reference.set((Integer)c);
+          if (c instanceof Integer i) {
+              reference.set(i);
           }
       });
       return reference.get() != null ? reference.get() : defaultVal;
@@ -177,8 +177,8 @@ public class Options {
   public String stringKey(String key, String defaultVal) {
       AtomicReference<String> reference = new AtomicReference<>();
       process(key, (c)-> {
-          if (c instanceof String) {
-              reference.set((String)c);
+          if (c instanceof String s) {
+              reference.set(s);
           }
       });
       return reference.get() != null ? reference.get() : defaultVal;
@@ -191,7 +191,7 @@ public class Options {
       List<String> stack = new ArrayList<>(Arrays.asList(split));
       JSONObject topOpject = null;
       while(!stack.isEmpty()) {
-          String pop = stack.remove(0);
+          String pop = stack.removeFirst();
           if(stack.isEmpty()) {
               if (topOpject != null &&  topOpject.has(pop)) {
                   consumer.accept(topOpject.opt(pop));

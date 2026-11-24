@@ -116,7 +116,7 @@ public class ImporterUtils {
                 JSONObject lastItem = null;
 
                 if (kuratorstav != null && !kuratorstav.isEmpty()) {
-                    String kStav = kuratorstav.get(0);
+                    String kStav = kuratorstav.getFirst();
                     switch (CuratorItemState.valueOf(kStav)) {
                         case PX:
                         case DX:

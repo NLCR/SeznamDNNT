@@ -18,13 +18,11 @@ public class HistoryTest {
     protected class HistorySolrInputDocument extends SolrInputDocument {
         @Override
         public boolean equals(Object obj) {
-            if (obj instanceof  SolrInputDocument) {
+            if (obj instanceof  SolrInputDocument fDocument) {
                 String myIdentifier = (String) getFieldValue("identifier");
                 String myChanges = (String) getFieldValue("changes");
                 String myType = (String) getFieldValue("type");
                 String myUser = (String) getFieldValue("user");
-
-                SolrInputDocument fDocument = (SolrInputDocument) obj;
                 String fIdentifier = (String) fDocument.getFieldValue("identifier");
                 String fChanges = (String) fDocument.getFieldValue("changes");
                 String fType = (String) fDocument.getFieldValue("type");

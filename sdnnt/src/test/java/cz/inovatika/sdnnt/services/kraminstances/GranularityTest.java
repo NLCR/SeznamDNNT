@@ -64,8 +64,8 @@ public class GranularityTest {
         collected.stream().forEach(gf-> {
             granularity.addGranularityField(gf);
         });
-        
-        
-        System.out.println(granularity);
+
+
+        IO.println(granularity);
     }
 }
