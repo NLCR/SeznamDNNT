@@ -20,6 +20,7 @@
     <endorsed.dir>${project.build.directory}/endorsed</endorsed.dir>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <skipNg>false</skipNg>
+    <skipGitRevision>false</skipGitRevision>
     <context.name>sdnnt</context.name>
 
     <jersey2-version>2.27</jersey2-version>
@@ -229,7 +230,8 @@
     <dependency>
       <groupId>org.easymock</groupId>
       <artifactId>easymock</artifactId>
-      <version>3.0</version>
+      <version>5.7.0</version>
+      <scope>test</scope>
     </dependency>
 
 
@@ -311,6 +313,7 @@
         </executions>
         <configuration>
           <dotGitDirectory>${project.basedir}/.git</dotGitDirectory>
+          <skip>${skipGitRevision}</skip>
           <prefix>git</prefix>
           <verbose>false</verbose>
           <generateGitPropertiesFile>true</generateGitPropertiesFile>

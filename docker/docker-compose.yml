@@ -22,10 +22,11 @@ services:
 
   sdnnt-solr:
     container_name: solr
-    image: solr:9.9.0
+    image: solr:10.1.0
     environment:
       SOLR_JAVA_MEM: "-Xms2g -Xmx16g"
-    command: ["solr-foreground", "-Dsolr.modules=analysis-extras"]
+      SOLR_MODULES: "analysis-extras"
+    command: ["solr-foreground", "--user-managed"]
     volumes:
       - ../solr:/var/solr/data
     ports:
