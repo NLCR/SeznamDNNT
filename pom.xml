@@ -13,6 +13,9 @@
     <module>openapi</module>
     <module>sdnnt</module>
   </modules>
+  <properties>
+    <maven.compiler.release>25</maven.compiler.release>
+  </properties>
   <profiles>
     <profile>
       <id>spotless</id>
