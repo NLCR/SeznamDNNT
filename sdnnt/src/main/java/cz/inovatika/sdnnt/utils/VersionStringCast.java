@@ -21,21 +21,18 @@ public class VersionStringCast {
                 Object o = popped.get(key);
                 if (o instanceof JSONObject) {
                     stack.push((JSONObject)o);
-                } else if (o instanceof JSONArray) {
-                    JSONArray jsonArray = (JSONArray) o;
-                    for (int i=0,ll=jsonArray.length();i<ll;i++) {
-                        Object o1 = jsonArray.get(i);
-                        if (o1 instanceof JSONObject) {
-                            stack.push((JSONObject) o1);
+                } else if (o instanceof JSONArray array) {
+                    for (int i=0,ll=array.length();i<ll;i++) {
+                        JSONObject jsonbj = array.optJSONObject(i);
+                        if (jsonbj != null) {
+                            stack.push(jsonbj);
                         }
                     }
-                } else {
-                    if (key.equals("_version_")) {
-                        long version = popped.getLong("_version_");
-                        popped.remove("_version_");
-                        // cast to string
-                        popped.put("version", ""+version);
-                    }
+                } else if (key.equals("_version_")) {
+                    long version = popped.getLong("_version_");
+                    popped.remove("_version_");
+                    // cast to string
+                    popped.put("version", ""+version);
                 }
 
             });

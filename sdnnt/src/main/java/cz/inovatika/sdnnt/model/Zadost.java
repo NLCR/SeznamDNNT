@@ -208,20 +208,16 @@ public class Zadost implements NotNullAwareObject {
                 }
 
                 // two type of synchronization as text as json
-                if (object instanceof JSONObject) {
-                    JSONObject jsonObject = (JSONObject) object;
+                if (object instanceof JSONObject jsonObject) {
                     jsonObject.keySet().forEach(key -> {
-                        Object process = jsonObject.get(key);
-                        zadost.process.put(key, ZadostProcess.fromJSON(process.toString()));
+                        String process = jsonObject.optString(key);
+                        zadost.process.put(key, ZadostProcess.fromJSON(process));
                     });
 
-                } else if (object instanceof String) {
-
-                    String process = jsonobj.getString(PROCESS_KEY);
+                } else if (object instanceof String process) {
                     JSONObject processObject = new JSONObject(process);
                     processObject.keySet().forEach(key -> {
-                        Object o = processObject.get(key);
-                        zadost.process.put(key, ZadostProcess.fromJSON(o.toString()));
+                        zadost.process.put(key, ZadostProcess.fromJSON(processObject.optString(key)));
                     });
 
 

@@ -8,7 +8,6 @@ import javax.xml.stream.XMLStreamReader;
 import java.io.InputStream;
 import java.util.*;
 import java.util.function.Consumer;
-import java.util.stream.Collectors;
 
 public class XMLReadSupport {
 
@@ -31,7 +30,7 @@ public class XMLReadSupport {
         factory.setProperty(XMLInputFactory.SUPPORT_DTD, false);
 
         XMLStreamReader reader = factory.createXMLStreamReader(this.inputStream);
-        Map<String, Object> currentItem = null;
+        Map<String, List<String>> currentItem = null;
         String currentElement = null;
 
         while (reader.hasNext()) {
@@ -42,13 +41,13 @@ public class XMLReadSupport {
                     currentElement = reader.getLocalName();
 
                     if (itemName.equals(currentElement)) {
-                        currentItem = new HashMap<>();
+                        currentItem = new HashMap<String, List<String>>();
                     } else if (currentItem != null) {
                         if ("PARAM".equals(currentElement)) {
                             handleParam(reader, currentItem);
                             currentElement = null; // Reset, aby CHARACTERS nic nezachytilo
                         } else if ("DELIVERY".equals(currentElement)) {
-                            handleDelivery(reader, currentItem);
+                            handleDelivery(reader);
                             currentElement = null;
                         }
                     }
@@ -69,13 +68,10 @@ public class XMLReadSupport {
                         String id = getFirstId(currentItem);
                         if (itemsToSkip == null || !itemsToSkip.contains(id)) {
                             Map<String, String> processingItm = new HashMap<>();
-                            for (String key: currentItem.keySet()) {
-                                Object val = currentItem.get(key);
-                                if (val instanceof String) {
-                                    processingItm.put(key, (String) val);
-                                } else if (val instanceof List<?>) {
-                                    String strVal = ((List<String>) val).stream().collect(Collectors.joining(","));
-                                    processingItm.put(key, strVal);
+                            for (var entry : currentItem.entrySet()) {
+                                List<String> val = entry.getValue();
+                                if (val != null && !val.isEmpty()) {
+                                    processingItm.put(entry.getKey(), String.join(",", val));
                                 }
                             }
                             itemProcessor.accept(processingItm);
@@ -88,22 +84,10 @@ public class XMLReadSupport {
         }
         reader.close();
     }
-
-    private void addItemValue(Map<String, Object> map, String key, String value) {
-        map.compute(key, (k, existing) -> {
-            if (existing == null) return value;
-            if (existing instanceof List) {
-                ((List<String>) existing).add(value);
-                return existing;
-            }
-            List<String> list = new ArrayList<>();
-            list.add((String) existing);
-            list.add(value);
-            return list;
-        });
+    private void addItemValue(Map<String, List<String>> map, String key, String value) {
+        map.computeIfAbsent(key, k -> new ArrayList<>()).add(value);
     }
-
-    private void handleParam(XMLStreamReader reader, Map<String, Object> currentItem) throws XMLStreamException {
+    private void handleParam(XMLStreamReader reader, Map<String, List<String>> currentItem) throws XMLStreamException {
         String name = null;
         String value = null;
         while (reader.hasNext()) {
@@ -119,16 +103,18 @@ public class XMLReadSupport {
         }
     }
 
-    private void handleDelivery(XMLStreamReader reader, Map<String, Object> currentItem) throws XMLStreamException {
+    private void handleDelivery(XMLStreamReader reader) throws XMLStreamException {
         while (reader.hasNext()) {
             int event = reader.next();
             if (event == XMLStreamConstants.END_ELEMENT && "DELIVERY".equals(reader.getLocalName())) break;
         }
     }
 
-    private String getFirstId(Map<String, Object> item) {
-        Object id = item.get("id");
-        if (id instanceof List) return ((List<?>) id).get(0).toString();
-        return id != null ? id.toString() : null;
+    private String getFirstId(Map<String, List<String>> item) {
+        List<String> idList = item.get("id");
+        if (idList != null && !idList.isEmpty()) {
+            return idList.getFirst();
+        }
+        return null;
     }
 }

@@ -3,6 +3,7 @@ package cz.inovatika.sdnnt.services.impl.granularities;
 import static cz.inovatika.sdnnt.utils.MarcRecordFields.IDENTIFIER_FIELD;
 
 import java.io.IOException;
+import java.util.Collection;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -71,10 +72,11 @@ public class SolrDocChange extends GranularityDocChange {
     
     public JSONArray getGranularity() {
         JSONArray retval = new JSONArray();
-        List<String> granularities =  (List<String>) this.doc.getFieldValue(MarcRecordFields.GRANULARITY_FIELD);
-        if (granularities != null) {
-            granularities.stream().map(JSONObject::new).forEach(retval::put);
-        }
+        if (this.doc.getFieldValue(MarcRecordFields.GRANULARITY_FIELD) instanceof Collection<?> collection)
+            collection.stream()
+                .filter(String.class::isInstance)
+                .map(String.class::cast)
+                .map(JSONObject::new).forEach(retval::put);
         return retval;
     }
 
