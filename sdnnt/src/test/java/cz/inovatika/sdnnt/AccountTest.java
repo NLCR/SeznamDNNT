@@ -1,22 +1,22 @@
 package cz.inovatika.sdnnt;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
+//import java.io.File;
+//import java.io.FileInputStream;
+//import java.io.FileNotFoundException;
 import java.io.IOException;
 
-import org.apache.commons.io.IOUtils;
+//import org.apache.commons.io.IOUtils;
 import org.apache.solr.client.solrj.SolrServerException;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 
-import cz.inovatika.sdnnt.indexer.models.MarcRecord;
-import cz.inovatika.sdnnt.model.CuratorItemState;
-import cz.inovatika.sdnnt.model.Zadost;
-import cz.inovatika.sdnnt.model.workflow.Workflow;
-import cz.inovatika.sdnnt.model.workflow.WorkflowState;
+//import cz.inovatika.sdnnt.indexer.models.MarcRecord;
+//import cz.inovatika.sdnnt.model.CuratorItemState;
+//import cz.inovatika.sdnnt.model.Zadost;
+//import cz.inovatika.sdnnt.model.workflow.Workflow;
+//import cz.inovatika.sdnnt.model.workflow.WorkflowState;
 import cz.inovatika.sdnnt.model.workflow.document.DocumentProxyException;
-import cz.inovatika.sdnnt.model.workflow.document.DocumentWorkflowFactory;
+//import cz.inovatika.sdnnt.model.workflow.document.DocumentWorkflowFactory;
 import cz.inovatika.sdnnt.services.exceptions.AccountException;
 import cz.inovatika.sdnnt.services.exceptions.ConflictException;
 import cz.inovatika.sdnnt.services.impl.AccountServiceImpl;
@@ -35,7 +35,7 @@ public class AccountTest {
         AccountServiceImpl serviceImpl = new AccountServiceImpl();
         serviceImpl.schedulerSwitchStates("bca7dd59-447b-4918-86c1-f9d8fb086be4");
     }
-
+/*
     private static void switchState() throws FileNotFoundException, IOException, JsonProcessingException,
             SolrServerException, DocumentProxyException {
         File file = new File("zadost.json");
@@ -63,5 +63,5 @@ public class AccountTest {
         workflowState.switchState("026a2039-eac6-4afb-a648-c2d4f83673ed", zadost.getUser(), "", null, null);
 
         IO.println(marcRecord.dntstav);
-    }
+    }*/
 }
