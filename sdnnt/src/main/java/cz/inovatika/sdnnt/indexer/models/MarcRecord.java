@@ -20,7 +20,7 @@ import cz.inovatika.sdnnt.model.License;
 import cz.inovatika.sdnnt.utils.DetectYear;
 import cz.inovatika.sdnnt.utils.DetectYear.Bound;
 import cz.inovatika.sdnnt.utils.StringUtils;
-import org.apache.commons.lang3.StringEscapeUtils;
+import org.apache.commons.text.StringEscapeUtils;
 import org.apache.commons.lang3.tuple.Pair;
 import org.apache.solr.client.solrj.SolrClient;
 import org.apache.solr.client.solrj.request.SolrQuery;
@@ -475,7 +475,7 @@ public class MarcRecord {
           
           for (SubField sf : subs) {
               xml.append("<marc:subfield code=\"" + sf.code + "\" >")
-                      .append(StringEscapeUtils.escapeXml(sf.value)).append("</marc:subfield>");
+                      .append(StringEscapeUtils.escapeXml10(sf.value)).append("</marc:subfield>");
           }
           
           xml.append("</marc:datafield>");
