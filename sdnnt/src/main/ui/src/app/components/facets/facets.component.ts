@@ -1,4 +1,4 @@
-import { Component, HostListener, inject, Input, OnInit } from '@angular/core';
+import { Component, HostListener, inject, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FlexModule } from '@angular/flex-layout/flex';
 import { FormControl, FormsModule } from '@angular/forms';
 import { MatButton } from '@angular/material/button';
@@ -22,6 +22,7 @@ import { FacetsUsedComponent } from './facets-used/facets-used.component';
     selector: 'app-facets',
     templateUrl: './facets.component.html',
     styleUrls: ['./facets.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
     FacetsUsedComponent,
     MatAccordion,

@@ -1,6 +1,6 @@
 import { DatePipe, NgClass } from '@angular/common';
 import { HttpParams } from '@angular/common/http';
-import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FlexModule } from '@angular/flex-layout/flex';
 import { MatButtonToggle, MatButtonToggleGroup } from '@angular/material/button-toggle';
 import { MatCard, MatCardActions, MatCardContent } from '@angular/material/card';
@@ -29,6 +29,7 @@ import { PaginatorComponent } from '../../../components/paginator/paginator.comp
     selector: 'app-import',
     templateUrl: './import.component.html',
     styleUrls: ['./import.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
     RouterLink,
     FlexModule,

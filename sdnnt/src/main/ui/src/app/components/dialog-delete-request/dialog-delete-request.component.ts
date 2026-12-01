@@ -1,5 +1,5 @@
 import { CdkScrollable } from '@angular/cdk/scrolling';
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { MatCard, MatCardContent } from '@angular/material/card';
 import { MAT_DIALOG_DATA, MatDialogActions, MatDialogClose, MatDialogContent, MatDialogTitle } from '@angular/material/dialog';
@@ -13,6 +13,7 @@ import { Zadost } from 'src/app/shared/zadost';
     selector: 'app-dialog-delete-request',
     templateUrl: './dialog-delete-request.component.html',
     styleUrls: ['./dialog-delete-request.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [MatDialogTitle, CdkScrollable, MatDialogContent, MatCard, MatCardContent, MatIcon, MatDialogActions, MatButton, MatDialogClose, TranslateModule]
 })
 export class DialogDeleteRequestComponent {

@@ -1,4 +1,4 @@
-import { Component, Input, inject } from '@angular/core';
+import { Component, Input, inject, ChangeDetectionStrategy } from '@angular/core';
 import { AppConfiguration } from 'src/app/app-configuration';
 import { AppService } from 'src/app/app.service';
 import { AppState } from 'src/app/app.state';
@@ -14,6 +14,7 @@ import { TranslateModule } from '@ngx-translate/core';
     selector: 'app-export-item',
     templateUrl: './export-item.component.html',
     styleUrls: ['./export-item.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [MatCard, MatCardHeader, FlexModule, MatCardTitle, MatCardSubtitle, MatCardActions, MatTooltip, MatIcon, TranslateModule]
 })
 export class ExportItemComponent {

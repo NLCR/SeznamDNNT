@@ -1,5 +1,5 @@
 import { CdkScrollable } from '@angular/cdk/scrolling';
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogActions, MatDialogClose, MatDialogContent, MatDialogTitle } from '@angular/material/dialog';
 
 import { MatButton } from '@angular/material/button';
@@ -17,6 +17,7 @@ export interface ExportedFilesData {
     selector: 'app-dialog-exported-files',
     templateUrl: './dialog-exported-files.component.html',
     styleUrls: ['./dialog-exported-files.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [MatDialogTitle, CdkScrollable, MatDialogContent, MatDialogActions, MatButton, MatDialogClose, TranslateModule]
 })
 export class DialogExportedFilesComponent {

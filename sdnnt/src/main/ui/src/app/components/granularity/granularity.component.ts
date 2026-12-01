@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogActions, MatDialogClose, MatDialogContent, MatDialogRef, MatDialogTitle } from '@angular/material/dialog';
 
 import { CdkScrollable } from '@angular/cdk/scrolling';
@@ -10,6 +10,7 @@ import { TranslateModule } from '@ngx-translate/core';
     selector: 'app-granularity',
     templateUrl: './granularity.component.html',
     styleUrls: ['./granularity.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [MatDialogTitle, FormsModule, CdkScrollable, MatDialogContent, MatDialogActions, MatButton, MatDialogClose, TranslateModule]
 })
 export class GranularityComponent {

@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { HttpParams } from '@angular/common/http';
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FlexModule } from '@angular/flex-layout/flex';
 import { MatFormField, MatLabel } from '@angular/material/form-field';
 import { MatOption, MatSelect } from '@angular/material/select';
@@ -13,6 +13,7 @@ import { AppService } from 'src/app/app.service';
     selector: 'app-graphs',
     templateUrl: './graphs.component.html',
     styleUrls: ['./graphs.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FlexModule, NgxEchartsDirective, MatFormField, MatLabel, MatSelect, MatOption, TranslateModule]
 })
 export class GraphsComponent implements OnInit {

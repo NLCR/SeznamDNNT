@@ -1,6 +1,6 @@
 import { CdkScrollable } from '@angular/cdk/scrolling';
 import { DatePipe } from '@angular/common';
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogActions, MatDialogClose, MatDialogContent, MatDialogRef, MatDialogTitle } from '@angular/material/dialog';
 import { MatTab, MatTabGroup } from '@angular/material/tabs';
@@ -22,6 +22,7 @@ export enum KuratorStavColumns {
     selector: 'app-dialog-history',
     templateUrl: './dialog-history.component.html',
     styleUrls: ['./dialog-history.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [MatDialogTitle, CdkScrollable, MatDialogContent, MatTabGroup, MatTab, MatTooltip, MatDialogActions, MatButton, MatDialogClose, DatePipe, TranslateModule]
 })
 export class DialogHistoryComponent implements OnInit {

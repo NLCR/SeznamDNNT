@@ -1,6 +1,6 @@
 import { NgClass } from '@angular/common';
 import { HttpParams } from '@angular/common/http';
-import { Component, HostListener, OnDestroy, OnInit, inject } from '@angular/core';
+import { Component, HostListener, OnDestroy, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FlexModule } from '@angular/flex-layout/flex';
 import { MatButton, MatIconButton } from '@angular/material/button';
 import { MatButtonToggle, MatButtonToggleGroup } from '@angular/material/button-toggle';
@@ -29,6 +29,7 @@ import { ResultItemComponent } from '../../components/result-item/result-item.co
     selector: 'app-search',
     templateUrl: './search.component.html',
     styleUrls: ['./search.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
     FlexModule,
     MatIconButton,

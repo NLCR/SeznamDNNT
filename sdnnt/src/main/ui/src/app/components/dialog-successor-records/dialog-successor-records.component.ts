@@ -1,6 +1,6 @@
 import { CdkScrollable } from '@angular/cdk/scrolling';
 import { KeyValuePipe, NgClass } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatButton } from '@angular/material/button';
 import { MatCard, MatCardContent } from '@angular/material/card';
@@ -20,6 +20,7 @@ import { SolrDocument } from 'src/app/shared/solr-document';
     selector: 'app-dialog-successor-records',
     templateUrl: './dialog-successor-records.component.html',
     styleUrls: ['./dialog-successor-records.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
     MatDialogTitle,
     CdkScrollable,

@@ -1,5 +1,5 @@
 import { CdkScrollable } from '@angular/cdk/scrolling';
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatDialogActions, MatDialogClose, MatDialogContent, MatDialogRef, MatDialogTitle } from '@angular/material/dialog';
 import { MatRadioButton, MatRadioGroup } from '@angular/material/radio';
@@ -19,6 +19,7 @@ import { TranslateModule } from '@ngx-translate/core';
     selector: 'app-dialog-notifications-settings',
     templateUrl: './dialog-notifications-settings.component.html',
     styleUrls: ['./dialog-notifications-settings.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
     MatDialogTitle,
     CdkScrollable,

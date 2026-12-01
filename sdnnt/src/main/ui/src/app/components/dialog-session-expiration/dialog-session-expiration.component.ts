@@ -1,5 +1,5 @@
 import { CdkScrollable } from '@angular/cdk/scrolling';
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogActions, MatDialogContent, MatDialogRef, MatDialogTitle } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { interval } from 'rxjs';
@@ -17,6 +17,7 @@ import { TranslateModule } from '@ngx-translate/core';
     selector: 'app-dialog-session-expiration',
     templateUrl: './dialog-session-expiration.component.html',
     styleUrls: ['./dialog-session-expiration.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [MatDialogTitle, CdkScrollable, MatDialogContent, FlexModule, MatLabel, MatDialogActions, MatButton, TranslateModule]
 })
 export class DialogSessionExpirationComponent implements OnInit {

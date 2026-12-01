@@ -1,5 +1,5 @@
 import { AsyncPipe } from '@angular/common';
-import { Component, ElementRef, inject, Input, OnChanges, OnInit, SimpleChanges, ViewChild } from '@angular/core';
+import { Component, ElementRef, inject, Input, OnChanges, OnInit, SimpleChanges, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { FlexModule } from '@angular/flex-layout/flex';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatAutocomplete, MatAutocompleteTrigger } from '@angular/material/autocomplete';
@@ -24,6 +24,7 @@ import { User } from 'src/app/shared/user';
     selector: 'app-dialog-registration-form',
     templateUrl: './dialog-registration-form.component.html',
     styleUrls: ['./dialog-registration-form.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
     FlexModule,
     MatRadioGroup,

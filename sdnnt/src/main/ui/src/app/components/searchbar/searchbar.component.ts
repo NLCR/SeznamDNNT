@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AppConfiguration } from 'src/app/app-configuration';
@@ -12,6 +12,7 @@ import { TranslateModule } from '@ngx-translate/core';
     selector: 'app-searchbar',
     templateUrl: './searchbar.component.html',
     styleUrls: ['./searchbar.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FormsModule, MatTooltip, MatIcon, TranslateModule]
 })
 export class SearchBarComponent {

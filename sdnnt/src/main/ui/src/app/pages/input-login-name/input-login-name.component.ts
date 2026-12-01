@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AppService } from 'src/app/app.service';
@@ -8,6 +8,7 @@ import { DialogForgottenPasswordComponent } from 'src/app/components/dialog-forg
 @Component({
     selector: 'app-input-login-name',
     templateUrl: './input-login-name.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./input-login-name.component.scss']
 })
 export class InputLoginNameComponent {

@@ -1,5 +1,5 @@
 import { HttpParams } from '@angular/common/http';
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogActions, MatDialogClose, MatDialogContent, MatDialogRef, MatDialogTitle } from '@angular/material/dialog';
 import { Subject } from 'rxjs';
 import { debounceTime } from 'rxjs/operators';
@@ -18,6 +18,7 @@ import { TranslateModule } from '@ngx-translate/core';
     selector: 'app-dialog-all-publishers',
     templateUrl: './dialog-all-publishers.component.html',
     styleUrls: ['./dialog-all-publishers.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [MatDialogTitle, MatFormField, MatInput, CdkScrollable, MatDialogContent, MatCheckbox, MatTooltip, MatDialogActions, MatButton, MatDialogClose, TranslateModule]
 })
 export class DialogAllPublishersComponent implements OnInit {

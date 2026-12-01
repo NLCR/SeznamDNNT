@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms'; // autocomplete
 import { AngularEditorConfig, AngularEditorModule } from '@kolkov/angular-editor';
 import { Subject } from 'rxjs'; // autocomplete
@@ -23,6 +23,7 @@ import { DialogRegistrationFormComponent } from '../../components/dialog-registr
     selector: 'app-admin',
     templateUrl: './admin.component.html',
     styleUrls: ['./admin.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
     MatTabGroup,
     MatTab,

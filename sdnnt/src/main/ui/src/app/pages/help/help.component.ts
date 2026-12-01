@@ -1,10 +1,11 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { AppService } from 'src/app/app.service';
 import { AppState } from 'src/app/app.state';
 
 @Component({
     selector: 'app-help',
     templateUrl: './help.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./help.component.scss']
 })
 export class HelpComponent implements OnInit {

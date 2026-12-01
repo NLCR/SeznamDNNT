@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { HttpParams } from '@angular/common/http';
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FlexModule } from '@angular/flex-layout/flex';
 import { FormsModule } from '@angular/forms';
 import { MatIconButton } from '@angular/material/button';
@@ -23,6 +23,7 @@ import { PaginatorComponent } from '../../components/paginator/paginator.compone
     selector: 'app-exports',
     templateUrl: './exports.component.html',
     styleUrls: ['./exports.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
     FlexModule,
     PaginatorComponent,

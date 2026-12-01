@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, inject } from '@angular/core';
+import { Component, Input, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FlexModule } from '@angular/flex-layout/flex';
 import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -16,6 +16,7 @@ import { TranslateModule } from '@ngx-translate/core';
     selector: 'app-paginator',
     templateUrl: './paginator.component.html',
     styleUrls: ['./paginator.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FlexModule, MatPaginator, MatFormField, MatLabel, MatSelect, FormsModule, MatSelectTrigger, MatIcon, MatOption, TranslateModule]
 })
 export class PaginatorComponent implements OnInit {

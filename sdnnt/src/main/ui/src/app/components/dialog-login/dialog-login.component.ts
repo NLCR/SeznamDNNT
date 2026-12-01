@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, ViewChild, inject } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, ViewChild, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogActions, MatDialogClose, MatDialogContent, MatDialogRef, MatDialogTitle } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { AppConfiguration } from 'src/app/app-configuration';
@@ -21,6 +21,7 @@ import { TranslateModule } from '@ngx-translate/core';
     selector: 'app-dialog-login',
     templateUrl: './dialog-login.component.html',
     styleUrls: ['./dialog-login.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
     MatProgressBar,
     MatDialogTitle,

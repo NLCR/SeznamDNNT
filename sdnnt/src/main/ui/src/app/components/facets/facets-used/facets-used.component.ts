@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { AppState } from 'src/app/app.state';
 import { Filter } from 'src/app/shared/filter';
@@ -13,6 +13,7 @@ import { TranslateModule } from '@ngx-translate/core';
     selector: 'app-facets-used',
     templateUrl: './facets-used.component.html',
     styleUrls: ['./facets-used.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [MatList, MatListSubheaderCssMatStyler, FlexModule, MatTooltip, MatIcon, MatListItem, TranslateModule]
 })
 export class FacetsUsedComponent {

@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FlexModule } from '@angular/flex-layout/flex';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { MatListModule } from '@angular/material/list';
@@ -21,6 +21,7 @@ import { SidenavListComponent } from './components/sidenav-list/sidenav-list.com
     standalone: true,
     templateUrl: './app.component.html',
     styleUrls: ['./app.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [SidenavListComponent, NavbarComponent, FlexModule, RouterOutlet, FooterComponent, MatSidenavModule, MatListModule]
 })
 export class AppComponent implements OnInit {

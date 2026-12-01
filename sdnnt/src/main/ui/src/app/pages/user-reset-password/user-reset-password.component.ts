@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AppService } from 'src/app/app.service';
@@ -10,6 +10,7 @@ import { DialogChangePasswordComponent } from 'src/app/components/dialog-change-
 @Component({
   selector: 'app-user-reset-password',
   templateUrl: './user-reset-password.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./user-reset-password.component.scss']
 })
 export class UserResetPasswordComponent implements OnInit {

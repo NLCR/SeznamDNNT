@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { AppService } from 'src/app/app.service';
 import { AppState } from 'src/app/app.state';
@@ -6,6 +6,7 @@ import { AppState } from 'src/app/app.state';
 @Component({
     selector: 'app-shibboleth-landing-page',
     templateUrl: './shibboleth-landing-page.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./shibboleth-landing-page.component.scss']
 })
 export class ShibbolethLandingPageComponent implements OnInit {

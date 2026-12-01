@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogActions, MatDialogClose, MatDialogContent, MatDialogRef, MatDialogTitle } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { AppService } from 'src/app/app.service';
@@ -17,6 +17,7 @@ import { TranslateModule } from '@ngx-translate/core';
     selector: 'app-dialog-registration',
     templateUrl: './dialog-registration.component.html',
     styleUrls: ['./dialog-registration.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [MatDialogTitle, CdkScrollable, MatDialogContent, DialogRegistrationFormComponent, MatDialogActions, MatButton, MatDialogClose, TranslateModule]
 })
 export class DialogRegistrationComponent implements OnInit {
