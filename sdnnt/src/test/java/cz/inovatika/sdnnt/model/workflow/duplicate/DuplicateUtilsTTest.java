@@ -1,6 +1,5 @@
 package cz.inovatika.sdnnt.model.workflow.duplicate;
 
-import static cz.inovatika.sdnnt.index.DntAlephTestUtils.alephImport;
 import static cz.inovatika.sdnnt.index.SKCAlephTestUtils.alephImport;
 
 import java.io.IOException;

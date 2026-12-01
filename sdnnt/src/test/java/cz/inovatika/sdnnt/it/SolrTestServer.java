@@ -2,7 +2,6 @@ package cz.inovatika.sdnnt.it;
 
 import org.apache.solr.client.solrj.SolrClient;
 import org.apache.solr.client.solrj.impl.HttpJdkSolrClient;
-import org.apache.solr.client.solrj.response.UpdateResponse;
 
 import java.io.IOException;
 import java.net.HttpURLConnection;

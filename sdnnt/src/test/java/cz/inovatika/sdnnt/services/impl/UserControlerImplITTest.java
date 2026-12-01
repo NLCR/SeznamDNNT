@@ -14,7 +14,6 @@ import cz.inovatika.sdnnt.utils.SolrJUtilities;
 import cz.inovatika.sdnnt.utils.TestServletStream;
 import org.apache.commons.lang3.tuple.Pair;
 import org.apache.commons.mail.EmailException;
-import org.apache.solr.client.solrj.SolrClient;
 import org.apache.solr.client.solrj.request.SolrQuery;
 import org.apache.solr.client.solrj.SolrServerException;
 import org.apache.solr.client.solrj.response.QueryResponse;
