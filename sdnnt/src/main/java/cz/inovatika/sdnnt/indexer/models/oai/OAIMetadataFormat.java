@@ -11,7 +11,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import org.apache.commons.lang3.StringEscapeUtils;
+import org.apache.commons.text.StringEscapeUtils;
 import org.apache.commons.lang3.tuple.Pair;
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -70,7 +70,7 @@ public enum OAIMetadataFormat {
                 for (SubField sf : subs) {
                     if (allowedSubfields.contains(sf.code)) {
                         builder.append("<marc:subfield code=\"" + sf.code + "\">")
-                        .append(StringEscapeUtils.escapeXml(sf.value)).append("</marc:subfield>");
+                        .append(StringEscapeUtils.escapeXml10(sf.value)).append("</marc:subfield>");
                     }
                 }
                 builder.append("</marc:datafield>");
