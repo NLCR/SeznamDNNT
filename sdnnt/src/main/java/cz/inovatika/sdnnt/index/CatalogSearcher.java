@@ -539,21 +539,11 @@ public class CatalogSearcher {
 
         // full catalog true = bez stavu 
         // user 
-
         
-        
-        // Filtry podle role;TODO - Delete it in future
-//        if (req.containsKey("fullCatalog")) {
-//            if (!"true".equals(req.get("fullCatalog")) || user == null || "user".equals(user.getRole())) {
-//                query.addFilterQuery("dntstav:*");
-//            }
-//        }
-        
-        if (req.containsKey("fullCatalog")) {
-            if ("true".equals(req.get("fullCatalog"))) {
-                req.put("catalog", new ArrayList<String>(Arrays.asList("all")));
-            }
-        }        
+        List<String> fullCatalog = req.get("fullCatalog");
+        if (fullCatalog != null && !fullCatalog.isEmpty() && "true".equals(fullCatalog.getFirst())) {
+            req.put("catalog", new ArrayList<String>(Arrays.asList("all")));
+        }
         
         // catalog - in_list; outside_list; all
         if (user != null && user.getRole() != null && !user.getRole().equals("user")) {
@@ -573,7 +563,9 @@ public class CatalogSearcher {
         ensureKnihovnaRoleFilter(user, query);
 
         // notifikace
-        if ("true".equals(req.get("withNotification"))) {
+        List<String> withNotification = req.get("withNotification");
+        if (user != null && withNotification != null && !withNotification.isEmpty()
+                && "true".equals(withNotification.getFirst())) {
             // should be in service
             query.addFilterQuery("{!join fromIndex=notifications from=identifier to=identifier} user:" + user.getUsername());
             
