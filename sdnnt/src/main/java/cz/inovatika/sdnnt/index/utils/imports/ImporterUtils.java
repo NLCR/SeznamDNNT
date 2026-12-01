@@ -239,12 +239,10 @@ public class ImporterUtils {
     }
 
     public static boolean similartyMatch(String catalogNormalizedTitle, String distriNormalizedTitle, double shoda) {
-        LevenshteinDistance dist = new LevenshteinDistance();
-        Integer calculatedDistance = dist.apply(catalogNormalizedTitle, distriNormalizedTitle);
-        double maxDistance = Math.round ( (1- shoda)* ((double) distriNormalizedTitle.length()) ) ;
-
-        if (maxDistance >= calculatedDistance) {
-            return true;
-        } else return false;
+        long maxDistance = Math.round((1 - shoda) * distriNormalizedTitle.length());
+        if (maxDistance < 0) return false;
+        if (maxDistance >= Math.max(catalogNormalizedTitle.length(), distriNormalizedTitle.length())) return true;
+        return new LevenshteinDistance((int) maxDistance)
+                .apply(catalogNormalizedTitle, distriNormalizedTitle) >= 0;
     }
 }
