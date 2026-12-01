@@ -616,7 +616,9 @@ public class MarcRecord {
     } else {
       if (!sdoc.containsKey(DNTSTAV_FIELD)) {
         MarcRecordUtilsToRefactor.addStavFromMarc(sdoc, dataFields);
-        this.dntstav = sdoc.getFieldValues(DNTSTAV_FIELD) != null ? new ArrayList(sdoc.getFieldValues(DNTSTAV_FIELD)) : null;
+        this.dntstav = sdoc.getFieldValues(DNTSTAV_FIELD) != null
+            ? sdoc.getFieldValues(DNTSTAV_FIELD).stream().map(Object::toString).collect(Collectors.toList())
+            : null;
       }
     }
 
