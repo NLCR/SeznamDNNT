@@ -3,10 +3,11 @@ package cz.inovatika.sdnnt.services.impl.users;
 import cz.inovatika.sdnnt.Options;
 import cz.inovatika.sdnnt.model.DataCollections;
 import cz.inovatika.sdnnt.model.User;
+import cz.inovatika.sdnnt.utils.SolrJUtilities;
+
 import org.apache.commons.codec.digest.DigestUtils;
 import org.apache.solr.client.solrj.SolrClient;
 import org.apache.solr.client.solrj.request.SolrQuery;
-import org.apache.solr.client.solrj.impl.HttpJdkSolrClient;
 import org.apache.solr.client.solrj.response.QueryResponse;
 import org.apache.solr.common.SolrDocument;
 import org.apache.solr.common.SolrInputDocument;
@@ -43,7 +44,7 @@ public class RememberMeService {
         String token = readCookie(request);
         if (token == null) return null;
 
-        try (SolrClient solr = client()) {
+        try (SolrClient solr = SolrJUtilities.buildClient()) {
             SolrQuery query = new SolrQuery(TOKEN_HASH_FIELD + ":\"" + hash(token) + "\"").setRows(1);
             QueryResponse result = solr.query(DataCollections.users.name(), query);
             if (result.getResults().isEmpty()) {
@@ -69,7 +70,7 @@ public class RememberMeService {
     public void revoke(HttpServletRequest request, HttpServletResponse response) throws Exception {
         String token = readCookie(request);
         if (token != null) {
-            try (SolrClient solr = client()) {
+            try (SolrClient solr = SolrJUtilities.buildClient()) {
                 SolrQuery query = new SolrQuery(TOKEN_HASH_FIELD + ":\"" + hash(token) + "\"").setRows(1);
                 QueryResponse result = solr.query(DataCollections.users.name(), query);
                 if (!result.getResults().isEmpty()) {
@@ -85,7 +86,7 @@ public class RememberMeService {
     }
 
     private void updateUser(String username, String hash, Date expiration, boolean keepLoggedIn) throws Exception {
-        try (SolrClient solr = client()) {
+        try (SolrClient solr = SolrJUtilities.buildClient()) {
             SolrInputDocument update = new SolrInputDocument();
             update.addField(User.USERNAME_KEY, username);
             update.addField(TOKEN_HASH_FIELD, Collections.singletonMap("set", hash));
@@ -95,10 +96,6 @@ public class RememberMeService {
             solr.add(DataCollections.users.name(), update);
             solr.commit(DataCollections.users.name());
         }
-    }
-
-    private SolrClient client() {
-        return new HttpJdkSolrClient.Builder(Options.getInstance().getString("solr.host")).build();
     }
 
     private int expirationDays() {

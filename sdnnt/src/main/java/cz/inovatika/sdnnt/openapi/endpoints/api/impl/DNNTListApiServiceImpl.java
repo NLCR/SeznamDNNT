@@ -14,6 +14,7 @@ import cz.inovatika.sdnnt.services.kraminstances.CheckKrameriusConfiguration;
 import cz.inovatika.sdnnt.services.kraminstances.InstanceConfiguration;
 import cz.inovatika.sdnnt.utils.LinksUtilities;
 import cz.inovatika.sdnnt.utils.MarcRecordFields;
+import cz.inovatika.sdnnt.utils.SolrJUtilities;
 import cz.inovatika.sdnnt.model.DataCollections;
 
 import org.apache.commons.collections4.MapUtils;
@@ -21,7 +22,6 @@ import org.apache.commons.lang3.tuple.Pair;
 import org.apache.solr.client.solrj.SolrClient;
 import org.apache.solr.client.solrj.request.SolrQuery;
 import org.apache.solr.client.solrj.SolrServerException;
-import org.apache.solr.client.solrj.impl.HttpJdkSolrClient;
 import org.apache.solr.client.solrj.response.QueryResponse;
 import org.apache.solr.common.SolrDocument;
 import org.json.JSONObject;
@@ -777,7 +777,7 @@ public class DNNTListApiServiceImpl extends ListsApiService {
         // do some magic!
         try {
             int maxRowsInCaseOfIdent = 1000;
-            try (SolrClient solr = new HttpJdkSolrClient.Builder(Options.getInstance().getString("solr.host")).build()) {
+            try (SolrClient solr = SolrJUtilities.buildClient()) {
                 final ListitemResponse response = new ListitemResponse();
                 ArrayOfListitem arrayOfListitem = new ArrayOfListitem();
                 response.setItems(arrayOfListitem);

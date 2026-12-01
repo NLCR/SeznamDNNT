@@ -307,7 +307,7 @@ public class Zadost implements NotNullAwareObject {
     }
 
     public static JSONObject markAsProcessed(String js, String username, String requestProcessedState) {
-        try (SolrClient solr = new HttpJdkSolrClient.Builder(Options.getInstance().getString("solr.host")).build()) {
+        try (SolrClient solr = SolrJUtilities.buildClient()) {
             return markAsProcessed(solr, js, username, requestProcessedState);
         } catch (Exception ex) {
             LOGGER.log(Level.SEVERE, null, ex);
@@ -316,7 +316,7 @@ public class Zadost implements NotNullAwareObject {
     }
 
     public static JSONObject approve(String identifier, String js, String komentar, String username, String approvestate, String transition) {
-        try (SolrClient solr = new HttpJdkSolrClient.Builder(Options.getInstance().getString("solr.host")).build()) {
+        try (SolrClient solr = SolrJUtilities.buildClient()) {
             return approve(solr, identifier, js, komentar, username, approvestate, transition);
         } catch (Exception ex) {
             LOGGER.log(Level.SEVERE, null, ex);
@@ -408,7 +408,7 @@ public class Zadost implements NotNullAwareObject {
     }
 
     public static JSONObject save(Zadost zadost) {
-        try (SolrClient solr = new HttpJdkSolrClient.Builder(Options.getInstance().getString("solr.host")).build()) {
+        try (SolrClient solr = SolrJUtilities.buildClient()) {
             return save(solr, zadost, true);
         } catch (Exception ex) {
             LOGGER.log(Level.SEVERE, null, ex);

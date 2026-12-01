@@ -506,7 +506,7 @@ public class Indexer {
     public static JSONObject changeStavDirect( String identifier, String cStavString, String pStavString, String licence,
             String poznamka,  String user) throws IOException, SolrServerException {
         JSONObject ret = new JSONObject();
-        try (SolrClient solrClient = new HttpJdkSolrClient.Builder(Options.getInstance().getString("solr.host")).build()){
+        try (SolrClient solrClient = SolrJUtilities.buildClient()){
             changeStavDirect(solrClient, identifier, cStavString, pStavString, licence, poznamka, user);
         } catch(Exception ex) {
             LOGGER.log(Level.SEVERE,ex.getMessage(),ex);
