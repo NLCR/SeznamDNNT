@@ -88,11 +88,6 @@ public interface AccountService {
     public JSONObject saveCuratorRequest(String payload, AccountServiceInform inform) throws SolrServerException, IOException, ConflictException,AccountException;
 
     /**
-     * TODO: Remove, not supported
-     */
-    public JSONObject saveRequestWithFRBR(String payload, User user , String frbr, AccountServiceInform inform) throws SolrServerException, IOException, ConflictException,AccountException;
-
-    /**
      * Returns items in request
      * @param id Request identifiers
      * @param rows

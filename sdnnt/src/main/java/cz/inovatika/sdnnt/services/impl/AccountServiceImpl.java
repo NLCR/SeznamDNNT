@@ -312,29 +312,6 @@ public class AccountServiceImpl implements AccountService {
                 && zadost.getIdentifiers().size() > maximum;
     }
 
-
-    @Override
-    //public static JSONObject saveWithFRBR(String js, String username, String frbr) {
-    public JSONObject saveRequestWithFRBR(String payload, User user , String frbr, AccountServiceInform inform) throws SolrServerException, IOException, ConflictException {
-        try {
-            Zadost zadost = Zadost.fromJSON(payload);
-            zadost.setUser(user.getUsername());
-            try (SolrClient solr = SolrJUtilities.buildClient()) {
-                SolrQuery query = new SolrQuery("frbr:\"" + frbr + "\"")
-                        .setFields("identifier")
-                        .setRows(10000);
-                SolrDocumentList docs = solr.query(DataCollections.catalog.name(), query).getResults();
-                for (SolrDocument doc : docs) {
-                    zadost.addIdentifier((String) doc.getFirstValue("identifier"));
-                }
-                return saveRequest(zadost, inform);
-            }
-        } catch (Exception ex) {
-            LOGGER.log(Level.SEVERE, null, ex);
-            return new JSONObject().put("error", ex);
-        }
-    }
-
     @Override
     public JSONObject getRequest(String id) throws SolrServerException, IOException {
       try (SolrClient solr = SolrJUtilities.buildClient()) {
