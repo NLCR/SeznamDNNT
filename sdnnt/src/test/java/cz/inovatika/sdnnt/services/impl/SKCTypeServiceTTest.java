@@ -23,7 +23,7 @@ import org.junit.BeforeClass;
 import org.junit.Test;
 import org.xml.sax.SAXException;
 
-import cz.inovatika.sdnnt.Options;
+//import cz.inovatika.sdnnt.Options;
 import cz.inovatika.sdnnt.index.Indexer;
 import cz.inovatika.sdnnt.index.exceptions.MaximumIterationExceedException;
 import cz.inovatika.sdnnt.it.SolrTestServer;
@@ -79,7 +79,7 @@ public class SKCTypeServiceTTest {
                     .createMock();
             
             
-            Options options = EasyMock.createMock(Options.class);
+            //Options options = EasyMock.createMock(Options.class);
             EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                     new BuildSolrClientSupport()
             ).anyTimes();
@@ -134,7 +134,7 @@ public class SKCTypeServiceTTest {
                     .createMock();
             
             
-            Options options = EasyMock.createMock(Options.class);
+            //Options options = EasyMock.createMock(Options.class);
             EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                     new BuildSolrClientSupport()
             ).anyTimes();

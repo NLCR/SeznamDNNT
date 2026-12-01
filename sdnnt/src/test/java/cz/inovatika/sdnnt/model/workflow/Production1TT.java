@@ -99,10 +99,11 @@ public class Production1TT {
                 SolrDocumentList docs = client.query(DataCollections.catalog.name(), query).getResults();
                 Assert.assertTrue(docs.getNumFound() == 1);
 
-                SolrQuery id = new SolrQuery("identifier:\"oai:aleph-nkp.cz:SKC01-004292483\"").setRows(1);
+                //SolrQuery id = new SolrQuery("identifier:\"oai:aleph-nkp.cz:SKC01-004292483\"").setRows(1);
                 docs = client.query(DataCollections.catalog.name(), query).getResults();
                     
-                MarcRecord fromDoc = MarcRecord.fromDocDep(docs.getFirst());
+                //MarcRecord fromDoc = 
+                MarcRecord.fromDocDep(docs.getFirst());
 //                Assert.assertNotNull(fromDoc);
 //                Assert.assertNotNull(fromDoc.dntstav);
 //                Assert.assertFalse(fromDoc.dntstav.isEmpty());
@@ -157,7 +158,7 @@ public class Production1TT {
                 SolrDocumentList docs = client.query(DataCollections.catalog.name(), query).getResults();
                 Assert.assertTrue(docs.getNumFound() == 1);
 
-                SolrQuery id = new SolrQuery("identifier:\"oai:aleph-nkp.cz:SKC01-004292483\"").setRows(1);
+                //SolrQuery id = new SolrQuery("identifier:\"oai:aleph-nkp.cz:SKC01-004292483\"").setRows(1);
                 docs = client.query(DataCollections.catalog.name(), query).getResults();
                     
                 MarcRecord fromDoc = MarcRecord.fromDocDep(docs.getFirst());

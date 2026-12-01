@@ -6,8 +6,8 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
+//import java.util.ArrayList;
+//import java.util.List;
 import java.util.logging.Logger;
 
 public class IterationTest {
@@ -20,7 +20,7 @@ public class IterationTest {
     }
 
     private static void changes() throws JSONException, IOException {
-        List<String> dnntt = new ArrayList<>();
+        //List<String> dnntt = new ArrayList<>();
         
         long start = System.currentTimeMillis();
         int totalNumberOfDocs = 0;
@@ -55,7 +55,7 @@ public class IterationTest {
         }while(numberOfDocs> 0);
         
     }
-    
+    /* 
     private static void license() throws IOException {
         long start = System.currentTimeMillis();
         int totalNumberOfDocs = 0;
@@ -76,5 +76,5 @@ public class IterationTest {
             LOGGER.info("Time so far "+time+" ms");
 
         }while(numberOfDocs> 0);
-    }
+    }*/
 }

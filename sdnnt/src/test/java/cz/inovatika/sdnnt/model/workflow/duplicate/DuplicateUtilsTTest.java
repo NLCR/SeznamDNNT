@@ -74,7 +74,7 @@ public class DuplicateUtilsTTest {
                 SolrDocumentList docs = client.query(DataCollections.catalog.name(), query).getResults();
                 Assert.assertTrue(docs.getNumFound() == 2);
 
-                SolrQuery id = new SolrQuery("identifier:\"oai:aleph-nkp.cz:DNT01-000102092\"").setRows(1);
+                //SolrQuery id = new SolrQuery("identifier:\"oai:aleph-nkp.cz:DNT01-000102092\"").setRows(1);
                 docs = client.query(DataCollections.catalog.name(), query).getResults();
                     
                 MarcRecord fromDoc = MarcRecord.fromDocDep(docs.getFirst());
@@ -119,7 +119,7 @@ public class DuplicateUtilsTTest {
                 SolrDocumentList docs = client.query(DataCollections.catalog.name(), query).getResults();
                 Assert.assertTrue(docs.getNumFound() == 2);
 
-                SolrQuery id = new SolrQuery("identifier:\"oai:aleph-nkp.cz:SKC01-000995692\"").setRows(1);
+                //SolrQuery id = new SolrQuery("identifier:\"oai:aleph-nkp.cz:SKC01-000995692\"").setRows(1);
                 docs = client.query(DataCollections.catalog.name(), query).getResults();
                     
                 MarcRecord fromDoc = MarcRecord.fromDocDep(docs.getFirst());
@@ -164,7 +164,7 @@ public class DuplicateUtilsTTest {
                 SolrDocumentList docs = client.query(DataCollections.catalog.name(), query).getResults();
                 Assert.assertTrue(docs.getNumFound() == 2);
 
-                SolrQuery id = new SolrQuery("identifier:\"oai:aleph-nkp.cz:SKC01-000995692\"").setRows(1);
+                //SolrQuery id = new SolrQuery("identifier:\"oai:aleph-nkp.cz:SKC01-000995692\"").setRows(1);
                 docs = client.query(DataCollections.catalog.name(), query).getResults();
                     
                 MarcRecord fromDoc = MarcRecord.fromDocDep(docs.getFirst());
@@ -209,7 +209,7 @@ public class DuplicateUtilsTTest {
                 SolrDocumentList docs = client.query(DataCollections.catalog.name(), query).getResults();
                 Assert.assertTrue(docs.getNumFound() == 2);
 
-                SolrQuery id = new SolrQuery("identifier:\"oai:aleph-nkp.cz:SKC01-000995692\"").setRows(1);
+                //SolrQuery id = new SolrQuery("identifier:\"oai:aleph-nkp.cz:SKC01-000995692\"").setRows(1);
                 docs = client.query(DataCollections.catalog.name(), query).getResults();
                     
                 MarcRecord fromDoc = MarcRecord.fromDocDep(docs.getFirst());

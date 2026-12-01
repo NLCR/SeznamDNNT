@@ -23,7 +23,7 @@ public class PXYearServiceImplTest {
     
     public static void main(String[] args) throws SolrServerException, IOException {
         SolrClient client = Indexer.getClient();
-        String id1 = "oai:aleph-nkp.cz:DNT01-000329072";
+        //String id1 = "oai:aleph-nkp.cz:DNT01-000329072";
         String id2 = "oai:aleph-nkp.cz:SKC01-006521550";
                 
         SolrQuery query = new SolrQuery("identifier:\"" + id2 + "\"")

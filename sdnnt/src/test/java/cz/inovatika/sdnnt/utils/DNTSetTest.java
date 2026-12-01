@@ -13,7 +13,7 @@ import java.util.logging.Logger;
 public class DNTSetTest {
 
     public static final Logger LOGGER = Logger.getLogger(DNTSetTest.class.getName());
-    private static final int LIMIT = 100;
+    //private static final int LIMIT = 100;
 
     public static void main(String[] args) {
         JSONArray institutions = Options.getInstance().getJSONArray("institutions");

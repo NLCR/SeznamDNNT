@@ -127,7 +127,8 @@ public class NZNWorkflowTest {
         Assert.assertFalse(nznWorkflow.isSwitchPossible(CuratorItemState.PA));
         Assert.assertFalse(nznWorkflow.isSwitchPossible(CuratorItemState.A));
         
-        WorkflowState nextState = nznWorkflow.nextState();
+        //WorkflowState nextState = 
+        nznWorkflow.nextState();
         //Assert.assertTrue(nextState == null);
 
     }
