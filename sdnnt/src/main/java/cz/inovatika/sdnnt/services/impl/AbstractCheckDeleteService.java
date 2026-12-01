@@ -53,8 +53,6 @@ public abstract class AbstractCheckDeleteService extends AbstractRequestService 
     }
 
     
-    //protected abstract 
-    protected abstract SolrClient buildClient();
 
     protected static enum Process {
         state {
@@ -194,7 +192,7 @@ public abstract class AbstractCheckDeleteService extends AbstractRequestService 
         } catch(Exception e) {
             getLogger().log(Level.SEVERE,e.getMessage(),e);
         } finally {
-            try (SolrClient solrClient = buildClient()) {
+            try (SolrClient solrClient = SolrJUtilities.buildClient()) {
                 SolrJUtilities.quietCommit(solrClient, DataCollections.catalog.name());
                 SolrJUtilities.quietCommit(solrClient, DataCollections.zadost.name());
             }
@@ -204,7 +202,7 @@ public abstract class AbstractCheckDeleteService extends AbstractRequestService 
     
     protected void deleteRecords(List<String> identifiers) throws IOException, SolrServerException{
         if (identifiers != null && !identifiers.isEmpty()) {
-            try(SolrClient sClient = buildClient()) {
+            try(SolrClient sClient = SolrJUtilities.buildClient()) {
                 sClient.deleteById(DataCollections.catalog.name(), identifiers);
             }
         }
@@ -214,7 +212,7 @@ public abstract class AbstractCheckDeleteService extends AbstractRequestService 
         long startUpdating = System.currentTimeMillis();
         //AtomicInteger counter = new AtomicInteger();
         int counter = 0;
-        try(SolrClient sClient = buildClient()) {
+        try(SolrClient sClient = SolrJUtilities.buildClient()) {
             if(toUpdateRecords.size() > 0) {
                 int batchSize = process.equals(Process.request) ? this.numberOfItems : DEFAULT_NUMBER_ITEMS_FOR_UPDATE;
                 int numberOfBatches = toUpdateRecords.size() / batchSize;

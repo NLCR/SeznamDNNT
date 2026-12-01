@@ -16,8 +16,6 @@ import javax.ws.rs.core.SecurityContext;
 import org.apache.commons.lang3.tuple.Pair;
 import org.apache.solr.client.solrj.SolrClient;
 import org.apache.solr.client.solrj.SolrServerException;
-//import org.apache.solr.common.util.Pair;
-import org.apache.solr.client.solrj.impl.HttpSolrClient;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.jvnet.hk2.annotations.Service;
@@ -28,7 +26,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 
-import cz.inovatika.sdnnt.Options;
 import cz.inovatika.sdnnt.index.CatalogSearcher;
 import cz.inovatika.sdnnt.model.Zadost;
 import cz.inovatika.sdnnt.model.workflow.duplicate.DuplicateUtils;
@@ -58,6 +55,7 @@ import cz.inovatika.sdnnt.services.exceptions.ConflictException;
 import cz.inovatika.sdnnt.services.impl.AccountServiceImpl;
 import cz.inovatika.sdnnt.services.impl.ResourceBundleServiceImpl;
 //import cz.inovatika.sdnnt.services.impl.users.UserControlerImpl;
+import cz.inovatika.sdnnt.utils.SolrJUtilities;
 
 
 @Service
@@ -197,7 +195,7 @@ public class DNNTRequestApiServiceImpl extends RequestApiService {
                     List<Request> batch = body.getBatch();
                     for (Request req : batch) {
 
-                        try (SolrClient solr = buildClient()) {
+                        try (SolrClient solr = SolrJUtilities.buildClient()) {
                            
                             Zadost mockZadost = new Zadost("-1");
                             mockZadost.setNavrh(navrh);
@@ -595,11 +593,6 @@ public class DNNTRequestApiServiceImpl extends RequestApiService {
         public List<String> getNotExistentIdents() {
             return notExistentIdents;
         }
-    }
-    
-
-    SolrClient buildClient() {
-        return new HttpSolrClient.Builder(Options.getInstance().getString("solr.host")).build();
     }
 
 }

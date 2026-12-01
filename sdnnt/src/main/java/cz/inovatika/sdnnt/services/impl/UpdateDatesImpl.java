@@ -11,11 +11,9 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.apache.solr.client.solrj.SolrClient;
 import org.apache.solr.client.solrj.SolrServerException;
-import org.apache.solr.client.solrj.impl.HttpSolrClient;
 import org.apache.solr.client.solrj.request.UpdateRequest;
 import org.apache.solr.client.solrj.response.UpdateResponse;
 import org.apache.solr.common.SolrInputDocument;
-import cz.inovatika.sdnnt.Options;
 import cz.inovatika.sdnnt.index.CatalogIterationSupport;
 import cz.inovatika.sdnnt.model.DataCollections;
 import cz.inovatika.sdnnt.services.UpdateDates;
@@ -45,7 +43,7 @@ public class UpdateDatesImpl implements UpdateDates{
     @Override
     public void updateDates() {
         long start = System.currentTimeMillis();
-        try(SolrClient client = buildClient()) {
+        try(SolrClient client = SolrJUtilities.buildClient()) {
             // lower bound
             updateDates("date1", "date1_int", Bound.DOWN, client);
             //upper bound
@@ -132,14 +130,6 @@ public class UpdateDatesImpl implements UpdateDates{
     
     public Logger getLogger() {
         return logger;
-    }
-    
-    protected Options getOptions() {
-        return Options.getInstance();
-    }
-
-    protected SolrClient buildClient() {
-        return new HttpSolrClient.Builder(getOptions().getString("solr.host")).build();
     }
 
     public static void main(String[] args) {

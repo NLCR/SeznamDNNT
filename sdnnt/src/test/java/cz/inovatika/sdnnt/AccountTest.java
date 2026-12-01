@@ -49,7 +49,7 @@ public class AccountTest {
         Zadost zadost = Zadost.fromJSON(string);
         IO.println(zadost);
         
-        //SolrClient client =  new HttpSolrClient.Builder("http://localhost:8983/solr").build();
+        //SolrClient client =  new HttpJdkSolrClient.Builder("http://localhost:8983/solr").build();
         MarcRecord marcRecord = MarcRecord.fromIndex("oai:aleph-nkp.cz:SKC01-000912766");
 
         Workflow nznWorkflow = DocumentWorkflowFactory.create(marcRecord, zadost);

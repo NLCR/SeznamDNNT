@@ -7,7 +7,7 @@ import java.util.logging.Logger;
 
 import org.apache.commons.mail.EmailException;
 import org.apache.solr.client.solrj.SolrClient;
-import org.apache.solr.client.solrj.SolrQuery;
+import org.apache.solr.client.solrj.request.SolrQuery;
 import org.apache.solr.client.solrj.SolrServerException;
 import org.apache.solr.common.SolrDocument;
 import org.apache.solr.common.SolrDocumentList;
@@ -31,6 +31,7 @@ import cz.inovatika.sdnnt.services.exceptions.ConflictException;
 import cz.inovatika.sdnnt.services.exceptions.NotificationsException;
 import cz.inovatika.sdnnt.services.exceptions.UserControlerException;
 import cz.inovatika.sdnnt.utils.MarcRecordFields;
+import cz.inovatika.sdnnt.utils.SolrJUtilities;
 
 public class PXYearServiceITTest {
 
@@ -68,16 +69,14 @@ public class PXYearServiceITTest {
 
         PXYearServiceImpl pxService = EasyMock.createMockBuilder(PXYearServiceImpl.class)
                 .withConstructor("test",jobJSONObject.getJSONObject("iteration"),jobJSONObject.getJSONObject("results"))
-                .addMockedMethod("getOptions")
-                .addMockedMethod("buildClient")
                 .createMock();
 
         Options options = EasyMock.createMock(Options.class);
 
-        EasyMock.expect(pxService.buildClient()).andDelegateTo(
+        EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                 new BuildSolrClientSupport()
         ).anyTimes();
-        EasyMock.expect(pxService.getOptions()).andReturn(options).anyTimes();
+        EasyMock.expect(Options.getInstance()).andReturn(options).anyTimes();
 
         //String s = IOUtils.toString(this.getClass().getResourceAsStream("pxservice_kramerius.json"), "UTF-8");
 
@@ -105,17 +104,15 @@ public class PXYearServiceITTest {
 
         PXYearServiceImpl pxService = EasyMock.createMockBuilder(PXYearServiceImpl.class)
                 .withConstructor("test",jobJSONObject.getJSONObject("iteration"),jobJSONObject.getJSONObject("results"))
-                .addMockedMethod("getOptions")
-                .addMockedMethod("buildClient")
                 .createMock();
 
 
         Options options = EasyMock.createMock(Options.class);
 
-        EasyMock.expect(pxService.buildClient()).andDelegateTo(
+        EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                 new BuildSolrClientSupport()
         ).anyTimes();
-        EasyMock.expect(pxService.getOptions()).andReturn(options).anyTimes();
+        EasyMock.expect(Options.getInstance()).andReturn(options).anyTimes();
 
         EasyMock.replay(pxService, options);
 
@@ -155,8 +152,6 @@ public class PXYearServiceITTest {
 
         AbstractPXService pxService = EasyMock.createMockBuilder(PXYearServiceImpl.class)
                 .withConstructor("test-logger",jobJSONObject.getJSONObject("iteration"),jobJSONObject.getJSONObject("results"))
-                .addMockedMethod("getOptions")
-                .addMockedMethod("buildClient")
                 .addMockedMethod("buildAccountService")
                 .createMock();
 
@@ -167,22 +162,22 @@ public class PXYearServiceITTest {
 
         AccountServiceImpl aService = EasyMock.createMockBuilder(AccountServiceImpl.class)
                 .withConstructor(appSupport, bservice)
-                .addMockedMethod("buildClient").createMock();
+                .createMock();
 
         EasyMock.expect(appSupport.getUser()).andReturn(user).anyTimes();
 
-        EasyMock.expect(aService.buildClient()).andDelegateTo(
+        EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                 new AccountServiceImplITTest.BuildSolrClientSupport()
         ).anyTimes();
 
 
         Options options = EasyMock.createMock(Options.class);
 
-        EasyMock.expect(pxService.buildClient()).andDelegateTo(
+        EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                 new BuildSolrClientSupport()
         ).anyTimes();
 
-        EasyMock.expect(pxService.getOptions()).andReturn(options).anyTimes();
+        EasyMock.expect(Options.getInstance()).andReturn(options).anyTimes();
         EasyMock.expect(pxService.buildAccountService()).andReturn(aService).anyTimes();
         EasyMock.replay(pxService, options,controler, aService,appSupport);
 
@@ -221,11 +216,6 @@ public class PXYearServiceITTest {
 
         public BuildSolrClientSupport() {
             super(null, null, null);
-        }
-
-        @Override
-        protected SolrClient buildClient() {
-            return SolrTestServer.getClient();
         }
     }
 

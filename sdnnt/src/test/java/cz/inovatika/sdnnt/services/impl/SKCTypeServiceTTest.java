@@ -11,7 +11,7 @@ import javax.xml.stream.FactoryConfigurationError;
 import javax.xml.stream.XMLStreamException;
 
 import org.apache.solr.client.solrj.SolrClient;
-import org.apache.solr.client.solrj.SolrQuery;
+import org.apache.solr.client.solrj.request.SolrQuery;
 import org.apache.solr.client.solrj.SolrServerException;
 import org.apache.solr.common.SolrDocumentList;
 import org.easymock.EasyMock;
@@ -32,7 +32,7 @@ import cz.inovatika.sdnnt.model.License;
 import cz.inovatika.sdnnt.model.User;
 import cz.inovatika.sdnnt.services.ApplicationUserLoginSupport;
 import cz.inovatika.sdnnt.services.ResourceServiceService;
-import cz.inovatika.sdnnt.services.impl.AccountServiceImplITTest.BuildSolrClientSupport;
+import cz.inovatika.sdnnt.utils.SolrJUtilities;
 
 public class SKCTypeServiceTTest {
     
@@ -80,10 +80,9 @@ public class SKCTypeServiceTTest {
             
             
             Options options = EasyMock.createMock(Options.class);
-            EasyMock.expect(skcDeleteService.buildClient()).andDelegateTo(
+            EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                     new BuildSolrClientSupport()
             ).anyTimes();
-            EasyMock.expect(skcDeleteService.getOptions()).andReturn(options).anyTimes();
             
 
             ApplicationUserLoginSupport appSupport = EasyMock.createMock(ApplicationUserLoginSupport.class);
@@ -91,11 +90,11 @@ public class SKCTypeServiceTTest {
 
             AccountServiceImpl aService = EasyMock.createMockBuilder(AccountServiceImpl.class)
                     .withConstructor(appSupport, bservice)
-                    .addMockedMethod("buildClient").createMock();
+                    .createMock();
             
             EasyMock.expect(skcDeleteService.buildAccountService()).andReturn(aService).anyTimes();
 
-            EasyMock.expect(aService.buildClient()).andDelegateTo(
+            EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                     new AccountServiceImplITTest.BuildSolrClientSupport()
             ).anyTimes();
 
@@ -136,10 +135,9 @@ public class SKCTypeServiceTTest {
             
             
             Options options = EasyMock.createMock(Options.class);
-            EasyMock.expect(skcDeleteService.buildClient()).andDelegateTo(
+            EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                     new BuildSolrClientSupport()
             ).anyTimes();
-            EasyMock.expect(skcDeleteService.getOptions()).andReturn(options).anyTimes();
 
             
 
@@ -148,10 +146,10 @@ public class SKCTypeServiceTTest {
 
             AccountServiceImpl aService = EasyMock.createMockBuilder(AccountServiceImpl.class)
                     .withConstructor(appSupport, bservice)
-                    .addMockedMethod("buildClient").createMock();
+                    .createMock();
             
 
-            EasyMock.expect(aService.buildClient()).andDelegateTo(
+            EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                     new AccountServiceImplITTest.BuildSolrClientSupport()
                 ).anyTimes();
 
@@ -187,10 +185,6 @@ public class SKCTypeServiceTTest {
 
         public BuildSolrClientSupport() {
             super(null, null);
-        }
-        @Override
-        public SolrClient buildClient() {
-            return SolrTestServer.getClient();
         }
     
     }

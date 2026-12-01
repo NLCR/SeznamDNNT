@@ -34,7 +34,6 @@ import java.util.stream.Collectors;
 import org.apache.commons.lang3.tuple.Pair;
 import org.apache.solr.client.solrj.SolrClient;
 import org.apache.solr.client.solrj.SolrServerException;
-import org.apache.solr.client.solrj.impl.HttpSolrClient;
 import org.apache.solr.client.solrj.request.UpdateRequest;
 import org.apache.solr.client.solrj.response.UpdateResponse;
 import org.apache.solr.common.SolrInputDocument;
@@ -95,7 +94,7 @@ public class PXKrameriusServiceImpl extends AbstractPXService implements PXKrame
     }
 
     public void initialize() {
-        JSONObject checkKamerius = getOptions().getJSONObject("check_kramerius");
+        JSONObject checkKamerius = Options.getInstance().getJSONObject("check_kramerius");
         this.checkConf = CheckKrameriusConfiguration.initConfiguration(checkKamerius);
     }
 
@@ -164,7 +163,7 @@ public class PXKrameriusServiceImpl extends AbstractPXService implements PXKrame
         
         
         logger.info("Current iteration filter " + plusFilter);
-        try (final SolrClient solrClient = buildClient()) {
+        try (final SolrClient solrClient = SolrJUtilities.buildClient()) {
             support.iterate(solrClient, reqMap, null, plusFilter, minusFilter, Arrays.asList(
                     IDENTIFIER_FIELD,
                     SIGLA_FIELD,
@@ -217,7 +216,7 @@ public class PXKrameriusServiceImpl extends AbstractPXService implements PXKrame
         
         logger.info("Found candidates: "+identifiers2Links.size());
         
-        try (final SolrClient solr = buildClient()) {
+        try (final SolrClient solr = SolrJUtilities.buildClient()) {
 
             List<String> keys = new ArrayList<>(identifiers2Links.keySet());
             int batchSize = 40;
@@ -315,7 +314,7 @@ public class PXKrameriusServiceImpl extends AbstractPXService implements PXKrame
     }
     
     protected int bufferSize() {
-        JSONObject jsonObject = getOptions().getJSONObject("check_kramerius");
+        JSONObject jsonObject = Options.getInstance().getJSONObject("check_kramerius");
         if (jsonObject != null) {
             return jsonObject.optInt("buffersize", CHECK_SIZE);
         } else return CHECK_SIZE;
@@ -489,7 +488,7 @@ public class PXKrameriusServiceImpl extends AbstractPXService implements PXKrame
                 cState = CuratorItemState.valueOf(this.destinationState);
                 cState.getPublicItemState(null);
             }
-            try (final SolrClient solr = buildClient()) {
+            try (final SolrClient solr = SolrJUtilities.buildClient()) {
                 // diff documents - use to have field
                 for (String identifier : identifiers) {
                     SolrInputDocument idoc = null;
@@ -521,7 +520,7 @@ public class PXKrameriusServiceImpl extends AbstractPXService implements PXKrame
     public void disableContext(List<String> identifiers)
             throws AccountException, IOException, ConflictException, SolrServerException {
         if (!identifiers.isEmpty()) {
-            try (final SolrClient solr = buildClient()) {
+            try (final SolrClient solr = SolrJUtilities.buildClient()) {
                 UpdateRequest uReq = new UpdateRequest();
                 for (String identifier : identifiers) {
                     SolrInputDocument idoc = new SolrInputDocument();
@@ -536,14 +535,6 @@ public class PXKrameriusServiceImpl extends AbstractPXService implements PXKrame
                 SolrJUtilities.quietCommit(solr, DataCollections.catalog.name());
             }
         }
-    }
-
-    protected Options getOptions() {
-        return Options.getInstance();
-    }
-
-    protected SolrClient buildClient() {
-        return new HttpSolrClient.Builder(getOptions().getString("solr.host")).build();
     }
 
     @Override

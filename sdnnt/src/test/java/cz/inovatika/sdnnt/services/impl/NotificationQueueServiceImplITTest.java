@@ -10,8 +10,7 @@ import java.util.logging.Logger;
 
 import org.apache.commons.lang3.tuple.Pair;
 import org.apache.commons.mail.EmailException;
-import org.apache.solr.client.solrj.SolrClient;
-import org.apache.solr.client.solrj.SolrQuery;
+import org.apache.solr.client.solrj.request.SolrQuery;
 import org.apache.solr.client.solrj.SolrServerException;
 import org.apache.solr.client.solrj.response.QueryResponse;
 import org.apache.solr.common.SolrDocument;
@@ -233,14 +232,13 @@ public class NotificationQueueServiceImplITTest {
 
     private NotificationQueueServiceImpl queueService(MailService mailService) {
         NotificationQueueServiceImpl service = EasyMock.createMockBuilder(NotificationQueueServiceImpl.class)
-                .addMockedMethod("buildClient")
                 .addMockedMethod("buildMailService")
                 .addMockedMethod("mailFrom")
                 .addMockedMethod("skcJoinRecipients")
                 .addMockedMethod("skcJoinSubject")
                 .createMock();
 
-        EasyMock.expect(service.buildClient())
+        EasyMock.expect(SolrJUtilities.buildClient())
                 .andDelegateTo(new BuildSolrClientSupport())
                 .anyTimes();
         EasyMock.expect(service.buildMailService())
@@ -265,7 +263,6 @@ public class NotificationQueueServiceImplITTest {
     private NotificationQueueServiceImpl queueService(MailService mailService, UserController users,
             UserController shibUsers) {
         NotificationQueueServiceImpl service = EasyMock.createMockBuilder(NotificationQueueServiceImpl.class)
-                .addMockedMethod("buildClient")
                 .addMockedMethod("buildMailService")
                 .addMockedMethod("mailFrom")
                 .addMockedMethod("skcJoinRecipients")
@@ -274,7 +271,7 @@ public class NotificationQueueServiceImplITTest {
                 .addMockedMethod("buildShibUsersController")
                 .createMock();
 
-        EasyMock.expect(service.buildClient())
+        EasyMock.expect(SolrJUtilities.buildClient())
                 .andDelegateTo(new BuildSolrClientSupport())
                 .anyTimes();
         EasyMock.expect(service.buildMailService())
@@ -392,10 +389,5 @@ public class NotificationQueueServiceImplITTest {
     }
 
     protected class BuildSolrClientSupport extends NotificationQueueServiceImpl {
-
-        @Override
-        protected SolrClient buildClient() {
-            return SolrTestServer.getClient();
-        }
     }
 }

@@ -5,8 +5,8 @@ import cz.inovatika.sdnnt.model.DataCollections;
 import cz.inovatika.sdnnt.model.User;
 import org.apache.commons.codec.digest.DigestUtils;
 import org.apache.solr.client.solrj.SolrClient;
-import org.apache.solr.client.solrj.SolrQuery;
-import org.apache.solr.client.solrj.impl.HttpSolrClient;
+import org.apache.solr.client.solrj.request.SolrQuery;
+import org.apache.solr.client.solrj.impl.HttpJdkSolrClient;
 import org.apache.solr.client.solrj.response.QueryResponse;
 import org.apache.solr.common.SolrDocument;
 import org.apache.solr.common.SolrInputDocument;
@@ -98,7 +98,7 @@ public class RememberMeService {
     }
 
     private SolrClient client() {
-        return new HttpSolrClient.Builder(Options.getInstance().getString("solr.host")).build();
+        return new HttpJdkSolrClient.Builder(Options.getInstance().getString("solr.host")).build();
     }
 
     private int expirationDays() {

@@ -35,9 +35,9 @@ import cz.inovatika.sdnnt.utils.StringUtils;
 
 import org.apache.commons.lang3.tuple.Pair;
 import org.apache.solr.client.solrj.SolrClient;
-import org.apache.solr.client.solrj.SolrQuery;
+import org.apache.solr.client.solrj.request.SolrQuery;
 import org.apache.solr.client.solrj.SolrServerException;
-import org.apache.solr.client.solrj.impl.NoOpResponseParser;
+import cz.inovatika.sdnnt.utils.RawJsonResponseParser;
 import org.apache.solr.client.solrj.request.QueryRequest;
 import org.apache.solr.common.params.FacetParams;
 import org.apache.solr.common.util.NamedList;
@@ -79,9 +79,7 @@ public class CatalogSearcher {
             // 50 is a maximum
             query.setRows(50);
             QueryRequest qreq = new QueryRequest(query);
-            NoOpResponseParser rParser = new NoOpResponseParser();
-            rParser.setWriterType("json");
-            qreq.setResponseParser(rParser);
+            qreq.setResponseParser(new RawJsonResponseParser());
             NamedList<Object> qresp = solr.request(qreq, DataCollections.catalog.name());
             ret = new JSONObject((String) qresp.get("response"));
 
@@ -124,9 +122,7 @@ public class CatalogSearcher {
             
             query.setRows(0).setStart(0);
             QueryRequest qreq = new QueryRequest(query);
-            NoOpResponseParser rParser = new NoOpResponseParser();
-            rParser.setWriterType("json");
-            qreq.setResponseParser(rParser);
+            qreq.setResponseParser(new RawJsonResponseParser());
             NamedList<Object> qresp = solr.request(qreq, DataCollections.catalog.name());
             ret = new JSONObject((String) qresp.get("response"));
             return ret;
@@ -148,9 +144,7 @@ public class CatalogSearcher {
                 solrQuery.setFacetMinCount(1);
             });
             QueryRequest qreq = new QueryRequest(query);
-            NoOpResponseParser rParser = new NoOpResponseParser();
-            rParser.setWriterType("json");
-            qreq.setResponseParser(rParser);
+            qreq.setResponseParser(new RawJsonResponseParser());
             NamedList<Object> qresp = solr.request(qreq, DataCollections.catalog.name());
             ret = new JSONObject((String) qresp.get("response"));
             if (ret.getJSONObject("response").getInt("numFound") > 0) {
@@ -237,9 +231,7 @@ public class CatalogSearcher {
                     .setFields("*,raw:[json],granularity:[json],masterlinks:[json],historie_stavu:[json],historie_kurator_stavu:[json],historie_granulovaneho_stavu:[json]");
 
             QueryRequest qreq = new QueryRequest(query);
-            NoOpResponseParser rParser = new NoOpResponseParser();
-            rParser.setWriterType("json");
-            qreq.setResponseParser(rParser);
+            qreq.setResponseParser(new RawJsonResponseParser());
             NamedList<Object> qresp = solr.request(qreq, DataCollections.catalog.name());
             ret = new JSONObject((String) qresp.get("response"));
             if (ret.getJSONObject("response").getInt("numFound") > 0) {
@@ -291,9 +283,7 @@ public class CatalogSearcher {
                     .setSort("identifier", SolrQuery.ORDER.asc);
             
             QueryRequest qreq = new QueryRequest(query);
-            NoOpResponseParser rParser = new NoOpResponseParser();
-            rParser.setWriterType("json");
-            qreq.setResponseParser(rParser);
+            qreq.setResponseParser(new RawJsonResponseParser());
             NamedList<Object> qresp = solr.request(qreq, DataCollections.catalog.name());
             ret = new JSONObject((String) qresp.get("response"));
 
@@ -344,8 +334,7 @@ public class CatalogSearcher {
             notStavy.stream().map(it -> "NOT dntstav:" + it).forEach(query::addFilterQuery);
 
             QueryRequest qreq = new QueryRequest(query);
-            NoOpResponseParser rParser = new NoOpResponseParser();
-            rParser.setWriterType("json");
+            RawJsonResponseParser rParser = new RawJsonResponseParser();
             qreq.setResponseParser(rParser);
             NamedList<Object> qresp = solr.request(qreq, DataCollections.catalog.name());
             ret = new JSONObject((String) qresp.get("response"));
@@ -377,9 +366,7 @@ public class CatalogSearcher {
                 }
 
                 QueryRequest qreq = new QueryRequest(query);
-                NoOpResponseParser rParser = new NoOpResponseParser();
-                rParser.setWriterType("json");
-                qreq.setResponseParser(rParser);
+                qreq.setResponseParser(new RawJsonResponseParser());
                 NamedList<Object> qresp = solr.request(qreq, "zadost");
                 return (new JSONObject((String) qresp.get("response"))).getJSONObject("response").getJSONArray("docs");
             } else return new JSONArray();
@@ -415,9 +402,7 @@ public class CatalogSearcher {
                     .addField("identifier").addField("dntstav");
 
             QueryRequest qreq = new QueryRequest(query);
-            NoOpResponseParser rParser = new NoOpResponseParser();
-            rParser.setWriterType("json");
-            qreq.setResponseParser(rParser);
+            qreq.setResponseParser(new RawJsonResponseParser());
             NamedList<Object> qresp = solr.request(qreq, DataCollections.catalog.name());
             JSONArray jsonArray = (new JSONObject((String) qresp.get("response"))).getJSONObject("response").getJSONArray("docs");
             for (int i = 0; i < jsonArray.length(); i++) {

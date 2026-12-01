@@ -11,7 +11,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.apache.solr.client.solrj.SolrClient;
 import org.apache.solr.client.solrj.SolrServerException;
-import org.apache.solr.client.solrj.impl.HttpSolrClient;
+import org.apache.solr.client.solrj.impl.HttpJdkSolrClient;
 import org.apache.solr.common.SolrInputDocument;
 import org.json.JSONObject;
 
@@ -25,7 +25,7 @@ public class ZadostIndexer {
   public JSONObject add(JSONObject json) {
     JSONObject ret = new JSONObject();
     Options opts = Options.getInstance();
-    try (SolrClient solr = new HttpSolrClient.Builder(opts.getString("solr.host")).build()) {
+    try (SolrClient solr = new HttpJdkSolrClient.Builder(opts.getString("solr.host")).build()) {
       
 
       // Insert in history

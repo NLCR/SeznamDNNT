@@ -12,7 +12,7 @@ import javax.xml.stream.FactoryConfigurationError;
 import javax.xml.stream.XMLStreamException;
 
 import org.apache.solr.client.solrj.SolrClient;
-import org.apache.solr.client.solrj.SolrQuery;
+import org.apache.solr.client.solrj.request.SolrQuery;
 import org.apache.solr.client.solrj.SolrServerException;
 import org.apache.solr.common.SolrDocumentList;
 import org.easymock.EasyMock;
@@ -36,6 +36,7 @@ import cz.inovatika.sdnnt.services.ApplicationUserLoginSupport;
 import cz.inovatika.sdnnt.services.ResourceServiceService;
 import cz.inovatika.sdnnt.services.UserController;
 import cz.inovatika.sdnnt.utils.MarcRecordFields;
+import cz.inovatika.sdnnt.utils.SolrJUtilities;
 
 public class OAIHarvestDeleteServiceTTest {
 
@@ -80,17 +81,13 @@ public class OAIHarvestDeleteServiceTTest {
             //String loggerName, JSONObject results, List<String> deletedInfo
             SKCDeleteServiceImpl skcDeleteService = EasyMock.createMockBuilder(SKCDeleteServiceImpl.class)
                     .withConstructor("test-logger", new JSONObject(), new ArrayList<>())
-                    .addMockedMethod("getOptions")
-                    .addMockedMethod("buildClient")
                     .addMockedMethod("buildAccountService")
                     .createMock();
 
             Options options = EasyMock.createMock(Options.class);
-            EasyMock.expect(skcDeleteService.buildClient()).andDelegateTo(
+            EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                     new BuildSolrClientSupport()
             ).anyTimes();
-
-            EasyMock.expect(skcDeleteService.getOptions()).andReturn(options).anyTimes();
 
             User user = testUser();
             UserController controler  = EasyMock.createMock(UserController.class);
@@ -99,11 +96,11 @@ public class OAIHarvestDeleteServiceTTest {
 
             AccountServiceImpl aService = EasyMock.createMockBuilder(AccountServiceImpl.class)
                     .withConstructor(appSupport, bservice)
-                    .addMockedMethod("buildClient").createMock();
+                    .createMock();
 
             EasyMock.expect(appSupport.getUser()).andReturn(user).anyTimes();
 
-            EasyMock.expect(aService.buildClient()).andDelegateTo(
+            EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                     new AccountServiceImplITTest.BuildSolrClientSupport()
             ).anyTimes();
             
@@ -153,16 +150,13 @@ public class OAIHarvestDeleteServiceTTest {
 
             SKCDeleteServiceImpl skcDeleteService = EasyMock.createMockBuilder(SKCDeleteServiceImpl.class)
                     .withConstructor("test-logger",new JSONObject())
-                    .addMockedMethod("getOptions")
-                    .addMockedMethod("buildClient")
                     .addMockedMethod("buildAccountService")
                     .createMock();
 
             Options options = EasyMock.createMock(Options.class);
-            EasyMock.expect(skcDeleteService.buildClient()).andDelegateTo(
+            EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                     new BuildSolrClientSupport()
             ).anyTimes();
-            EasyMock.expect(skcDeleteService.getOptions()).andReturn(options).anyTimes();
 
 
             User user = testUser();
@@ -172,11 +166,11 @@ public class OAIHarvestDeleteServiceTTest {
 
             AccountServiceImpl aService = EasyMock.createMockBuilder(AccountServiceImpl.class)
                     .withConstructor(appSupport, bservice)
-                    .addMockedMethod("buildClient").createMock();
+                    .createMock();
 
             EasyMock.expect(appSupport.getUser()).andReturn(user).anyTimes();
 
-            EasyMock.expect(aService.buildClient()).andDelegateTo(
+            EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                     new AccountServiceImplITTest.BuildSolrClientSupport()
             ).anyTimes();
             
@@ -211,16 +205,13 @@ public class OAIHarvestDeleteServiceTTest {
             //Indexer.changeStavDirect(SolrTestServer.getClient(), "oai:aleph-nkp.cz:SKC01-001579067", "A", License.dnnto.name(),"poznamka", new JSONArray(), "test");
             SKCDeleteServiceImpl skcDeleteService = EasyMock.createMockBuilder(SKCDeleteServiceImpl.class)
                     .withConstructor("test-logger",new JSONObject())
-                    .addMockedMethod("getOptions")
-                    .addMockedMethod("buildClient")
                     .addMockedMethod("buildAccountService")
                     .createMock();
 
             Options options = EasyMock.createMock(Options.class);
-            EasyMock.expect(skcDeleteService.buildClient()).andDelegateTo(
+            EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                     new BuildSolrClientSupport()
             ).anyTimes();
-            EasyMock.expect(skcDeleteService.getOptions()).andReturn(options).anyTimes();
 
 
             User user = testUser();
@@ -230,11 +221,11 @@ public class OAIHarvestDeleteServiceTTest {
 
             AccountServiceImpl aService = EasyMock.createMockBuilder(AccountServiceImpl.class)
                     .withConstructor(appSupport, bservice)
-                    .addMockedMethod("buildClient").createMock();
+                    .createMock();
 
             EasyMock.expect(appSupport.getUser()).andReturn(user).anyTimes();
 
-            EasyMock.expect(aService.buildClient()).andDelegateTo(
+            EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                     new AccountServiceImplITTest.BuildSolrClientSupport()
             ).anyTimes();
             
@@ -284,17 +275,14 @@ public class OAIHarvestDeleteServiceTTest {
             Indexer.changeStavDirect(SolrTestServer.getClient(), "oai:aleph-nkp.cz:SKC01-001579067", "A", "A", License.dnnto.name(),"poznamka",  "test");
             SKCDeleteServiceImpl skcDeleteService = EasyMock.createMockBuilder(SKCDeleteServiceImpl.class)
                     .withConstructor("test-logger",new JSONObject(config).getJSONObject("OAIHavest").getJSONObject("results"))
-                    .addMockedMethod("getOptions")
-                    .addMockedMethod("buildClient")
                     .addMockedMethod("buildAccountService")
                     .createMock();
 
             Options options = EasyMock.createMock(Options.class);
             
-            EasyMock.expect(skcDeleteService.buildClient()).andDelegateTo(
+            EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                     new BuildSolrClientSupport()
             ).anyTimes();
-            EasyMock.expect(skcDeleteService.getOptions()).andReturn(options).anyTimes();
 
             EasyMock.expect(options.getJSONObject("OAIHavest")).andReturn(new JSONObject(config).getJSONObject("OAIHavest")).anyTimes();
             
@@ -306,11 +294,11 @@ public class OAIHarvestDeleteServiceTTest {
 
             AccountServiceImpl aService = EasyMock.createMockBuilder(AccountServiceImpl.class)
                     .withConstructor(appSupport, bservice)
-                    .addMockedMethod("buildClient").createMock();
+                    .createMock();
 
             EasyMock.expect(appSupport.getUser()).andReturn(user).anyTimes();
 
-            EasyMock.expect(aService.buildClient()).andDelegateTo(
+            EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                     new AccountServiceImplITTest.BuildSolrClientSupport()
             ).anyTimes();
             
@@ -367,11 +355,6 @@ public class OAIHarvestDeleteServiceTTest {
 
         public BuildSolrClientSupport() {
             super(null, new JSONObject());
-        }
-
-        @Override
-        public SolrClient buildClient() {
-            return SolrTestServer.getClient();
         }
         
     }

@@ -15,7 +15,7 @@ import cz.inovatika.sdnnt.services.impl.users.validations.EmptyFieldsValidation;
 import cz.inovatika.sdnnt.services.impl.users.validations.RegularExpressionValidation;
 import cz.inovatika.sdnnt.services.impl.users.validations.UserValidationResult;
 import org.apache.solr.client.solrj.SolrClient;
-import org.apache.solr.client.solrj.SolrQuery;
+import org.apache.solr.client.solrj.request.SolrQuery;
 import org.apache.solr.client.solrj.SolrServerException;
 import org.apache.solr.client.solrj.response.QueryResponse;
 import org.apache.solr.common.SolrDocument;

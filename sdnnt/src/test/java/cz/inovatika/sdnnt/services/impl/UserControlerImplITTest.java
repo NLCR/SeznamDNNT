@@ -10,11 +10,12 @@ import cz.inovatika.sdnnt.services.MailService;
 import cz.inovatika.sdnnt.services.exceptions.UserControlerException;
 import cz.inovatika.sdnnt.services.impl.users.UserControlerImpl;
 import cz.inovatika.sdnnt.tracking.TrackingFilter;
+import cz.inovatika.sdnnt.utils.SolrJUtilities;
 import cz.inovatika.sdnnt.utils.TestServletStream;
 import org.apache.commons.lang3.tuple.Pair;
 import org.apache.commons.mail.EmailException;
 import org.apache.solr.client.solrj.SolrClient;
-import org.apache.solr.client.solrj.SolrQuery;
+import org.apache.solr.client.solrj.request.SolrQuery;
 import org.apache.solr.client.solrj.SolrServerException;
 import org.apache.solr.client.solrj.response.QueryResponse;
 import org.easymock.EasyMock;
@@ -118,7 +119,7 @@ public class UserControlerImplITTest {
                 .addMockedMethod("buildClient").createMock();
 
 
-        EasyMock.expect(userControler.buildClient()).andReturn(SolrTestServer.getClient()).anyTimes();
+        EasyMock.expect(SolrJUtilities.buildClient()).andReturn(SolrTestServer.getClient()).anyTimes();
         EasyMock.replay(loginRequest, loginSession, userControler);
 
         User login = userControler.login();
@@ -151,7 +152,7 @@ public class UserControlerImplITTest {
                 .addMockedMethod("buildClient").createMock();
 
         //EasyMock.expect(userControler.buildClient()).andReturn(SolrTestServer.getClient()).anyTimes();
-        EasyMock.expect(userControler.buildClient()).andDelegateTo(
+        EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                 new BuildSolrClientSupport()
         ).anyTimes();
 
@@ -198,7 +199,7 @@ public class UserControlerImplITTest {
                 .addMockedMethod("buildClient").createMock();
 
         //EasyMock.expect(userControler.buildClient()).andReturn(SolrTestServer.getClient()).anyTimes();
-        EasyMock.expect(userControler.buildClient()).andDelegateTo(
+        EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                 new BuildSolrClientSupport()
         ).anyTimes();
 
@@ -245,7 +246,7 @@ public class UserControlerImplITTest {
                 .withConstructor(request)
                 .addMockedMethod("buildClient").createMock();
 
-        EasyMock.expect(userControler.buildClient()).andReturn(SolrTestServer.getClient()).anyTimes();
+        EasyMock.expect(SolrJUtilities.buildClient()).andReturn(SolrTestServer.getClient()).anyTimes();
 
         EasyMock.replay(request, session, userControler);
         List<User> all = userControler.getAll();
@@ -289,7 +290,7 @@ public class UserControlerImplITTest {
                 .addMockedMethod("buildClient").createMock();
 
         //EasyMock.expect(userControler.buildClient()).andReturn(SolrTestServer.getClient()).anyTimes();
-        EasyMock.expect(userControler.buildClient()).andDelegateTo(
+        EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                 new BuildSolrClientSupport()
         ).anyTimes();
 
@@ -327,7 +328,7 @@ public class UserControlerImplITTest {
                 .addMockedMethod("buildClient").createMock();
 
         //EasyMock.expect(userControler.buildClient()).andReturn(SolrTestServer.getClient()).anyTimes();
-        EasyMock.expect(userControler.buildClient()).andDelegateTo(
+        EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                 new BuildSolrClientSupport()
         ).anyTimes();
 
@@ -379,7 +380,7 @@ public class UserControlerImplITTest {
                 .addMockedMethod("buildClient").createMock();
 
         //EasyMock.expect(userControler.buildClient()).andReturn(SolrTestServer.getClient()).anyTimes();
-        EasyMock.expect(userControler.buildClient()).andDelegateTo(
+        EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                 new BuildSolrClientSupport()
         ).anyTimes();
 
@@ -441,7 +442,7 @@ public class UserControlerImplITTest {
 
         //EasyMock.expect(userControler.buildClient()).andReturn(SolrTestServer.getClient()).anyTimes();
 
-        EasyMock.expect(userControler.buildClient()).andDelegateTo(
+        EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                 new BuildSolrClientSupport()
         ).anyTimes();
 
@@ -499,7 +500,7 @@ public class UserControlerImplITTest {
                 .addMockedMethod("buildClient").createMock();
 
         //EasyMock.expect(userControler.buildClient()).andReturn(SolrTestServer.getClient()).anyTimes();
-        EasyMock.expect(userControler.buildClient()).andDelegateTo(
+        EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                 new BuildSolrClientSupport()
         ).anyTimes();
 
@@ -542,11 +543,6 @@ public class UserControlerImplITTest {
 
         public BuildSolrClientSupport() {
             super(null);
-        }
-
-        @Override
-        public SolrClient buildClient() {
-            return SolrTestServer.getClient();
         }
     }
 

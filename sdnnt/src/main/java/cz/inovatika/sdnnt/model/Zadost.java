@@ -19,8 +19,8 @@ import cz.inovatika.sdnnt.utils.ZadostUtils;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.tuple.Pair;
 import org.apache.solr.client.solrj.SolrClient;
-import org.apache.solr.client.solrj.SolrQuery;
-import org.apache.solr.client.solrj.impl.HttpSolrClient;
+import org.apache.solr.client.solrj.request.SolrQuery;
+import org.apache.solr.client.solrj.impl.HttpJdkSolrClient;
 import org.apache.solr.client.solrj.request.UpdateRequest;
 import org.apache.solr.common.SolrDocument;
 import org.apache.solr.common.SolrDocumentList;
@@ -307,7 +307,7 @@ public class Zadost implements NotNullAwareObject {
     }
 
     public static JSONObject markAsProcessed(String js, String username, String requestProcessedState) {
-        try (SolrClient solr = new HttpSolrClient.Builder(Options.getInstance().getString("solr.host")).build()) {
+        try (SolrClient solr = new HttpJdkSolrClient.Builder(Options.getInstance().getString("solr.host")).build()) {
             return markAsProcessed(solr, js, username, requestProcessedState);
         } catch (Exception ex) {
             LOGGER.log(Level.SEVERE, null, ex);
@@ -316,7 +316,7 @@ public class Zadost implements NotNullAwareObject {
     }
 
     public static JSONObject approve(String identifier, String js, String komentar, String username, String approvestate, String transition) {
-        try (SolrClient solr = new HttpSolrClient.Builder(Options.getInstance().getString("solr.host")).build()) {
+        try (SolrClient solr = new HttpJdkSolrClient.Builder(Options.getInstance().getString("solr.host")).build()) {
             return approve(solr, identifier, js, komentar, username, approvestate, transition);
         } catch (Exception ex) {
             LOGGER.log(Level.SEVERE, null, ex);
@@ -408,7 +408,7 @@ public class Zadost implements NotNullAwareObject {
     }
 
     public static JSONObject save(Zadost zadost) {
-        try (SolrClient solr = new HttpSolrClient.Builder(Options.getInstance().getString("solr.host")).build()) {
+        try (SolrClient solr = new HttpJdkSolrClient.Builder(Options.getInstance().getString("solr.host")).build()) {
             return save(solr, zadost, true);
         } catch (Exception ex) {
             LOGGER.log(Level.SEVERE, null, ex);

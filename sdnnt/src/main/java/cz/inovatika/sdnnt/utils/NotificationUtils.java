@@ -11,9 +11,8 @@ import cz.inovatika.sdnnt.services.exceptions.NotificationsException;
 import cz.inovatika.sdnnt.services.impl.NotificationServiceImpl;
 
 import org.apache.solr.client.solrj.SolrClient;
-import org.apache.solr.client.solrj.SolrQuery;
+import org.apache.solr.client.solrj.request.SolrQuery;
 import org.apache.solr.client.solrj.SolrServerException;
-import org.apache.solr.client.solrj.impl.NoOpResponseParser;
 import org.apache.solr.client.solrj.request.QueryRequest;
 import org.apache.solr.common.util.NamedList;
 import org.json.JSONArray;
@@ -38,9 +37,7 @@ public class NotificationUtils {
                 SolrQuery query = new SolrQuery("identifier:" + q).addFilterQuery("user:" + user)
                         .setFields("identifier").setRows(100); // maximum 100 notifications
                 QueryRequest qreq = new QueryRequest(query);
-                NoOpResponseParser rParser = new NoOpResponseParser();
-                rParser.setWriterType("json");
-                qreq.setResponseParser(rParser);
+                qreq.setResponseParser(new RawJsonResponseParser());
                 NamedList<Object> qresp = solr.request(qreq, "notifications");
                 return (new JSONObject((String) qresp.get("response"))).getJSONObject("response").getJSONArray("docs");
             } else
@@ -78,9 +75,7 @@ public class NotificationUtils {
                             .setFields("identifier").setRows(100);
                     
                     QueryRequest qreq = new QueryRequest(query);
-                    NoOpResponseParser rParser = new NoOpResponseParser();
-                    rParser.setWriterType("json");
-                    qreq.setResponseParser(rParser);
+                    qreq.setResponseParser(new RawJsonResponseParser());
                     NamedList<Object> qresp = solr.request(qreq, "catalog");
                     return (new JSONObject((String) qresp.get("response"))).getJSONObject("response").getJSONArray("docs");
                     

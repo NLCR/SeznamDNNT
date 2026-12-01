@@ -1,9 +1,11 @@
 package cz.inovatika.sdnnt.utils;
 
 import org.apache.solr.client.solrj.SolrClient;
-import org.apache.solr.client.solrj.SolrQuery;
+import org.apache.solr.client.solrj.impl.HttpJdkSolrClient;
+import org.apache.solr.client.solrj.request.SolrQuery;
 import org.apache.solr.client.solrj.SolrServerException;
-import org.apache.solr.client.solrj.impl.NoOpResponseParser;
+
+import cz.inovatika.sdnnt.Options;
 import org.apache.solr.client.solrj.request.QueryRequest;
 import org.apache.solr.common.SolrInputDocument;
 import org.apache.solr.common.util.NamedList;
@@ -24,6 +26,14 @@ public class SolrJUtilities {
     public static final Logger LOGGER = Logger.getLogger(SolrJUtilities.class.getName());
 
     private SolrJUtilities() {}
+
+    public static SolrClient buildClient(String solrHost) {
+        return new HttpJdkSolrClient.Builder(solrHost).build();
+    }
+    public static SolrClient buildClient() {
+        return new HttpJdkSolrClient.Builder(Options.getInstance().getString("solr.host")).build();
+    }
+
 
     public static void quietCommit(SolrClient client, String collection) {
         try {
@@ -46,9 +56,7 @@ public class SolrJUtilities {
 
     public static JSONArray jsonDocsFromResult(SolrClient client, SolrQuery query, String collection) throws IOException, SolrServerException {
         QueryRequest qreq = new QueryRequest(query);
-        NoOpResponseParser rParser = new NoOpResponseParser();
-        rParser.setWriterType("json");
-        qreq.setResponseParser(rParser);
+        qreq.setResponseParser(new RawJsonResponseParser());
 
         NamedList<Object> qresp = client.request(qreq, collection);
         JSONObject ret = new JSONObject((String) qresp.get("response"));

@@ -1,5 +1,7 @@
 package cz.inovatika.sdnnt.services.impl;
 
+import cz.inovatika.sdnnt.utils.SolrJUtilities;
+
 import static cz.inovatika.sdnnt.utils.MarcRecordFields.DATUM_KURATOR_STAV_FIELD;
 import static cz.inovatika.sdnnt.utils.MarcRecordFields.IDENTIFIER_FIELD;
 import static cz.inovatika.sdnnt.utils.MarcRecordFields.EAN_FIELD;
@@ -32,10 +34,9 @@ import cz.inovatika.sdnnt.services.AccountService;
 import cz.inovatika.sdnnt.services.exceptions.AccountException;
 import org.apache.commons.lang3.tuple.Pair;
 import org.apache.solr.client.solrj.SolrClient;
-import org.apache.solr.client.solrj.SolrQuery;
+import org.apache.solr.client.solrj.request.SolrQuery;
 import org.apache.solr.client.solrj.SolrServerException;
-import org.apache.solr.client.solrj.SolrQuery.SortClause;
-import org.apache.solr.client.solrj.impl.HttpSolrClient;
+import org.apache.solr.client.solrj.request.SolrQuery.SortClause;
 import org.apache.solr.client.solrj.response.QueryResponse;
 import org.apache.solr.common.SolrDocumentList;
 
@@ -104,7 +105,7 @@ public class PNCheckStatesServiceImpl extends AbstractRequestService implements 
         
         
         logger.info("Current iteration filter " + plusFilter);
-        try (final SolrClient solrClient = buildClient()) {
+        try (final SolrClient solrClient = SolrJUtilities.buildClient()) {
             
             
             support.iterate(solrClient, reqMap, null, plusFilter, new ArrayList<>(), Arrays.asList(
@@ -260,16 +261,6 @@ public class PNCheckStatesServiceImpl extends AbstractRequestService implements 
             }
         }
         return selected;
-    }
-
-
-    protected Options getOptions() {
-        return Options.getInstance();
-    }
-
-    @Override
-    protected SolrClient buildClient() {
-        return new HttpSolrClient.Builder(getOptions().getString("solr.host")).build();
     }
 
     

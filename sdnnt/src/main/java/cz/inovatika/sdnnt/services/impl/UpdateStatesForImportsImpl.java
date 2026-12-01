@@ -16,15 +16,15 @@
  */
 package cz.inovatika.sdnnt.services.impl;
 
-import cz.inovatika.sdnnt.Options;
+import cz.inovatika.sdnnt.utils.SolrJUtilities;
+
 import cz.inovatika.sdnnt.index.ImportDocsIterationSupport;
 import cz.inovatika.sdnnt.model.DataCollections;
 import cz.inovatika.sdnnt.services.UpdateStatesForImports;
 import cz.inovatika.sdnnt.utils.*;
 import org.apache.solr.client.solrj.SolrClient;
-import org.apache.solr.client.solrj.SolrQuery;
+import org.apache.solr.client.solrj.request.SolrQuery;
 import org.apache.solr.client.solrj.SolrServerException;
-import org.apache.solr.client.solrj.impl.HttpSolrClient;
 import org.apache.solr.client.solrj.request.UpdateRequest;
 import org.apache.solr.client.solrj.response.QueryResponse;
 import org.apache.solr.common.SolrDocument;
@@ -68,7 +68,7 @@ public class UpdateStatesForImportsImpl implements UpdateStatesForImports {
     @Override
     public void updateImports() {
         long start = System.currentTimeMillis();
-        try(SolrClient client = buildClient()) {
+        try(SolrClient client = SolrJUtilities.buildClient()) {
             UpdateRequest updateRequest = new UpdateRequest();
             ImportDocsIterationSupport support = new ImportDocsIterationSupport();
             Map<String,String> reqMap = new HashMap<>();
@@ -155,14 +155,6 @@ public class UpdateStatesForImportsImpl implements UpdateStatesForImports {
 
     public Logger getLogger() {
         return logger;
-    }
-
-    protected Options getOptions() {
-        return Options.getInstance();
-    }
-
-    protected SolrClient buildClient() {
-        return new HttpSolrClient.Builder(getOptions().getString("solr.host")).build();
     }
 
     public static void main(String[] args) {

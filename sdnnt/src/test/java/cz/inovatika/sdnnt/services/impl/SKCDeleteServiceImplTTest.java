@@ -9,7 +9,7 @@ import java.util.logging.Logger;
 
 import org.apache.commons.io.IOUtils;
 import org.apache.solr.client.solrj.SolrClient;
-import org.apache.solr.client.solrj.SolrQuery;
+import org.apache.solr.client.solrj.request.SolrQuery;
 import org.apache.solr.client.solrj.SolrServerException;
 import org.apache.solr.common.SolrDocumentList;
 import org.easymock.EasyMock;
@@ -28,6 +28,7 @@ import cz.inovatika.sdnnt.model.workflow.duplicate.DuplicateUtilsTTest;
 import cz.inovatika.sdnnt.services.ApplicationUserLoginSupport;
 import cz.inovatika.sdnnt.services.ResourceServiceService;
 import cz.inovatika.sdnnt.utils.SimplePOST;
+import cz.inovatika.sdnnt.utils.SolrJUtilities;
 
 public class SKCDeleteServiceImplTTest {
     
@@ -78,21 +79,19 @@ public class SKCDeleteServiceImplTTest {
 
         AccountServiceImpl aService = EasyMock.createMockBuilder(AccountServiceImpl.class)
                 .withConstructor(appSupport, bservice)
-                .addMockedMethod("buildClient").createMock();
+                .createMock();
 
         
         SKCDeleteServiceImpl skcService = EasyMock.createMockBuilder(SKCDeleteServiceImpl.class)
                 .withConstructor("test-logger",jobJSONObject.getJSONObject("results"),Arrays.asList("oai:aleph-nkp.cz:SKC01-000995692"))
-                .addMockedMethod("getOptions")
-                .addMockedMethod("buildClient")
                 .addMockedMethod("buildAccountService")
                 .createMock();
         
-        EasyMock.expect(skcService.buildClient()).andDelegateTo(
+        EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                 new BuildSolrClientSupport()
         ).anyTimes();
         
-        EasyMock.expect(aService.buildClient()).andDelegateTo(
+        EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                 new AccountServiceImplITTest.BuildSolrClientSupport()
         ).anyTimes();
 
@@ -141,11 +140,9 @@ public class SKCDeleteServiceImplTTest {
         
         SKCDeleteServiceImpl skcServie = EasyMock.createMockBuilder(SKCDeleteServiceImpl.class)
                 .withConstructor("test-logger",jobJSONObject.getJSONObject("results"),Arrays.asList("oai:aleph-nkp.cz:DNT01-000102092"))
-                .addMockedMethod("getOptions")
-                .addMockedMethod("buildClient")
                 .createMock();
         
-        EasyMock.expect(skcServie.buildClient()).andDelegateTo(
+        EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                 new BuildSolrClientSupport()
         ).anyTimes();
         
@@ -215,22 +212,20 @@ public class SKCDeleteServiceImplTTest {
 
         AccountServiceImpl aService = EasyMock.createMockBuilder(AccountServiceImpl.class)
                 .withConstructor(appSupport, bservice)
-                .addMockedMethod("buildClient").createMock();
+                .createMock();
 
         EasyMock.expect(appSupport.getUser()).andReturn(user).anyTimes();
 
         SKCDeleteServiceImpl skcService = EasyMock.createMockBuilder(SKCDeleteServiceImpl.class)
                 .withConstructor("test-logger",jobJSONObject.getJSONObject("results"),Arrays.asList("oai:aleph-nkp.cz:DNT01-000102092"))
-                .addMockedMethod("getOptions")
-                .addMockedMethod("buildClient")
                 .addMockedMethod("buildAccountService")
                 .createMock();
         
-        EasyMock.expect(skcService.buildClient()).andDelegateTo(
+        EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                 new BuildSolrClientSupport()
         ).anyTimes();
         
-        EasyMock.expect(aService.buildClient()).andDelegateTo(
+        EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                 new AccountServiceImplITTest.BuildSolrClientSupport()
         ).anyTimes();
 
@@ -288,11 +283,6 @@ public class SKCDeleteServiceImplTTest {
         public BuildSolrClientSupport() {
             super(null, new JSONObject(), new ArrayList<>());
             // TODO Auto-generated constructor stub
-        }
-
-        @Override
-        public SolrClient buildClient() {
-            return SolrTestServer.getClient();
         }
     }
 }

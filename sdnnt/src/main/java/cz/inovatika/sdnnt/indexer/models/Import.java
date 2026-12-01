@@ -15,10 +15,10 @@ import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.apache.solr.client.solrj.SolrClient;
-import org.apache.solr.client.solrj.SolrQuery;
+import org.apache.solr.client.solrj.request.SolrQuery;
 import org.apache.solr.client.solrj.beans.DocumentObjectBinder;
 import org.apache.solr.client.solrj.beans.Field;
-import org.apache.solr.client.solrj.impl.HttpSolrClient;
+import org.apache.solr.client.solrj.impl.HttpJdkSolrClient;
 import org.apache.solr.common.SolrDocument;
 import org.apache.solr.common.SolrDocumentList;
 import org.apache.solr.common.SolrInputDocument;
@@ -119,7 +119,7 @@ public class Import {
   }
   
   public static JSONObject save(Import o) {
-    try (SolrClient solr = new HttpSolrClient.Builder(Options.getInstance().getString("solr.host")).build()) {
+    try (SolrClient solr = new HttpJdkSolrClient.Builder(Options.getInstance().getString("solr.host")).build()) {
       DocumentObjectBinder dob = new DocumentObjectBinder();
       SolrInputDocument idoc = dob.toSolrInputDocument(o);
       ObjectMapper mapper = new ObjectMapper();
@@ -139,7 +139,7 @@ public class Import {
   }
   
   public static JSONObject approve(Import o, String identifier, String user) {
-    try (SolrClient solr = new HttpSolrClient.Builder(Options.getInstance().getString("solr.host")).build()) {
+    try (SolrClient solr = new HttpJdkSolrClient.Builder(Options.getInstance().getString("solr.host")).build()) {
       DocumentObjectBinder dob = new DocumentObjectBinder();
       ObjectMapper mapper = new ObjectMapper();
       JSONObject p = new JSONObject(mapper.writeValueAsString(o.item));
@@ -168,7 +168,7 @@ public class Import {
   }
   
   public static JSONObject setControlled(String id, String note, String user) {
-    try (SolrClient solr = new HttpSolrClient.Builder(Options.getInstance().getString("solr.host")).build()) {
+    try (SolrClient solr = new HttpJdkSolrClient.Builder(Options.getInstance().getString("solr.host")).build()) {
       
         // documents
         
@@ -200,7 +200,7 @@ public class Import {
   }
   
   public static JSONObject setProcessed(String id, String user) {
-    try (SolrClient solr = new HttpSolrClient.Builder(Options.getInstance().getString("solr.host")).build()) {
+    try (SolrClient solr = new HttpJdkSolrClient.Builder(Options.getInstance().getString("solr.host")).build()) {
       
       SolrInputDocument idoc = new SolrInputDocument();
       idoc.setField("id", id);
@@ -225,7 +225,7 @@ public class Import {
   
   
   public static JSONObject changeStav(JSONObject input, String user) {
-    try (SolrClient solr = new HttpSolrClient.Builder(Options.getInstance().getString("solr.host")).build()) {
+    try (SolrClient solr = new HttpJdkSolrClient.Builder(Options.getInstance().getString("solr.host")).build()) {
       
       SolrInputDocument idoc = new SolrInputDocument();
       idoc.setField("id", input.getString("id"));
@@ -253,7 +253,7 @@ public class Import {
   
   public static SolrDocument isControlled(String id) {
     SolrDocument ret = null;
-    try (SolrClient solr = new HttpSolrClient.Builder(Options.getInstance().getString("solr.host")).build()) {
+    try (SolrClient solr = new HttpJdkSolrClient.Builder(Options.getInstance().getString("solr.host")).build()) {
       int days = Options.getInstance().getInt("importControlledExpireationDays", 30);
       SolrQuery q = new SolrQuery("*")
               .addFilterQuery("item_id:" + id)

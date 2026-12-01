@@ -29,7 +29,6 @@ import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.apache.solr.client.solrj.SolrClient;
 import org.apache.solr.client.solrj.SolrServerException;
-import org.apache.solr.client.solrj.impl.HttpSolrClient;
 import org.apache.solr.client.solrj.request.UpdateRequest;
 import org.apache.solr.client.solrj.response.UpdateResponse;
 import org.apache.solr.common.SolrDocument;
@@ -38,7 +37,6 @@ import org.apache.solr.common.SolrInputDocument;
 import org.apache.solr.common.params.ModifiableSolrParams;
 import org.json.JSONObject;
 
-import cz.inovatika.sdnnt.Options;
 import cz.inovatika.sdnnt.index.CatalogIterationSupport;
 import cz.inovatika.sdnnt.model.DataCollections;
 import cz.inovatika.sdnnt.model.PublicItemState;
@@ -123,7 +121,7 @@ public class EUIPOImportServiceImpl extends AbstractEUIPOService implements EUIP
 
         logger.info("Current iteration filter " + plusFilter);
        
-        try (SolrClient solrClient = buildClient()) {
+        try (SolrClient solrClient = SolrJUtilities.buildClient()) {
             support.iterate(
                     solrClient, reqMap, null, plusFilter, Arrays.asList(KURATORSTAV_FIELD + ":X",
                             KURATORSTAV_FIELD + ":D", MarcRecordFields.ID_EUIPO + ":*"),
@@ -143,7 +141,7 @@ public class EUIPOImportServiceImpl extends AbstractEUIPOService implements EUIP
     @Override
     public void createExport(String exportIdentifier, int numberOfDocs)
             throws AccountException, IOException, ConflictException, SolrServerException {
-        try (SolrClient solrClient = buildClient()) {
+        try (SolrClient solrClient = SolrJUtilities.buildClient()) {
             SolrInputDocument doc = new SolrInputDocument();
             doc.setField("id", exportIdentifier);
             doc.setField("export_date", new Date());
@@ -169,7 +167,7 @@ public class EUIPOImportServiceImpl extends AbstractEUIPOService implements EUIP
 
             List<String> toRemove = new ArrayList<>();
             
-            try (SolrClient solrClient = buildClient()) {
+            try (SolrClient solrClient = SolrJUtilities.buildClient()) {
 
                 int numberOfUpdateBatches = docs.size() / updateBatchLimit;
                 if (docs.size() % updateBatchLimit > 0) {
@@ -284,7 +282,7 @@ public class EUIPOImportServiceImpl extends AbstractEUIPOService implements EUIP
                             }
 
                             File finalFile = new File(nFile.getParentFile(), nFile.getName().replace("proc", "xlsx"));
-                            com.google.common.io.Files.move(nFile, finalFile);
+                            java.nio.file.Files.move(nFile.toPath(), finalFile.toPath());
                             if (finalFile.length() == nFile.length()) {
                                 nFile.delete();
                             }
@@ -496,14 +494,6 @@ public class EUIPOImportServiceImpl extends AbstractEUIPOService implements EUIP
     @Override
     public Logger getLogger() {
         return this.logger;
-    }
-
-    protected Options getOptions() {
-        return Options.getInstance();
-    }
-
-    protected SolrClient buildClient() {
-        return new HttpSolrClient.Builder(getOptions().getString("solr.host")).build();
     }
 
     // not used in inital export

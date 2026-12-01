@@ -9,7 +9,7 @@ import javax.xml.stream.XMLStreamException;
 
 import org.apache.commons.io.IOUtils;
 import org.apache.solr.client.solrj.SolrClient;
-import org.apache.solr.client.solrj.SolrQuery;
+import org.apache.solr.client.solrj.request.SolrQuery;
 import org.apache.solr.client.solrj.SolrServerException;
 import org.apache.solr.common.SolrDocumentList;
 import org.easymock.EasyMock;
@@ -32,6 +32,7 @@ import cz.inovatika.sdnnt.services.exceptions.ConflictException;
 import cz.inovatika.sdnnt.services.impl.AccountServiceImpl;
 import cz.inovatika.sdnnt.services.impl.AccountServiceImplITTest.BuildSolrClientSupport;
 import cz.inovatika.sdnnt.utils.SimplePOST;
+import cz.inovatika.sdnnt.utils.SolrJUtilities;
 
 public class Production1TT {
     
@@ -82,10 +83,10 @@ public class Production1TT {
 
             AccountServiceImpl service = EasyMock.createMockBuilder(AccountServiceImpl.class)
                     .withConstructor( appLogin, bservice)
-                    .addMockedMethod("buildClient").createMock();
+                    .createMock();
 
             EasyMock.expect(appLogin.getUser()).andReturn(user).anyTimes();
-            EasyMock.expect(service.buildClient()).andDelegateTo(
+            EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                 new BuildSolrClientSupport()
             ).anyTimes();
 
@@ -139,10 +140,10 @@ public class Production1TT {
 
             AccountServiceImpl service = EasyMock.createMockBuilder(AccountServiceImpl.class)
                     .withConstructor( appLogin, bservice)
-                    .addMockedMethod("buildClient").createMock();
+                    .createMock();
 
             EasyMock.expect(appLogin.getUser()).andReturn(user).anyTimes();
-            EasyMock.expect(service.buildClient()).andDelegateTo(
+            EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                 new BuildSolrClientSupport()
             ).anyTimes();
 

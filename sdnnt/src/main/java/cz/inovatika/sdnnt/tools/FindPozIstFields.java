@@ -16,9 +16,9 @@ import java.util.Map;
 import java.util.Set;
 
 import org.apache.solr.client.solrj.SolrClient;
-import org.apache.solr.client.solrj.SolrQuery;
+import org.apache.solr.client.solrj.request.SolrQuery;
 import org.apache.solr.client.solrj.SolrServerException;
-import org.apache.solr.client.solrj.impl.HttpSolrClient;
+import org.apache.solr.client.solrj.impl.HttpJdkSolrClient;
 import org.apache.solr.client.solrj.response.QueryResponse;
 import org.apache.solr.common.SolrDocument;
 import org.apache.solr.common.SolrDocumentList;
@@ -43,7 +43,7 @@ public class FindPozIstFields {
             return;
         }
 
-        try (SolrClient solr = new HttpSolrClient.Builder(config.solrUrl).build();
+        try (SolrClient solr = new HttpJdkSolrClient.Builder(config.solrUrl).build();
              OutputStream output = config.outputFile == null ? System.out : new FileOutputStream(config.outputFile);
              PrintWriter writer = new PrintWriter(new OutputStreamWriter(output, StandardCharsets.UTF_8), true)) {
             run(solr, config, writer);

@@ -18,12 +18,11 @@ import java.util.stream.Collectors;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.tuple.Pair;
 import org.apache.solr.client.solrj.SolrClient;
-import org.apache.solr.client.solrj.SolrQuery;
-import org.apache.solr.client.solrj.SolrQuery.SortClause;
+import org.apache.solr.client.solrj.request.SolrQuery;
+import org.apache.solr.client.solrj.request.SolrQuery.SortClause;
 import org.apache.solr.client.solrj.SolrServerException;
-import org.apache.solr.client.solrj.impl.BaseHttpSolrClient;
-import org.apache.solr.client.solrj.impl.HttpSolrClient;
-import org.apache.solr.client.solrj.impl.NoOpResponseParser;
+import org.apache.solr.client.solrj.RemoteSolrException;
+import cz.inovatika.sdnnt.utils.RawJsonResponseParser;
 import org.apache.solr.client.solrj.request.QueryRequest;
 import org.apache.solr.client.solrj.request.UpdateRequest;
 import org.apache.solr.client.solrj.response.UpdateResponse;
@@ -32,7 +31,6 @@ import org.apache.solr.common.util.NamedList;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-import cz.inovatika.sdnnt.Options;
 import cz.inovatika.sdnnt.index.CatalogSearcher;
 import cz.inovatika.sdnnt.index.utils.QueryUtils;
 import cz.inovatika.sdnnt.model.DataCollections;
@@ -88,7 +86,7 @@ public class ExportServiceImpl implements ExportService {
     public JSONObject getExport(String exportName) throws SolrServerException, IOException {
         NamedList<Object> qresp = null;
         JSONObject ret = new JSONObject();
-        try (SolrClient solr = buildClient()) {
+        try (SolrClient solr = SolrJUtilities.buildClient()) {
             SolrQuery query = new SolrQuery("*")
                     .setFacet(true).addFacetField("export_type")
                     .setParam("json.nl", "arrntv")
@@ -96,9 +94,7 @@ public class ExportServiceImpl implements ExportService {
                     .setFilterQueries("id:"+exportName);
 
             QueryRequest qreq = new QueryRequest(query);
-            NoOpResponseParser rParser = new NoOpResponseParser();
-            rParser.setWriterType("json");
-            qreq.setResponseParser(rParser);
+            qreq.setResponseParser(new RawJsonResponseParser());
             qresp = solr.request(qreq, DataCollections.exports.name());
             solr.close();
             ret = new JSONObject((String) qresp.get("response"));
@@ -174,7 +170,7 @@ public class ExportServiceImpl implements ExportService {
         JSONObject responseJSON = export.getJSONObject("response");
         int optInt = responseJSON.optInt("numFound",0);
         if (optInt > 0) {
-            try (SolrClient solr = buildClient()) {
+            try (SolrClient solr = SolrJUtilities.buildClient()) {
                 UpdateRequest uReq = new UpdateRequest();
 
                 SolrInputDocument idoc = new SolrInputDocument();
@@ -211,7 +207,7 @@ public class ExportServiceImpl implements ExportService {
                 exporetedIdents.forEach(e-> exportedIdentifiers.add(e.toString()));
             }
         }
-        try (SolrClient solr = buildClient()) {
+        try (SolrClient solr = SolrJUtilities.buildClient()) {
             if (!exportedIdentifiers.contains(identifier)) {
                 
                 exportedIdentifiers.add(identifier);
@@ -282,7 +278,7 @@ public class ExportServiceImpl implements ExportService {
             }
         }
         
-        try (SolrClient solr = buildClient()) {
+        try (SolrClient solr = SolrJUtilities.buildClient()) {
             if (!exportedIdentifiers.contains(identifier)) {
                 /** catalog update */
                 UpdateRequest recordItem = new UpdateRequest();
@@ -350,7 +346,7 @@ public class ExportServiceImpl implements ExportService {
             }
         }
 
-        try (SolrClient solr = buildClient()) {
+        try (SolrClient solr = SolrJUtilities.buildClient()) {
 
             int batchSize = 500;
             int numberOfBatches = discardedEuipoIdentifiers.size() /batchSize;
@@ -409,7 +405,7 @@ public class ExportServiceImpl implements ExportService {
             }
         }
 
-        try (SolrClient solr = buildClient()) {
+        try (SolrClient solr = SolrJUtilities.buildClient()) {
 
             int batchSize = 500;
             int numberOfBatches = euipoIdentifiers.size() /batchSize;
@@ -456,7 +452,7 @@ public class ExportServiceImpl implements ExportService {
 
     private List<Pair<String, List<String>>> discardedEuipoIdentifiers(String exportId) throws SolrServerException, IOException {
         List<Pair<String, List<String>>> euipoIdentifiers = new ArrayList<>();
-        try (SolrClient solr = buildClient()) {
+        try (SolrClient solr = SolrJUtilities.buildClient()) {
             SolrQuery query = new SolrQuery("*")
                     .setParam("json.nl", "arrntv")
                     .setFields(MarcRecordFields.IDENTIFIER_FIELD+" "+MarcRecordFields.ID_EUIPO_LASTACTIVE);
@@ -464,9 +460,7 @@ public class ExportServiceImpl implements ExportService {
             query.setRows(AbstractEUIPOService.DEFAULT_MAX_EXPORT_ITEMS);
             
             QueryRequest qreq = new QueryRequest(query);
-            NoOpResponseParser rParser = new NoOpResponseParser();
-            rParser.setWriterType("json");
-            qreq.setResponseParser(rParser);
+            qreq.setResponseParser(new RawJsonResponseParser());
 
             NamedList<Object> qresp = solr.request(qreq, DataCollections.catalog.name());
             //solr.close();
@@ -491,7 +485,7 @@ public class ExportServiceImpl implements ExportService {
 
     private List<Pair<String, String>> euipoIdentifiers(String exportId) throws SolrServerException, IOException {
         List<Pair<String, String>> euipoIdentifiers = new ArrayList<>();
-        try (SolrClient solr = buildClient()) {
+        try (SolrClient solr = SolrJUtilities.buildClient()) {
             SolrQuery query = new SolrQuery("*")
                     .setParam("json.nl", "arrntv")
                     .setFields(MarcRecordFields.IDENTIFIER_FIELD+" "+MarcRecordFields.ID_EUIPO);
@@ -499,9 +493,7 @@ public class ExportServiceImpl implements ExportService {
             query.setRows(AbstractEUIPOService.DEFAULT_MAX_EXPORT_ITEMS);
             
             QueryRequest qreq = new QueryRequest(query);
-            NoOpResponseParser rParser = new NoOpResponseParser();
-            rParser.setWriterType("json");
-            qreq.setResponseParser(rParser);
+            qreq.setResponseParser(new RawJsonResponseParser());
 
             NamedList<Object> qresp = solr.request(qreq, DataCollections.catalog.name());
             //solr.close();
@@ -561,7 +553,7 @@ public class ExportServiceImpl implements ExportService {
         
         NamedList<Object> qresp = null;
         JSONObject ret = new JSONObject();
-        try (SolrClient solr = buildClient()) {
+        try (SolrClient solr = SolrJUtilities.buildClient()) {
             // pokud je null nebo neco naslo hledani v katalogu
             if (q == null || idEuExportNames.size() > 0) {
                 q = "*";
@@ -596,11 +588,7 @@ public class ExportServiceImpl implements ExportService {
             }
 
             QueryRequest qreq = new QueryRequest(query);
-            NoOpResponseParser rParser = new NoOpResponseParser();
-            rParser.setWriterType("json");
-            
-            
-            qreq.setResponseParser(rParser);
+            qreq.setResponseParser(new RawJsonResponseParser());
 
             qresp = solr.request(qreq, DataCollections.exports.name());
             solr.close();
@@ -614,7 +602,7 @@ public class ExportServiceImpl implements ExportService {
     @Override
     public JSONObject createExport(String id, ExportType type, int numberOfDoc)
             throws SolrServerException, IOException {
-        try (SolrClient solr = buildClient()) {
+        try (SolrClient solr = SolrJUtilities.buildClient()) {
             
             SolrInputDocument idoc = new SolrInputDocument();
             idoc.addField("id", id);
@@ -630,7 +618,7 @@ public class ExportServiceImpl implements ExportService {
             SolrJUtilities.quietCommit(solr, "zadost");
             return new JSONObject();
 
-        } catch(BaseHttpSolrClient.RemoteSolrException ex) {
+        } catch(RemoteSolrException ex) {
             if (ex.code() == 409) {
                 LOGGER.log(Level.SEVERE, null, ex);
                 return new JSONObject().put("error", ex);
@@ -642,12 +630,6 @@ public class ExportServiceImpl implements ExportService {
             LOGGER.log(Level.SEVERE, null, ex);
             return new JSONObject().put("error", ex);
         }
-    }
-    
-
-
-    public SolrClient buildClient() {
-        return new HttpSolrClient.Builder(Options.getInstance().getString("solr.host")).build();
     }
 
 }

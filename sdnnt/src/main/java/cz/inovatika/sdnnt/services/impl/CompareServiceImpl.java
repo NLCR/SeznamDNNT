@@ -1,5 +1,7 @@
 package cz.inovatika.sdnnt.services.impl;
 
+import cz.inovatika.sdnnt.utils.SolrJUtilities;
+
 import cz.inovatika.sdnnt.Options;
 import cz.inovatika.sdnnt.index.CatalogIterationSupport;
 import cz.inovatika.sdnnt.services.CompareService;
@@ -7,7 +9,7 @@ import cz.inovatika.sdnnt.services.compare.DifferencesResult;
 import cz.inovatika.sdnnt.services.compare.RecordFingerprint;
 import org.apache.commons.lang3.tuple.Pair;
 import org.apache.solr.client.solrj.SolrClient;
-import org.apache.solr.client.solrj.impl.HttpSolrClient;
+import org.apache.solr.client.solrj.impl.HttpJdkSolrClient;
 import org.json.JSONArray;
 
 import java.io.IOException;
@@ -70,8 +72,8 @@ public class CompareServiceImpl implements CompareService {
         final AtomicInteger sourceCounter = new AtomicInteger(0);
         final AtomicInteger diffCounter = new AtomicInteger(0);
 
-        logger.info("Iterating source solr "+getOptions().getString("solr.host")+"; Current iteration filter " + plusFilter);
-        try (final SolrClient solrClient = buildSourceClient()) {
+        logger.info("Iterating source solr "+Options.getInstance().getString("solr.host")+"; Current iteration filter " + plusFilter);
+        try (final SolrClient solrClient = SolrJUtilities.buildClient()) {
             support.iterate(solrClient, reqMap, null, plusFilter, new ArrayList<>(), Arrays.asList(
                     "*"
             ), (rsp) -> {
@@ -120,16 +122,9 @@ public class CompareServiceImpl implements CompareService {
     }
 
     protected SolrClient buildCompareClient(String host) {
-        return new HttpSolrClient.Builder(host).build();
+        return new HttpJdkSolrClient.Builder(host).build();
     }
 
-    protected SolrClient buildSourceClient() {
-        return new HttpSolrClient.Builder(getOptions().getString("solr.host")).build();
-    }
-
-    protected Options getOptions() {
-        return Options.getInstance();
-    }
 
 
     public static void main(String[] args) {

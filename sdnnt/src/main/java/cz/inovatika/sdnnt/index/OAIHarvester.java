@@ -32,14 +32,14 @@ import org.json.JSONObject;
 import javax.xml.stream.XMLInputFactory;
 import javax.xml.stream.XMLStreamException;
 import javax.xml.stream.XMLStreamReader;
-import org.apache.commons.lang.time.DurationFormatUtils;
+import org.apache.commons.lang3.time.DurationFormatUtils;
 import org.apache.http.impl.client.CloseableHttpClient;
 import org.apache.http.impl.client.HttpClients;
 import org.apache.solr.client.solrj.SolrClient;
-import org.apache.solr.client.solrj.SolrQuery;
+import org.apache.solr.client.solrj.request.SolrQuery;
 import org.apache.solr.client.solrj.SolrServerException;
-import org.apache.solr.client.solrj.impl.ConcurrentUpdateSolrClient;
-import org.apache.solr.client.solrj.impl.HttpSolrClient;
+import org.apache.solr.client.solrj.impl.ConcurrentUpdateJdkSolrClient;
+import org.apache.solr.client.solrj.impl.HttpJdkSolrClient;
 import org.apache.solr.common.SolrDocumentList;
 import org.apache.solr.common.SolrInputDocument;
 
@@ -117,7 +117,7 @@ public JSONObject full(String set, String core, boolean merge, boolean update, b
     private String lastIndexDate(String set) {
     String last = null;
     Options opts = Options.getInstance();
-    try (SolrClient solr = new HttpSolrClient.Builder(opts.getString("solr.host")).build()) {
+    try (SolrClient solr = new HttpJdkSolrClient.Builder(opts.getString("solr.host")).build()) {
       SolrQuery q = new SolrQuery("*").setRows(1)
               .addFilterQuery("setSpec:" + set)
               .setFields("datestamp")
@@ -211,7 +211,8 @@ public JSONObject full(String set, String core, boolean merge, boolean update, b
     Options opts = Options.getInstance();
     String resumptionToken = null;
     CloseableHttpClient client = null;
-    try (SolrClient solr = new ConcurrentUpdateSolrClient.Builder(opts.getString("solr.host")).build()) {
+    try (SolrClient solr = new ConcurrentUpdateJdkSolrClient.Builder(opts.getString("solr.host"),
+            new HttpJdkSolrClient.Builder(opts.getString("solr.host")).build(), true).build()) {
       try {
         long start = new Date().getTime();
         client = HttpClients.createDefault();

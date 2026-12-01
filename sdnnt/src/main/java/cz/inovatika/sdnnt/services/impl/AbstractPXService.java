@@ -1,6 +1,5 @@
 package cz.inovatika.sdnnt.services.impl;
 
-import cz.inovatika.sdnnt.Options;
 import cz.inovatika.sdnnt.indexer.models.MarcRecord;
 import cz.inovatika.sdnnt.indexer.models.MarcRecordFlags;
 import cz.inovatika.sdnnt.utils.MarcRecordFields;
@@ -94,9 +93,6 @@ public abstract class AbstractPXService extends AbstractRequestService  {
         modifier.put("set", fValue);
         idoc.addField(fName, modifier);
     }
-
-    protected  abstract Options getOptions();
-    protected abstract SolrClient buildClient();
 
     protected String yearFilter() {
         String first = String.format("(" + YEAR_OF_PUBLICATION_1 + ":%s AND -" + YEAR_OF_PUBLICATION_2 + ":*)", this.yearConfiguration);

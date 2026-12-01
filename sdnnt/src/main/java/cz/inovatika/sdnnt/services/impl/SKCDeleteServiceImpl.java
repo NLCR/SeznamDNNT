@@ -1,5 +1,7 @@
 package cz.inovatika.sdnnt.services.impl;
 
+import cz.inovatika.sdnnt.utils.SolrJUtilities;
+
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -9,14 +11,12 @@ import java.util.logging.Logger;
 
 import org.apache.commons.lang3.tuple.Pair;
 import org.apache.solr.client.solrj.SolrClient;
-import org.apache.solr.client.solrj.SolrQuery;
+import org.apache.solr.client.solrj.request.SolrQuery;
 import org.apache.solr.client.solrj.SolrServerException;
-import org.apache.solr.client.solrj.impl.HttpSolrClient;
 import org.apache.solr.common.SolrDocument;
 import org.apache.solr.common.SolrDocumentList;
 import org.json.JSONObject;
 
-import cz.inovatika.sdnnt.Options;
 import cz.inovatika.sdnnt.indexer.models.MarcRecord;
 import cz.inovatika.sdnnt.model.DataCollections;
 import cz.inovatika.sdnnt.model.workflow.duplicate.Case;
@@ -57,7 +57,7 @@ public class SKCDeleteServiceImpl extends AbstractCheckDeleteService implements 
     
     protected void deleteRecords(List<String> identifiers) throws IOException, SolrServerException {
         if (identifiers != null && !identifiers.isEmpty()) {
-            try(SolrClient sClient = buildClient()) {
+            try(SolrClient sClient = SolrJUtilities.buildClient()) {
                 sClient.deleteById(DataCollections.catalog.name(),  identifiers);
             }
         }
@@ -69,19 +69,12 @@ public class SKCDeleteServiceImpl extends AbstractCheckDeleteService implements 
         return this.logger;
     }
 
-    public Options getOptions() {
-        return Options.getInstance();
-    }
-
-    public SolrClient buildClient() {
-        return new HttpSolrClient.Builder(getOptions().getString("solr.host")).build();
-    }
 
     
     @Override
     protected Map<Case, List<Pair<String, List<String>>>> checkUpdate() throws IOException, SolrServerException {
         Map<Case, List<Pair<String, List<String>>>> retvals = new HashMap<>();
-        try (final SolrClient solrClient = buildClient()) {
+        try (final SolrClient solrClient = SolrJUtilities.buildClient()) {
            for (int i = 0; i < this.deletedInfo.size(); i++) {
                String id = this.deletedInfo.get(i);
                SolrQuery zadostQuery = new SolrQuery(String.format("identifiers:\"%s\"", id))
@@ -116,7 +109,7 @@ public class SKCDeleteServiceImpl extends AbstractCheckDeleteService implements 
     @Override
     protected List<String> checkDelete() throws IOException, SolrServerException {
         List<String> list = new ArrayList<>();
-        try (final SolrClient solrClient = buildClient()) {
+        try (final SolrClient solrClient = SolrJUtilities.buildClient()) {
            for (int i = 0; i < this.deletedInfo.size(); i++) {
                String id = this.deletedInfo.get(i);
                SolrQuery query = new SolrQuery(String.format("identifier:\"%s\"", id))

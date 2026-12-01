@@ -3,7 +3,6 @@ package cz.inovatika.sdnnt.services.impl;
 import java.io.IOException;
 import java.util.List;
 
-import org.apache.solr.client.solrj.SolrClient;
 import org.apache.solr.client.solrj.SolrServerException;
 import org.json.JSONObject;
 
@@ -48,9 +47,5 @@ public abstract class AbstractRequestService implements RequestService {
             accountService.schedulerDefinedCloseRequest(zadost.toJSON().toString());
         }
     }
-
-    
-    
-    protected abstract SolrClient buildClient();
 
 }

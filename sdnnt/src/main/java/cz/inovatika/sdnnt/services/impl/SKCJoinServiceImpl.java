@@ -21,9 +21,8 @@ import java.util.logging.Logger;
 import org.apache.commons.lang3.tuple.Pair;
 import org.apache.commons.mail.EmailException;
 import org.apache.solr.client.solrj.SolrClient;
-import org.apache.solr.client.solrj.SolrQuery;
+import org.apache.solr.client.solrj.request.SolrQuery;
 import org.apache.solr.client.solrj.SolrServerException;
-import org.apache.solr.client.solrj.impl.HttpSolrClient;
 import org.apache.solr.client.solrj.response.QueryResponse;
 import org.apache.solr.common.SolrDocument;
 import org.apache.solr.common.SolrDocumentList;
@@ -67,15 +66,6 @@ public class SKCJoinServiceImpl extends AbstractCheckDeleteService implements SK
     public void updateDeleteInfo(List<String> deleteInfo) {
         // TODO Auto-generated method stub
     }
-
-    protected SolrClient buildClient() {
-        return new HttpSolrClient.Builder(getOptions().getString("solr.host")).build();
-    }
-    
-    protected Options getOptions() {
-        return Options.getInstance();
-    }
-
     protected MailService buildMailService() {
         return new MailServiceImpl();
     }
@@ -93,7 +83,7 @@ public class SKCJoinServiceImpl extends AbstractCheckDeleteService implements SK
             CatalogIterationSupport support = new CatalogIterationSupport();
             Map<String, String> reqMap = new HashMap<>();
             reqMap.put("rows", "10000");
-            try (final SolrClient solrClient = buildClient()) {
+            try (final SolrClient solrClient = SolrJUtilities.buildClient()) {
                 noFollowers(retvals, support, reqMap, solrClient);
             } catch(IOException e) {
                 getLogger().log(Level.SEVERE,e.getMessage(),e);
@@ -193,7 +183,7 @@ public class SKCJoinServiceImpl extends AbstractCheckDeleteService implements SK
     }
 
     protected String notificationAdminEmailDelivery() {
-        return getOptions().stringKey("notificationadminemail.delivery", "direct");
+        return Options.getInstance().stringKey("notificationadminemail.delivery", "direct");
     }
 
 
@@ -287,7 +277,7 @@ public class SKCJoinServiceImpl extends AbstractCheckDeleteService implements SK
     }
 
     protected Pair<String, String> mailFrom() throws EmailException {
-        JSONObject mail = getOptions().getJSONObject("mail");
+        JSONObject mail = Options.getInstance().getJSONObject("mail");
         if (mail == null) {
             throw new EmailException("mail configuration is missing");
         }
@@ -303,9 +293,9 @@ public class SKCJoinServiceImpl extends AbstractCheckDeleteService implements SK
         }
 
         List<Pair<String, String>> recipients = new ArrayList<>();
-        String recipient = getOptions().stringKey("notificationemail.skc_join_recipient", null);
+        String recipient = Options.getInstance().stringKey("notificationemail.skc_join_recipient", null);
 
-        String recipientName = getOptions().stringKey("notificationemail.skc_join_recipient_name", "SDNNT");
+        String recipientName = Options.getInstance().stringKey("notificationemail.skc_join_recipient_name", "SDNNT");
         if (recipient !=  null) {
             for (String email : recipient.split("[,;]")) {
                 String trimmed = email.trim();
@@ -373,7 +363,7 @@ public class SKCJoinServiceImpl extends AbstractCheckDeleteService implements SK
     }
 
     protected String skcJoinSubject() {
-        JSONObject notificationEmail = getOptions().jsonObjKey("notificationemail");
+        JSONObject notificationEmail = Options.getInstance().jsonObjKey("notificationemail");
         if (notificationEmail != null) {
             return notificationEmail.optString("skc_join_subject",
                     notificationEmail.optString("subject", "SKCJoin: nalezen naslednik"));
@@ -427,7 +417,7 @@ public class SKCJoinServiceImpl extends AbstractCheckDeleteService implements SK
                 getLogger().log(Level.INFO, String.format("Updating records, Case %s and number of records %d", cs.name(), updates.size()));
                 switch (cs) {
                     case SKC_1:
-                        try (SolrClient solrClient = buildClient()) {
+                        try (SolrClient solrClient = SolrJUtilities.buildClient()) {
                             for (int i = 0; i < updates.size(); i++) {
                                 Pair<String, List<String>> pair = updates.get(i);
                                 SolrDocument doc = solrClient.getById(DataCollections.catalog.name(), pair.getKey());
@@ -442,7 +432,7 @@ public class SKCJoinServiceImpl extends AbstractCheckDeleteService implements SK
                         }
                         break;
                     case SKC_2a:
-                        try (SolrClient solrClient = buildClient()) {
+                        try (SolrClient solrClient = SolrJUtilities.buildClient()) {
                             for (int i = 0; i < updates.size(); i++) {
                                 Pair<String, List<String>> pair = updates.get(i);
                                 SolrDocument doc = solrClient.getById(DataCollections.catalog.name(), pair.getKey());
@@ -456,7 +446,7 @@ public class SKCJoinServiceImpl extends AbstractCheckDeleteService implements SK
                         }
                         break;
                     case SKC_2b:
-                        try (SolrClient solrClient = buildClient()) {
+                        try (SolrClient solrClient = SolrJUtilities.buildClient()) {
                             for (int i = 0; i < updates.size(); i++) {
                                 Pair<String, List<String>> pair = updates.get(i);
                                 SolrDocument doc = solrClient.getById(DataCollections.catalog.name(), pair.getKey());
@@ -470,7 +460,7 @@ public class SKCJoinServiceImpl extends AbstractCheckDeleteService implements SK
                         }
                         break;
                     case SKC_3:
-                        try (SolrClient solrClient = buildClient()) {
+                        try (SolrClient solrClient = SolrJUtilities.buildClient()) {
                             for (int i = 0; i < updates.size(); i++) {
                                 Pair<String, List<String>> pair = updates.get(i);
                                 SolrDocument doc = solrClient.getById(DataCollections.catalog.name(), pair.getKey());
@@ -493,7 +483,7 @@ public class SKCJoinServiceImpl extends AbstractCheckDeleteService implements SK
         } catch(Exception e) {
             getLogger().log(Level.SEVERE,e.getMessage(),e);
         } finally {
-            try (SolrClient solrClient = buildClient()) {
+            try (SolrClient solrClient = SolrJUtilities.buildClient()) {
                 try {
                     deliverSKC4SuccessorNotifications(solrClient);
                 } catch (SolrServerException e) {

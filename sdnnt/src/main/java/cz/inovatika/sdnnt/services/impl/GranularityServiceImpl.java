@@ -31,7 +31,6 @@ import java.util.stream.Collectors;
 import org.apache.commons.lang3.tuple.Triple;
 import org.apache.solr.client.solrj.SolrClient;
 import org.apache.solr.client.solrj.SolrServerException;
-import org.apache.solr.client.solrj.impl.HttpSolrClient;
 import org.apache.solr.client.solrj.request.UpdateRequest;
 import org.apache.solr.client.solrj.response.UpdateResponse;
 import org.apache.solr.common.SolrDocument;
@@ -97,14 +96,6 @@ public class GranularityServiceImpl extends AbstractGranularityService implement
         return this.logger;
     }
 
-    protected Options getOptions() {
-        return Options.getInstance();
-    }
-
-    protected SolrClient buildClient() {
-        return new HttpSolrClient.Builder(getOptions().getString("solr.host")).build();
-    }
-
     private static boolean hasMarcLinks(Collection<Object> links911, Collection<Object> links856) {
         return (links911 != null && !links911.isEmpty()) || (links856 != null && !links856.isEmpty());
     }
@@ -123,7 +114,7 @@ public class GranularityServiceImpl extends AbstractGranularityService implement
     }
 
     public void initialize() {
-        JSONObject checkKamerius = getOptions().getJSONObject("check_kramerius");
+        JSONObject checkKamerius = Options.getInstance().getJSONObject("check_kramerius");
         this.checkConf = CheckKrameriusConfiguration.initConfiguration(checkKamerius);
     }
 
@@ -172,7 +163,7 @@ public class GranularityServiceImpl extends AbstractGranularityService implement
     public void refershGranularity() throws IOException {
         final List<SolrInputDocument> masterLinksCleanup = new ArrayList<>();
 
-        try (final SolrClient solrClient = buildClient()) {
+        try (final SolrClient solrClient = SolrJUtilities.buildClient()) {
             Map<String, String> reqMap = new HashMap<>();
             reqMap.put("rows", "10000");
 
@@ -492,7 +483,7 @@ public class GranularityServiceImpl extends AbstractGranularityService implement
             }
         });
 
-        try (final SolrClient solr = buildClient()) {
+        try (final SolrClient solr = SolrJUtilities.buildClient()) {
             int setsize = changes.size();
             int batchsize = 10000;
             int numberofiteration = changes.size() / batchsize;
@@ -1127,7 +1118,7 @@ public class GranularityServiceImpl extends AbstractGranularityService implement
         } catch (IOException e) {
             e.printStackTrace();
         } finally {
-            try (SolrClient solrClient = service.buildClient()) {
+            try (SolrClient solrClient = SolrJUtilities.buildClient()) {
                 SolrJUtilities.quietCommit(solrClient, DataCollections.catalog.name());
             }
         }

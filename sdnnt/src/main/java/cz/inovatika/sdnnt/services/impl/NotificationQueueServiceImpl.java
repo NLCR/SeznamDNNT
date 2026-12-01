@@ -14,9 +14,8 @@ import java.util.logging.Logger;
 import org.apache.commons.lang3.tuple.Pair;
 import org.apache.commons.mail.EmailException;
 import org.apache.solr.client.solrj.SolrClient;
-import org.apache.solr.client.solrj.SolrQuery;
+import org.apache.solr.client.solrj.request.SolrQuery;
 import org.apache.solr.client.solrj.SolrServerException;
-import org.apache.solr.client.solrj.impl.HttpSolrClient;
 import org.apache.solr.client.solrj.response.QueryResponse;
 import org.apache.solr.common.SolrDocument;
 import org.apache.solr.common.SolrDocumentList;
@@ -48,7 +47,7 @@ public class NotificationQueueServiceImpl {
 
     public void processQueue(int limit) throws IOException, SolrServerException {
         int rows = limit > 0 ? limit : 100;
-        try (SolrClient client = buildClient()) {
+        try (SolrClient client = SolrJUtilities.buildClient()) {
             SolrDocumentList events = readReadyEvents(client, rows);
             List<SolrDocument> skcJoinEvents = new ArrayList<>();
 
@@ -70,10 +69,6 @@ public class NotificationQueueServiceImpl {
 
             SolrJUtilities.quietCommit(client, COLLECTION);
         }
-    }
-
-    protected SolrClient buildClient() {
-        return new HttpSolrClient.Builder(Options.getInstance().getString("solr.host")).build();
     }
 
     protected MailService buildMailService() {

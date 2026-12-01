@@ -21,9 +21,9 @@ import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.tuple.Pair;
 import org.apache.commons.mail.EmailException;
 import org.apache.solr.client.solrj.SolrClient;
-import org.apache.solr.client.solrj.SolrQuery;
+import org.apache.solr.client.solrj.request.SolrQuery;
 import org.apache.solr.client.solrj.SolrServerException;
-import org.apache.solr.client.solrj.impl.NoOpResponseParser;
+import cz.inovatika.sdnnt.utils.RawJsonResponseParser;
 import org.apache.solr.client.solrj.request.QueryRequest;
 import org.apache.solr.client.solrj.request.UpdateRequest;
 import org.apache.solr.client.solrj.response.QueryResponse;
@@ -71,7 +71,7 @@ public class UserControlerImpl  extends AbstractUserController implements Applic
 
     @Override
     public User login() throws UserControlerException  {
-        try(SolrClient client = buildClient()) {
+        try(SolrClient client = SolrJUtilities.buildClient()) {
             JSONObject ret = new JSONObject();
             try {
                 JSONObject json = new JSONObject(IOUtils.toString(this.request.getInputStream(), "UTF-8"));
@@ -119,7 +119,7 @@ public class UserControlerImpl  extends AbstractUserController implements Applic
 
     @Override
     public User findUserByApiKey(String apikey) throws UserControlerException{
-        try (SolrClient solr = buildClient()) {
+        try (SolrClient solr = SolrJUtilities.buildClient()) {
             return UsersUtils.toTOObject(UsersUtils.findOneUser(solr, "apikey:\"" + apikey + "\""));
         } catch (SolrServerException | IOException ex) {
             throw new UserControlerException(ex);
@@ -134,7 +134,7 @@ public class UserControlerImpl  extends AbstractUserController implements Applic
     }
 
     protected List<User> findUserByPrefixImpl(String prefix, String collection) throws UserControlerException {
-        try (SolrClient solr = buildClient()) {
+        try (SolrClient solr = SolrJUtilities.buildClient()) {
             SolrQuery query = new SolrQuery(String.format("fullText:%s*",  prefix))
                     .setRows(1000);
             QueryResponse users = solr.query(collection, query);
@@ -149,7 +149,7 @@ public class UserControlerImpl  extends AbstractUserController implements Applic
 
     @Override
     public User findUser(String username) throws UserControlerException{
-        try (SolrClient solr = buildClient()) {
+        try (SolrClient solr = SolrJUtilities.buildClient()) {
             return UsersUtils.toTOObject(UsersUtils.findUserIgnoreCase(solr, username));
         } catch (SolrServerException | IOException ex) {
             throw new UserControlerException(ex);
@@ -209,7 +209,7 @@ public class UserControlerImpl  extends AbstractUserController implements Applic
     @Override
     public String forgotPwd( JSONObject inputJs) throws UserControlerException {
         String input =inputJs.optString("username", "");
-        try (SolrClient solr = buildClient()) {
+        try (SolrClient solr = SolrJUtilities.buildClient()) {
             User matchingUsername = UsersUtils.findUserIgnoreCase(solr, input);
             SolrQuery query = new SolrQuery("email:\"" + input + "\"")
                     .setRows(1);
@@ -245,7 +245,7 @@ public class UserControlerImpl  extends AbstractUserController implements Applic
 
     @Override
     public boolean validatePwdToken(String token) throws UserControlerException {
-        try (SolrClient solr = buildClient()) {
+        try (SolrClient solr = SolrJUtilities.buildClient()) {
             SolrQuery query = new SolrQuery("resetPwdToken:\"" + token + "\"")
                     .setRows(1);
 
@@ -272,7 +272,7 @@ public class UserControlerImpl  extends AbstractUserController implements Applic
 
     @Override
     public User changePwdToken( String token, String pwd) throws UserControlerInvalidPwdTokenException, UserControlerException, UserControlerExpiredTokenException {
-        try (SolrClient solr = buildClient()) {
+        try (SolrClient solr = SolrJUtilities.buildClient()) {
             SolrQuery query = new SolrQuery("resetPwdToken:\"" + token + "\"")
                     .setRows(1);
 
@@ -310,7 +310,7 @@ public class UserControlerImpl  extends AbstractUserController implements Applic
     @Override
     public User adminSave(User user) throws UserControlerException, NotAuthorizedException {
         User found = null;
-        try (SolrClient client = buildClient()) {
+        try (SolrClient client = SolrJUtilities.buildClient()) {
             found = UsersUtils.findOneUser(client, "username:\"" + user.getUsername() + "\"");
         } catch (IOException | SolrServerException ex) {
             throw new UserControlerException(ex.getMessage());
@@ -327,7 +327,7 @@ public class UserControlerImpl  extends AbstractUserController implements Applic
     @Override
     public User userSave(User user) throws UserControlerException, NotAuthorizedException {
         User found = null;
-        try (SolrClient client = buildClient()) {
+        try (SolrClient client = SolrJUtilities.buildClient()) {
             found = UsersUtils.findOneUser(client, "username:\"" + user.getUsername() + "\"");
         } catch (IOException | SolrServerException ex) {
             throw new UserControlerException(ex.getMessage());
@@ -344,7 +344,7 @@ public class UserControlerImpl  extends AbstractUserController implements Applic
     }
 
     public User save(User user) throws UserControlerException{
-        try (SolrClient client = buildClient()) {
+        try (SolrClient client = SolrJUtilities.buildClient()) {
             return save(user, client, DataCollections.users.name());
         } catch (IOException | SolrServerException ex) {
             throw new  UserControlerException(ex);
@@ -376,14 +376,12 @@ public class UserControlerImpl  extends AbstractUserController implements Applic
         int max = Options.getInstance().getInt("max.institutions", 1000);
         List<String> institutions = new ArrayList<>();
         NamedList<Object> qresp = null;
-        try (SolrClient solr = buildClient()) {
+        try (SolrClient solr = SolrJUtilities.buildClient()) {
                 SolrQuery query = new SolrQuery("*")
                     .setRows(max)
                     .setFields("*");
                 QueryRequest qreq = new QueryRequest(query);
-                NoOpResponseParser rParser = new NoOpResponseParser();
-                rParser.setWriterType("json");
-                qreq.setResponseParser(rParser);
+                qreq.setResponseParser(new RawJsonResponseParser());
                 qresp = solr.request(qreq, DataCollections.institutions.name());
                 JSONObject ret = new JSONObject((String) qresp.get("response"));
                 
@@ -411,7 +409,7 @@ public class UserControlerImpl  extends AbstractUserController implements Applic
             if (allInstitutions.size() >= max) {
                 throw new UserControlerException("The maximum number of institutions has been exceeded.");
             } else {
-                try (SolrClient solr = buildClient()) {
+                try (SolrClient solr = SolrJUtilities.buildClient()) {
                     UpdateRequest recordItem = new UpdateRequest();
                     SolrInputDocument idoc = new SolrInputDocument();
                     idoc.setField("name", inst);

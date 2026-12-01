@@ -16,9 +16,9 @@ import java.util.Map;
 import java.util.Set;
 
 import org.apache.solr.client.solrj.SolrClient;
-import org.apache.solr.client.solrj.SolrQuery;
+import org.apache.solr.client.solrj.request.SolrQuery;
 import org.apache.solr.client.solrj.SolrServerException;
-import org.apache.solr.client.solrj.impl.HttpSolrClient;
+import org.apache.solr.client.solrj.impl.HttpJdkSolrClient;
 import org.apache.solr.client.solrj.response.QueryResponse;
 import org.apache.solr.common.SolrDocument;
 import org.apache.solr.common.SolrDocumentList;
@@ -47,7 +47,7 @@ public class GeneratePozIstUpdateBatches {
             return;
         }
 
-        try (SolrClient solr = new HttpSolrClient.Builder(config.solrUrl).build()) {
+        try (SolrClient solr = new HttpJdkSolrClient.Builder(config.solrUrl).build()) {
             run(solr, config);
         }
     }

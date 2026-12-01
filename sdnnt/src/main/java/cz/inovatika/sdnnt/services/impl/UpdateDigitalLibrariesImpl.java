@@ -12,7 +12,6 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.apache.solr.client.solrj.SolrClient;
 import org.apache.solr.client.solrj.SolrServerException;
-import org.apache.solr.client.solrj.impl.HttpSolrClient;
 import org.apache.solr.client.solrj.request.UpdateRequest;
 import org.apache.solr.common.SolrDocument;
 import org.apache.solr.common.SolrInputDocument;
@@ -49,14 +48,13 @@ public class UpdateDigitalLibrariesImpl implements UpdateDigitalLibraries {
     @Override
     public void updateDL() {
         long start = System.currentTimeMillis();
-        Options options = getOptions();
-        CheckKrameriusConfiguration checkKram = CheckKrameriusConfiguration.initConfiguration(options.getJSONObject("check_kramerius"));
+        CheckKrameriusConfiguration checkKram = CheckKrameriusConfiguration.initConfiguration(Options.getInstance().getJSONObject("check_kramerius"));
 
 
         final Map<String, List<String>> idLibs = new HashMap<>();
         final Map<String, List<String>> granPids = new HashMap<>();
         
-        try(SolrClient client = buildClient()) {
+        try(SolrClient client = SolrJUtilities.buildClient()) {
             Map<String, String> reqMap = new HashMap<>();
             reqMap.put("rows", "" + LIMIT);
             CatalogIterationSupport support = new CatalogIterationSupport();
@@ -151,15 +149,6 @@ public class UpdateDigitalLibrariesImpl implements UpdateDigitalLibraries {
         Map<String, Object> modifier = new HashMap<>(1);
         modifier.put("set", fValue);
         idoc.addField(fName, modifier);
-    }
-
-
-    protected Options getOptions() {
-        return Options.getInstance();
-    }
-
-    protected SolrClient buildClient() {
-        return new HttpSolrClient.Builder(getOptions().getString("solr.host")).build();
     }
 
     public static void main(String[] args) {

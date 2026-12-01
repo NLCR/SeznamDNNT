@@ -15,7 +15,6 @@ import java.util.stream.Collectors;
 
 import org.apache.solr.client.solrj.SolrClient;
 import org.apache.solr.client.solrj.SolrServerException;
-import org.apache.solr.client.solrj.impl.HttpSolrClient;
 import org.apache.solr.client.solrj.request.UpdateRequest;
 import org.apache.solr.client.solrj.response.UpdateResponse;
 import org.apache.solr.common.SolrInputDocument;
@@ -168,7 +167,7 @@ public class CuratorActionsSetImpl implements CuratorActionsSet {
         }
         logger.info("Current iteration filter " + plusFilter);
        
-        try (SolrClient solrClient = buildClient()) {
+        try (SolrClient solrClient = SolrJUtilities.buildClient()) {
             support.iterate(
                     solrClient, reqMap, null, plusFilter, new ArrayList<>(),
 
@@ -215,7 +214,7 @@ public class CuratorActionsSetImpl implements CuratorActionsSet {
     public int update(List<String> identifiers) throws IOException, ConflictException, SolrServerException {
         AtomicInteger retVal = new AtomicInteger();
         if (!identifiers.isEmpty()) {
-            try (SolrClient solrClient = buildClient()) {
+            try (SolrClient solrClient = SolrJUtilities.buildClient()) {
                 int numberOfUpdateBatches = identifiers.size() / updateBatchLimit;
                 if (identifiers.size() % updateBatchLimit > 0) {
                     numberOfUpdateBatches += 1;
@@ -251,14 +250,6 @@ public class CuratorActionsSetImpl implements CuratorActionsSet {
             }
         }
         return retVal.get();
-    }
-
-    protected Options getOptions() {
-        return Options.getInstance();
-    }
-
-    protected SolrClient buildClient() {
-        return new HttpSolrClient.Builder(getOptions().getString("solr.host")).build();
     }
     
     private boolean matchNonparsableDate(Object date1int, Object date1) {

@@ -29,9 +29,9 @@ import cz.inovatika.sdnnt.model.PublicItemState;
 import cz.inovatika.sdnnt.utils.StringUtils;
 
 import org.apache.solr.client.solrj.SolrClient;
-import org.apache.solr.client.solrj.SolrQuery;
+import org.apache.solr.client.solrj.request.SolrQuery;
 import org.apache.solr.client.solrj.SolrServerException;
-import org.apache.solr.client.solrj.impl.HttpSolrClient;
+import org.apache.solr.client.solrj.impl.HttpJdkSolrClient;
 import org.apache.solr.client.solrj.response.QueryResponse;
 import org.apache.solr.common.SolrDocument;
 import org.apache.solr.common.SolrDocumentList;
@@ -143,7 +143,7 @@ public static String SDNNT_PREFIX_IDENTIFIER = "sdnnt.nkp.cz";
     ret.append(headerOAI())
             .append(responseDateTag())
             .append(requestTag(req));
-    try (SolrClient solr = new HttpSolrClient.Builder(opts.getString("solr.host")).build()) {
+    try (SolrClient solr = new HttpJdkSolrClient.Builder(opts.getString("solr.host")).build()) {
       
       String cursorMark = CursorMarkParams.CURSOR_MARK_START;
       SolrQuery query = new SolrQuery("*")
@@ -277,7 +277,7 @@ public static String getRecord(HttpServletRequest req) {
     ret.append(headerOAI())
             .append(responseDateTag())
             .append(requestTag(req));
-    try (SolrClient solr = new HttpSolrClient.Builder(opts.getString("solr.host")).build()) {
+    try (SolrClient solr = new HttpJdkSolrClient.Builder(opts.getString("solr.host")).build()) {
         String id = req.getParameter("identifier");
         if (id.contains(sdnntPrefixIdentifier())) {
             int index = id.indexOf(sdnntPrefixIdentifier());

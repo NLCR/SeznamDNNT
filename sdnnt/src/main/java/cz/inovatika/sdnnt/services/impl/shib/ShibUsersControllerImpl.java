@@ -18,6 +18,7 @@ import cz.inovatika.sdnnt.services.exceptions.UserControlerExpiredTokenException
 import cz.inovatika.sdnnt.services.exceptions.UserControlerInvalidPwdTokenException;
 import cz.inovatika.sdnnt.services.impl.AbstractUserController;
 import cz.inovatika.sdnnt.services.impl.users.UsersUtils;
+import cz.inovatika.sdnnt.utils.SolrJUtilities;
 
 public class ShibUsersControllerImpl extends AbstractUserController{
 
@@ -41,7 +42,7 @@ public class ShibUsersControllerImpl extends AbstractUserController{
 
     @Override
     public User findUser(String username) throws UserControlerException {
-        try (SolrClient solr = buildClient()) {
+        try (SolrClient solr = SolrJUtilities.buildClient()) {
             return UsersUtils.toTOObject(UsersUtils.findOneUser(solr, "username:\"" + username + "\"", DataCollections.shibusers.name()));
         } catch (SolrServerException | IOException ex) {
             throw new UserControlerException(ex);
@@ -96,7 +97,7 @@ public class ShibUsersControllerImpl extends AbstractUserController{
     }
 
     public User save(User user) throws UserControlerException{
-        try (SolrClient client = buildClient()) {
+        try (SolrClient client = SolrJUtilities.buildClient()) {
             return save(user, client, DataCollections.shibusers.name());
         } catch (IOException | SolrServerException ex) {
             throw new  UserControlerException(ex);

@@ -8,13 +8,11 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 import org.apache.solr.client.solrj.SolrClient;
-import org.apache.solr.client.solrj.SolrQuery;
+import org.apache.solr.client.solrj.request.SolrQuery;
 import org.apache.solr.client.solrj.SolrServerException;
-import org.apache.solr.client.solrj.impl.HttpSolrClient;
 import org.apache.solr.client.solrj.response.QueryResponse;
 import org.apache.solr.common.SolrInputDocument;
 
-import cz.inovatika.sdnnt.Options;
 import cz.inovatika.sdnnt.indexer.models.NotificationInterval;
 import cz.inovatika.sdnnt.model.User;
 import cz.inovatika.sdnnt.model.Zadost;
@@ -29,9 +27,6 @@ public abstract class AbstractUserController implements UserController {
     private static int USERS_LIMIT = 10000;
 
 
-    public SolrClient buildClient() {
-        return new HttpSolrClient.Builder(Options.getInstance().getString("solr.host")).build();
-    }
 
     protected void atomicUpdate(SolrInputDocument idoc, Object fValue, String fName) {
         Map<String, Object> modifier = new HashMap<>(1);
@@ -41,7 +36,7 @@ public abstract class AbstractUserController implements UserController {
 
     protected User changeIntervalImpl(String username, NotificationInterval interval, String dataCollection)
             throws UserControlerException {
-        try (SolrClient solr = buildClient()) {
+        try (SolrClient solr = SolrJUtilities.buildClient()) {
             try {
                 SolrInputDocument idoc = new SolrInputDocument();
                 idoc.setField("username", username);
@@ -60,7 +55,7 @@ public abstract class AbstractUserController implements UserController {
 
     protected User changeAdministratorskeNotifikaceImpl(String username, boolean enabled, String dataCollection)
             throws UserControlerException {
-        try (SolrClient solr = buildClient()) {
+        try (SolrClient solr = SolrJUtilities.buildClient()) {
             try {
                 SolrInputDocument idoc = new SolrInputDocument();
                 idoc.setField("username", username);
@@ -79,7 +74,7 @@ public abstract class AbstractUserController implements UserController {
     
     
     protected List<User> getUsersImpl(String collection) throws UserControlerException {
-        try (SolrClient solr = buildClient()) {
+        try (SolrClient solr = SolrJUtilities.buildClient()) {
             SolrQuery query = new SolrQuery("*:*")
                     .setRows(USERS_LIMIT);
             QueryResponse users = solr.query(collection, query);
@@ -94,7 +89,7 @@ public abstract class AbstractUserController implements UserController {
 
     @Override
     public List<Zadost> getZadost(String username) throws UserControlerException {
-        try (SolrClient solr = buildClient()) {
+        try (SolrClient solr = SolrJUtilities.buildClient()) {
             SolrQuery query = new SolrQuery("user:\"" + username + "\"")
                     .addFilterQuery("state:open")
                     .setFields("id", "identifiers", "typ", "user", "state", "navrh", "poznamka", "pozadavek", "datum_zadani", "datum_vyrizeni", "formular")
@@ -113,7 +108,7 @@ public abstract class AbstractUserController implements UserController {
     }
     
     protected List<User> findUsersByRole(Role role, String collection) throws UserControlerException {
-        try (SolrClient solr = buildClient()) {
+        try (SolrClient solr = SolrJUtilities.buildClient()) {
             SolrQuery query = new SolrQuery("role:\""+role.name()+"\"")
                     .setRows(1000);
             QueryResponse usersResponse = solr.query(collection, query);
@@ -127,7 +122,7 @@ public abstract class AbstractUserController implements UserController {
 
 
     protected List<User> findUserByPrefixImpl(String prefix, String collection) throws UserControlerException {
-        try (SolrClient solr = buildClient()) {
+        try (SolrClient solr = SolrJUtilities.buildClient()) {
             SolrQuery query = new SolrQuery(String.format("fullText:%s*",  prefix))
                     .setRows(1000);
             QueryResponse users = solr.query(collection, query);
@@ -153,7 +148,7 @@ public abstract class AbstractUserController implements UserController {
 
     public List<User> findUsersByNotificationIntervalImpl(String interval, String collection)
             throws UserControlerException {
-        try (SolrClient solr = buildClient()) {
+        try (SolrClient solr = SolrJUtilities.buildClient()) {
             SolrQuery query = new SolrQuery("notifikace_interval:\""+interval+"\"")
                     .setRows(1000);
             QueryResponse usersResponse = solr.query(collection, query);

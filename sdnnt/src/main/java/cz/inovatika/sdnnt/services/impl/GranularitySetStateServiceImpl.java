@@ -20,11 +20,9 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.logging.Logger;
 
 import org.apache.solr.client.solrj.SolrClient;
-import org.apache.solr.client.solrj.impl.HttpSolrClient;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-import cz.inovatika.sdnnt.Options;
 import cz.inovatika.sdnnt.index.CatalogIterationSupport;
 import cz.inovatika.sdnnt.indexer.models.MarcRecord;
 import cz.inovatika.sdnnt.model.DataCollections;
@@ -57,14 +55,6 @@ public class GranularitySetStateServiceImpl extends AbstractGranularityService i
         return this.logger;
     }
 
-    protected Options getOptions() {
-        return Options.getInstance();
-    }
-
-    protected SolrClient buildClient() {
-        return new HttpSolrClient.Builder(getOptions().getString("solr.host")).build();
-    }
-
     
     
     
@@ -75,7 +65,7 @@ public class GranularitySetStateServiceImpl extends AbstractGranularityService i
 
     @Override
     public void setStates(List<String> testFilters) throws IOException {
-        try (final SolrClient solrClient = buildClient()) {
+        try (final SolrClient solrClient = SolrJUtilities.buildClient()) {
             Map<String, String> reqMap = new HashMap<>();
             reqMap.put("rows", "10000");
 
@@ -133,7 +123,7 @@ public class GranularitySetStateServiceImpl extends AbstractGranularityService i
                 }, IDENTIFIER_FIELD);
         }
         
-        try (final SolrClient solrClient = buildClient()) {
+        try (final SolrClient solrClient = SolrJUtilities.buildClient()) {
             SolrJUtilities.quietCommit(solrClient, DataCollections.catalog.name());
         }
         logger.info("Changed states finished. Updated identifiers ("+this.changedIdentifiers.size()+") "+this.changedIdentifiers);

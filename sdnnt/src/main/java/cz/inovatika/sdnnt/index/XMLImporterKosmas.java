@@ -5,7 +5,6 @@
  */
 package cz.inovatika.sdnnt.index;
 
-import cz.inovatika.sdnnt.Options;
 import cz.inovatika.sdnnt.index.utils.imports.ImporterUtils;
 
 import cz.inovatika.sdnnt.model.DataCollections;
@@ -25,9 +24,8 @@ import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
 import javax.xml.stream.XMLStreamException;
 import org.apache.solr.client.solrj.SolrClient;
-import org.apache.solr.client.solrj.SolrQuery;
+import org.apache.solr.client.solrj.request.SolrQuery;
 import org.apache.solr.client.solrj.SolrServerException;
-import org.apache.solr.client.solrj.impl.HttpSolrClient;
 import org.apache.solr.client.solrj.util.ClientUtils;
 import org.apache.solr.common.SolrInputDocument;
 import org.json.JSONObject;
@@ -287,14 +285,6 @@ public class XMLImporterKosmas extends AbstractXMLImport {
     @Override
     public XMLImportDesc getImportDesc() {
         return this.importDescription;
-    }
-
-    protected SolrClient buildClient() {
-        return new HttpSolrClient.Builder(getOptions().getString("solr.host")).build();
-    }
-
-    protected Options getOptions() {
-        return Options.getInstance();
     }
 
     public Logger getLogger() {

@@ -12,7 +12,7 @@ import javax.xml.stream.XMLStreamReader;
 
 import cz.inovatika.sdnnt.utils.MarcRecordFields;
 import org.apache.solr.client.solrj.SolrClient;
-import org.apache.solr.client.solrj.SolrQuery;
+import org.apache.solr.client.solrj.request.SolrQuery;
 import org.apache.solr.client.solrj.SolrServerException;
 import org.apache.solr.client.solrj.util.ClientUtils;
 import org.apache.solr.common.SolrInputDocument;

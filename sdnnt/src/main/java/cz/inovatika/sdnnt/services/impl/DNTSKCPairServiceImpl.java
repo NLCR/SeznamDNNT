@@ -15,16 +15,15 @@ import java.util.logging.Logger;
 import org.apache.commons.lang3.tuple.Pair;
 import org.apache.solr.client.solrj.SolrClient;
 import org.apache.solr.client.solrj.SolrServerException;
-import org.apache.solr.client.solrj.impl.HttpSolrClient;
 import org.json.JSONObject;
 
-import cz.inovatika.sdnnt.Options;
 import cz.inovatika.sdnnt.index.CatalogIterationSupport;
 import cz.inovatika.sdnnt.indexer.models.MarcRecord;
 import cz.inovatika.sdnnt.model.workflow.duplicate.Case;
 import cz.inovatika.sdnnt.model.workflow.duplicate.DuplicateDNTUtils;
 import cz.inovatika.sdnnt.services.DNTSKCPairService;
 import cz.inovatika.sdnnt.utils.MarcRecordFields;
+import cz.inovatika.sdnnt.utils.SolrJUtilities;
 
 public class DNTSKCPairServiceImpl extends AbstractCheckDeleteService implements DNTSKCPairService {
     
@@ -48,7 +47,7 @@ public class DNTSKCPairServiceImpl extends AbstractCheckDeleteService implements
         
         AtomicInteger counter = new AtomicInteger();
 
-        try (final SolrClient solrClient = buildClient()) {
+        try (final SolrClient solrClient = SolrJUtilities.buildClient()) {
             List<String> plusFilter = Arrays.asList(DNTSTAV_FIELD + ":*", SET_SPEC_FIELD + ":\"DNT-ALL\"");
             List<String> minusFilter = Arrays.asList(KURATORSTAV_FIELD + ":D", KURATORSTAV_FIELD + ":DX");
             support.iterate(solrClient, reqMap, null, plusFilter, minusFilter, Arrays.asList(MarcRecordFields.IDENTIFIER_FIELD), (rsp) -> {
@@ -86,11 +85,4 @@ public class DNTSKCPairServiceImpl extends AbstractCheckDeleteService implements
     }
 
 
-    protected Options getOptions() {
-        return Options.getInstance();
-    }
-
-    protected SolrClient buildClient() {
-        return new HttpSolrClient.Builder(getOptions().getString("solr.host")).build();
-    }
 }

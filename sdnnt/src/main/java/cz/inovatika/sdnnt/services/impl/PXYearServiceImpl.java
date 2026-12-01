@@ -1,6 +1,5 @@
 package cz.inovatika.sdnnt.services.impl;
 
-import cz.inovatika.sdnnt.Options;
 import cz.inovatika.sdnnt.index.CatalogIterationSupport;
 import cz.inovatika.sdnnt.model.CuratorItemState;
 import cz.inovatika.sdnnt.model.DataCollections;
@@ -11,7 +10,6 @@ import cz.inovatika.sdnnt.services.utils.ChangeProcessStatesUtility;
 import cz.inovatika.sdnnt.utils.SolrJUtilities;
 import org.apache.solr.client.solrj.SolrClient;
 import org.apache.solr.client.solrj.SolrServerException;
-import org.apache.solr.client.solrj.impl.HttpSolrClient;
 import org.apache.solr.common.SolrDocument;
 import org.apache.solr.common.SolrInputDocument;
 import org.json.JSONObject;
@@ -72,7 +70,7 @@ public class PXYearServiceImpl extends AbstractPXService implements PXYearServic
         
         logger.info("Current iteration filter " + plusFilter);
  
-        try (SolrClient solrClient = buildClient()){
+        try (SolrClient solrClient = SolrJUtilities.buildClient()){
             support.iterate(solrClient, reqMap, null, plusFilter, Arrays.asList(KURATORSTAV_FIELD + ":X", 
                     KURATORSTAV_FIELD + ":PX",KURATORSTAV_FIELD + ":DX"), 
                     
@@ -127,7 +125,7 @@ public class PXYearServiceImpl extends AbstractPXService implements PXYearServic
                 cState.getPublicItemState(null);
             }
 
-            try (final SolrClient solr = buildClient()) {
+            try (final SolrClient solr = SolrJUtilities.buildClient()) {
                 for (String identifier : identifiers) {
                     if (cState != null) {
                         SolrInputDocument sDoc = ChangeProcessStatesUtility.changeProcessState(solr, identifier, cState.name(), "scheduler/yearscheck");
@@ -144,14 +142,6 @@ public class PXYearServiceImpl extends AbstractPXService implements PXYearServic
     @Override
     public Logger getLogger() {
         return this.logger;
-    }
-
-    protected Options getOptions() {
-        return Options.getInstance();
-    }
-
-    protected SolrClient buildClient() {
-        return new HttpSolrClient.Builder(getOptions().getString("solr.host")).build();
     }
 
 }

@@ -1,5 +1,7 @@
 package cz.inovatika.sdnnt.services.impl;
 
+import cz.inovatika.sdnnt.utils.SolrJUtilities;
+
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -8,13 +10,11 @@ import java.util.logging.Logger;
 import java.util.stream.Collectors;
 
 import org.apache.solr.client.solrj.SolrClient;
-import org.apache.solr.client.solrj.SolrQuery;
+import org.apache.solr.client.solrj.request.SolrQuery;
 import org.apache.solr.client.solrj.SolrServerException;
-import org.apache.solr.client.solrj.impl.HttpSolrClient;
 import org.apache.solr.common.SolrDocument;
 import org.apache.solr.common.SolrDocumentList;
 
-import cz.inovatika.sdnnt.Options;
 import cz.inovatika.sdnnt.indexer.models.MarcRecord;
 import cz.inovatika.sdnnt.model.DataCollections;
 import cz.inovatika.sdnnt.services.IndexService;
@@ -28,7 +28,7 @@ public class IndexServiceImpl implements IndexService {
     public List<MarcRecord> findById(List<String> ids) throws SolrServerException {
         List<MarcRecord> retList = new ArrayList<>();
         if (ids != null && !ids.isEmpty()) {
-            try (final SolrClient solrClient = buildClient()) {
+            try (final SolrClient solrClient = SolrJUtilities.buildClient()) {
                 String query = "("+ids.stream().map(it-> {
                     return '"'+it+'"';  
                 }).collect(Collectors.joining(" OR "))+")";
@@ -48,14 +48,6 @@ public class IndexServiceImpl implements IndexService {
             }
         }
         return retList;
-    }
-
-    protected Options getOptions() {
-        return Options.getInstance();
-    }
-
-    protected SolrClient buildClient() {
-        return new HttpSolrClient.Builder(getOptions().getString("solr.host")).build();
     }
 
     

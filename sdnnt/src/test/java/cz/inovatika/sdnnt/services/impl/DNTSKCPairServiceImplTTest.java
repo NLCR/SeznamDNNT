@@ -8,7 +8,7 @@ import java.util.logging.Logger;
 
 import org.apache.commons.io.IOUtils;
 import org.apache.solr.client.solrj.SolrClient;
-import org.apache.solr.client.solrj.SolrQuery;
+import org.apache.solr.client.solrj.request.SolrQuery;
 import org.apache.solr.client.solrj.SolrServerException;
 import org.apache.solr.common.SolrDocumentList;
 import org.easymock.EasyMock;
@@ -29,6 +29,7 @@ import cz.inovatika.sdnnt.model.workflow.duplicate.DuplicateUtilsTTest;
 import cz.inovatika.sdnnt.services.ApplicationUserLoginSupport;
 import cz.inovatika.sdnnt.services.ResourceServiceService;
 import cz.inovatika.sdnnt.utils.SimplePOST;
+import cz.inovatika.sdnnt.utils.SolrJUtilities;
 
 public class DNTSKCPairServiceImplTTest {
 
@@ -78,11 +79,9 @@ public class DNTSKCPairServiceImplTTest {
         
         AbstractCheckDeleteService dntSkcService = EasyMock.createMockBuilder(DNTSKCPairServiceImpl.class)
                 .withConstructor("test-logger",jobJSONObject.getJSONObject("results"))
-                .addMockedMethod("getOptions")
-                .addMockedMethod("buildClient")
                 .createMock();
         
-        EasyMock.expect(dntSkcService.buildClient()).andDelegateTo(
+        EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                 new BuildSolrClientSupport()
         ).anyTimes();
 
@@ -148,8 +147,6 @@ public class DNTSKCPairServiceImplTTest {
         
         AbstractCheckDeleteService dntSkcService = EasyMock.createMockBuilder(DNTSKCPairServiceImpl.class)
                 .withConstructor("test-logger",jobJSONObject.getJSONObject("results"))
-                .addMockedMethod("getOptions")
-                .addMockedMethod("buildClient")
                 .addMockedMethod("buildAccountService")
                 .createMock();
         
@@ -160,15 +157,15 @@ public class DNTSKCPairServiceImplTTest {
 
         AccountServiceImpl aService = EasyMock.createMockBuilder(AccountServiceImpl.class)
                 .withConstructor(appSupport, bservice)
-                .addMockedMethod("buildClient").createMock();
+                .createMock();
 
         EasyMock.expect(appSupport.getUser()).andReturn(user).anyTimes();
 
-        EasyMock.expect(dntSkcService.buildClient()).andDelegateTo(
+        EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                 new BuildSolrClientSupport()
         ).anyTimes();
 
-        EasyMock.expect(aService.buildClient()).andDelegateTo(
+        EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                 new AccountServiceImplITTest.BuildSolrClientSupport()
         ).anyTimes();
 
@@ -204,11 +201,6 @@ public class DNTSKCPairServiceImplTTest {
 
         public BuildSolrClientSupport() {
             super(null, null);
-        }
-
-        @Override
-        protected SolrClient buildClient() {
-            return SolrTestServer.getClient();
         }
     }
 

@@ -1,5 +1,7 @@
 package cz.inovatika.sdnnt.services.impl;
 
+import cz.inovatika.sdnnt.utils.SolrJUtilities;
+
 import static cz.inovatika.sdnnt.utils.MarcRecordFields.DNTSTAV_FIELD;
 import static cz.inovatika.sdnnt.utils.MarcRecordFields.IDENTIFIER_FIELD;
 import static cz.inovatika.sdnnt.utils.MarcRecordFields.KURATORSTAV_FIELD;
@@ -16,9 +18,7 @@ import java.util.logging.Logger;
 import org.apache.commons.lang3.tuple.Pair;
 import org.apache.solr.client.solrj.SolrClient;
 import org.apache.solr.client.solrj.SolrServerException;
-import org.apache.solr.client.solrj.impl.HttpSolrClient;
 import org.json.JSONObject;
-import cz.inovatika.sdnnt.Options;
 import cz.inovatika.sdnnt.index.CatalogIterationSupport;
 import cz.inovatika.sdnnt.model.workflow.duplicate.Case;
 import cz.inovatika.sdnnt.services.SKCTypeService;
@@ -42,7 +42,7 @@ public class SKCTypeServiceImpl extends AbstractCheckDeleteService implements SK
             CatalogIterationSupport support = new CatalogIterationSupport();
             Map<String, String> reqMap = new HashMap<>();
             reqMap.put("rows", "10000");
-            try (final SolrClient solrClient = buildClient()) {
+            try (final SolrClient solrClient = SolrJUtilities.buildClient()) {
                 placeOfPub(retvals, support, reqMap, solrClient);
                 format(retvals, support, reqMap, solrClient);
             } catch(IOException e) {
@@ -121,17 +121,9 @@ public class SKCTypeServiceImpl extends AbstractCheckDeleteService implements SK
         return this.logger;
     }
 
-    
-    protected SolrClient buildClient() {
-        return new HttpSolrClient.Builder(getOptions().getString("solr.host")).build();
-    }
 
-    
-    protected Options getOptions() {
-        return Options.getInstance();
-    }
 
-    @Override
+@Override
     protected List<String> checkDelete() throws IOException, SolrServerException {
         return new ArrayList<>();
     }

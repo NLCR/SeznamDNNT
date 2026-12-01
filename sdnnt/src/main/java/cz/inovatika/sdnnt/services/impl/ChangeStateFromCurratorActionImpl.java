@@ -14,13 +14,11 @@ import java.util.logging.Logger;
 import org.apache.commons.lang3.tuple.Pair;
 import org.apache.solr.client.solrj.SolrClient;
 import org.apache.solr.client.solrj.SolrServerException;
-import org.apache.solr.client.solrj.impl.HttpSolrClient;
 import org.apache.solr.client.solrj.request.UpdateRequest;
 import org.apache.solr.client.solrj.response.UpdateResponse;
 import org.apache.solr.common.SolrInputDocument;
 import org.json.JSONObject;
 
-import cz.inovatika.sdnnt.Options;
 import cz.inovatika.sdnnt.index.CatalogIterationSupport;
 import cz.inovatika.sdnnt.indexer.models.MarcRecord;
 import cz.inovatika.sdnnt.model.DataCollections;
@@ -106,7 +104,7 @@ public class ChangeStateFromCurratorActionImpl implements ChangeStateFromCurrato
         List<String> plusFilter = new ArrayList<>();
         plusFilter.add(String.format("c_actions:%s", this.action));
        
-        try (SolrClient solrClient = buildClient()) {
+        try (SolrClient solrClient = SolrJUtilities.buildClient()) {
             support.iterate(
                     solrClient, reqMap, null, plusFilter, new ArrayList<>(), Arrays.asList(IDENTIFIER_FIELD), (rsp) -> {
                         Object identifier = rsp.getFieldValue("identifier");
@@ -124,7 +122,7 @@ public class ChangeStateFromCurratorActionImpl implements ChangeStateFromCurrato
     public void update(List<String> identifiers) throws IOException, SolrServerException {
         AtomicInteger retVal = new AtomicInteger();
         if (!identifiers.isEmpty()) {
-            try (SolrClient solrClient = buildClient()) {
+            try (SolrClient solrClient = SolrJUtilities.buildClient()) {
                 int numberOfUpdateBatches = identifiers.size() / updateBatchLimit;
                 if (identifiers.size() % updateBatchLimit > 0) {
                     numberOfUpdateBatches += 1;
@@ -186,14 +184,6 @@ public class ChangeStateFromCurratorActionImpl implements ChangeStateFromCurrato
                 SolrJUtilities.quietCommit(solrClient, DataCollections.catalog.name());
             }
         }
-    }
-    
-    protected Options getOptions() {
-        return Options.getInstance();
-    }
-
-    protected SolrClient buildClient() {
-        return new HttpSolrClient.Builder(getOptions().getString("solr.host")).build();
     }
 
     public static void main(String[] args) throws IOException, SolrServerException {

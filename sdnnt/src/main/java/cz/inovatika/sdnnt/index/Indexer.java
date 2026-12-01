@@ -36,13 +36,13 @@ import cz.inovatika.sdnnt.services.impl.SKCUpdateSupportServiceImpl;
 import cz.inovatika.sdnnt.services.utils.ChangeProcessStatesUtility;
 import cz.inovatika.sdnnt.utils.MarcRecordFields;
 import cz.inovatika.sdnnt.utils.SolrJUtilities;
-import org.apache.commons.lang.time.DurationFormatUtils;
+import org.apache.commons.lang3.time.DurationFormatUtils;
 import org.apache.commons.lang3.tuple.Pair;
 import org.apache.solr.client.solrj.SolrClient;
-import org.apache.solr.client.solrj.SolrQuery;
+import org.apache.solr.client.solrj.request.SolrQuery;
 import org.apache.solr.client.solrj.SolrServerException;
-import org.apache.solr.client.solrj.impl.ConcurrentUpdateSolrClient;
-import org.apache.solr.client.solrj.impl.HttpSolrClient;
+import org.apache.solr.client.solrj.impl.ConcurrentUpdateJdkSolrClient;
+import org.apache.solr.client.solrj.impl.HttpJdkSolrClient;
 import org.apache.solr.client.solrj.request.UpdateRequest;
 import org.apache.solr.client.solrj.response.QueryResponse;
 import org.apache.solr.common.SolrDocument;
@@ -70,7 +70,7 @@ public class Indexer {
 
     public static SolrClient getClient() {
         if (solr == null) {
-            solr = new HttpSolrClient.Builder(
+            solr = new HttpJdkSolrClient.Builder(
                     Options.getInstance().getString("solr.host", "http://localhost:8983/solr/")).build();
         }
         return solr;
@@ -506,7 +506,7 @@ public class Indexer {
     public static JSONObject changeStavDirect( String identifier, String cStavString, String pStavString, String licence,
             String poznamka,  String user) throws IOException, SolrServerException {
         JSONObject ret = new JSONObject();
-        try (SolrClient solrClient = new HttpSolrClient.Builder(Options.getInstance().getString("solr.host")).build()){
+        try (SolrClient solrClient = new HttpJdkSolrClient.Builder(Options.getInstance().getString("solr.host")).build()){
             changeStavDirect(solrClient, identifier, cStavString, pStavString, licence, poznamka, user);
         } catch(Exception ex) {
             LOGGER.log(Level.SEVERE,ex.getMessage(),ex);
@@ -606,7 +606,7 @@ public class Indexer {
     public JSONObject save(String id, JSONObject newRaw, String user) {
         Options opts = Options.getInstance();
         JSONObject ret = new JSONObject();
-        try (SolrClient solr = new HttpSolrClient.Builder(opts.getString("solr.host", "http://localhost:8983/solr/"))
+        try (SolrClient solr = new HttpJdkSolrClient.Builder(opts.getString("solr.host", "http://localhost:8983/solr/"))
                 .build()) {
             SolrQuery q = new SolrQuery("*").setRows(1).addFilterQuery("identifier:\"" + id + "\"").setFields("raw");
             SolrDocument docOld = solr.query("catalog", q).getResults().getFirst();
@@ -632,7 +632,8 @@ public class Indexer {
     public static JSONObject reindex(String dest, String filter, String collection, boolean cleanStav) {
         JSONObject ret = new JSONObject();
         int indexed = 0;
-        try (SolrClient solr = new ConcurrentUpdateSolrClient.Builder(dest).build()) {
+        try (SolrClient solr = new ConcurrentUpdateJdkSolrClient.Builder(dest,
+                new HttpJdkSolrClient.Builder(dest).build(), true).build()) {
             String cursorMark = CursorMarkParams.CURSOR_MARK_START;
             SolrQuery q = new SolrQuery("*").setRows(1000).setSort("identifier", SolrQuery.ORDER.desc)
                     .addFilterQuery(filter).setFields("raw,dntstav,datum_stavu,license,license_history,historie_stavu,granularity");
@@ -727,7 +728,7 @@ public class Indexer {
     public JSONObject compare(String id) {
         Options opts = Options.getInstance();
         JSONObject ret = new JSONObject();
-        try (SolrClient solr = new HttpSolrClient.Builder(opts.getString("solr.host", "http://localhost:8983/solr/"))
+        try (SolrClient solr = new HttpJdkSolrClient.Builder(opts.getString("solr.host", "http://localhost:8983/solr/"))
                 .build()) {
             SolrQuery q = new SolrQuery("*").setRows(1).addFilterQuery("identifier:" + id).setFields("marc_035a,raw");
             SolrDocument docDnt = solr.query("sdnnt", q).getResults().getFirst();
@@ -795,7 +796,7 @@ public class Indexer {
     public JSONObject mergeId(String sourceCore, String id, String user) {
         Options opts = Options.getInstance();
         JSONObject ret = new JSONObject();
-        try (SolrClient solr = new HttpSolrClient.Builder(opts.getString("solr.host", "http://localhost:8983/solr/"))
+        try (SolrClient solr = new HttpJdkSolrClient.Builder(opts.getString("solr.host", "http://localhost:8983/solr/"))
                 .build()) {
             SolrQuery q = new SolrQuery("*").setRows(1).addFilterQuery("identifier:" + id).setFields("marc_035a,raw");
 
@@ -878,7 +879,7 @@ public class Indexer {
         JSONObject ret = new JSONObject();
         //List<SolrInputDocument> hDocs = new ArrayList();
         //List<SolrInputDocument> cDocs = new ArrayList();
-        try (SolrClient solr = new HttpSolrClient.Builder(opts.getString("solr.host", "http://localhost:8983/solr/"))
+        try (SolrClient solr = new HttpJdkSolrClient.Builder(opts.getString("solr.host", "http://localhost:8983/solr/"))
                 .build()) {
             int indexed = 0;
             String cursorMark = CursorMarkParams.CURSOR_MARK_START;
@@ -1079,7 +1080,7 @@ public class Indexer {
     public JSONObject test(String sourceCore, String id) {
         Options opts = Options.getInstance();
         JSONObject ret = new JSONObject();
-        try (SolrClient solr = new HttpSolrClient.Builder(opts.getString("solr.host")).build()) {
+        try (SolrClient solr = new HttpJdkSolrClient.Builder(opts.getString("solr.host")).build()) {
             SolrQuery q = new SolrQuery("*").setRows(1).addFilterQuery("identifier:" + id).setFields("raw");
 
             SolrDocumentList docs = solr.query(sourceCore, q).getResults();

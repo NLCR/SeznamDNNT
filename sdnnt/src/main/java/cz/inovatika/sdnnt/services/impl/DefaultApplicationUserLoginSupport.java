@@ -1,14 +1,14 @@
 package cz.inovatika.sdnnt.services.impl;
 
-import cz.inovatika.sdnnt.Options;
 import cz.inovatika.sdnnt.model.User;
 import cz.inovatika.sdnnt.services.ApplicationUserLoginSupport;
 import cz.inovatika.sdnnt.services.exceptions.UserControlerException;
 import cz.inovatika.sdnnt.tracking.TrackSessionUtils;
+import cz.inovatika.sdnnt.utils.SolrJUtilities;
+
 import org.apache.commons.codec.digest.DigestUtils;
 import org.apache.commons.io.IOUtils;
 import org.apache.solr.client.solrj.SolrClient;
-import org.apache.solr.client.solrj.impl.HttpSolrClient;
 import org.json.JSONObject;
 
 import javax.servlet.http.HttpServletRequest;
@@ -26,7 +26,7 @@ public class DefaultApplicationUserLoginSupport implements ApplicationUserLoginS
 
     @Override
     public User login() throws UserControlerException {
-        try(SolrClient client = buildClient()) {
+        try(SolrClient client = SolrJUtilities.buildClient()) {
             JSONObject ret = new JSONObject();
             try {
                 JSONObject json = new JSONObject(IOUtils.toString(this.request.getInputStream(), "UTF-8"));
@@ -64,10 +64,6 @@ public class DefaultApplicationUserLoginSupport implements ApplicationUserLoginS
     @Override
     public User getUser() {
         return (User) this.request.getSession(true).getAttribute(AUTHENTICATED_USER);
-    }
-
-    SolrClient buildClient() {
-        return new HttpSolrClient.Builder(Options.getInstance().getString("solr.host")).build();
     }
 
 }

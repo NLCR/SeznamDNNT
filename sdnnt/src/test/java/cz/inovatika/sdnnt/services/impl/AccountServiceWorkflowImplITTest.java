@@ -66,11 +66,11 @@ public class AccountServiceWorkflowImplITTest {
 
         AccountServiceImpl service = EasyMock.createMockBuilder(AccountServiceImpl.class)
                 .withConstructor(appLogin, bservice)
-                .addMockedMethod("buildClient").createMock();
+                .createMock();
 
         EasyMock.expect(appLogin.getUser()).andReturn(user).anyTimes();
 
-        EasyMock.expect(service.buildClient()).andDelegateTo(
+        EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                 new BuildSolrClientSupport()
         ).anyTimes();
 
@@ -199,10 +199,6 @@ public class AccountServiceWorkflowImplITTest {
     }
 
     protected class BuildSolrClientSupport extends AccountServiceImpl {
-        @Override
-        public SolrClient buildClient() {
-            return SolrTestServer.getClient();
-        }
     }
 
 

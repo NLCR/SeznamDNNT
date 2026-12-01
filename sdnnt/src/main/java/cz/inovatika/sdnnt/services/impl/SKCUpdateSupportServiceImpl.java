@@ -1,5 +1,7 @@
 package cz.inovatika.sdnnt.services.impl;
 
+import cz.inovatika.sdnnt.utils.SolrJUtilities;
+
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -9,13 +11,11 @@ import java.util.logging.Logger;
 
 import org.apache.commons.lang3.tuple.Pair;
 import org.apache.solr.client.solrj.SolrClient;
-import org.apache.solr.client.solrj.SolrQuery;
+import org.apache.solr.client.solrj.request.SolrQuery;
 import org.apache.solr.client.solrj.SolrServerException;
-import org.apache.solr.client.solrj.impl.HttpSolrClient;
 import org.apache.solr.common.SolrDocumentList;
 import org.json.JSONObject;
 
-import cz.inovatika.sdnnt.Options;
 import cz.inovatika.sdnnt.model.DataCollections;
 import cz.inovatika.sdnnt.model.workflow.duplicate.Case;
 import cz.inovatika.sdnnt.services.SKCDeleteService;
@@ -39,14 +39,6 @@ public class SKCUpdateSupportServiceImpl extends AbstractCheckDeleteService impl
         return this.logger;
     }
 
-    public Options getOptions() {
-        return Options.getInstance();
-    }
-
-    public SolrClient buildClient() {
-        return new HttpSolrClient.Builder(getOptions().getString("solr.host")).build();
-    }
-
     public void updateDeleteInfo(List<String> deleteInfo) {
         deleteInfo.stream().forEach(info-> {
             if (!this.deletedInfo.contains(info)) {
@@ -61,7 +53,7 @@ public class SKCUpdateSupportServiceImpl extends AbstractCheckDeleteService impl
     @Override
     protected Map<Case, List<Pair<String, List<String>>>> checkUpdate() throws IOException, SolrServerException {
         Map<Case, List<Pair<String, List<String>>>> retvals = new HashMap<>();
-        try (final SolrClient solrClient = buildClient()) {
+        try (final SolrClient solrClient = SolrJUtilities.buildClient()) {
            for (int i = 0; i < this.deletedInfo.size(); i++) {
                if (!retvals.containsKey(Case.SKC_4a)) {
                    retvals.put(Case.SKC_4a, new ArrayList<>());

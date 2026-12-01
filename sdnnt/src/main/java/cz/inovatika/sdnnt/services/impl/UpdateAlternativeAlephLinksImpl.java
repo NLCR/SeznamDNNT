@@ -1,6 +1,5 @@
 package cz.inovatika.sdnnt.services.impl;
 
-import cz.inovatika.sdnnt.Options;
 import cz.inovatika.sdnnt.index.CatalogIterationSupport;
 import cz.inovatika.sdnnt.model.DataCollections;
 import cz.inovatika.sdnnt.services.UpdateAlternativeAlephLinks;
@@ -8,9 +7,8 @@ import cz.inovatika.sdnnt.utils.QuartzUtils;
 import cz.inovatika.sdnnt.utils.SolrJUtilities;
 import org.apache.commons.lang3.tuple.Pair;
 import org.apache.solr.client.solrj.SolrClient;
-import org.apache.solr.client.solrj.SolrQuery;
+import org.apache.solr.client.solrj.request.SolrQuery;
 import org.apache.solr.client.solrj.SolrServerException;
-import org.apache.solr.client.solrj.impl.HttpSolrClient;
 import org.apache.solr.client.solrj.response.QueryResponse;
 import org.apache.solr.common.SolrDocument;
 import org.apache.solr.common.SolrInputDocument;
@@ -34,7 +32,7 @@ public class UpdateAlternativeAlephLinksImpl implements UpdateAlternativeAlephLi
         
         long start = System.currentTimeMillis();
         
-        try(SolrClient client = buildClient()) {
+        try(SolrClient client = SolrJUtilities.buildClient()) {
             Map<String, String> reqMap = new HashMap<>();
             reqMap.put("rows", "" + LIMIT);
             CatalogIterationSupport support = new CatalogIterationSupport();
@@ -138,15 +136,6 @@ public class UpdateAlternativeAlephLinksImpl implements UpdateAlternativeAlephLi
         Map<String, Object> modifier = new HashMap<>(1);
         modifier.put("set", fValue);
         idoc.addField(fName, modifier);
-    }
-
-
-    protected Options getOptions() {
-        return Options.getInstance();
-    }
-
-    protected SolrClient buildClient() {
-        return new HttpSolrClient.Builder(getOptions().getString("solr.host")).build();
     }
 
 

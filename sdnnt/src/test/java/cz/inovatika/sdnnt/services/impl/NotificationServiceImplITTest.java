@@ -19,7 +19,7 @@ import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.tuple.Pair;
 import org.apache.commons.mail.EmailException;
 import org.apache.solr.client.solrj.SolrClient;
-import org.apache.solr.client.solrj.SolrQuery;
+import org.apache.solr.client.solrj.request.SolrQuery;
 import org.apache.solr.client.solrj.SolrServerException;
 import org.apache.solr.client.solrj.response.QueryResponse;
 import org.apache.solr.common.SolrDocument;
@@ -83,9 +83,9 @@ public class NotificationServiceImplITTest {
 
         NotificationServiceImpl service = EasyMock.createMockBuilder(NotificationServiceImpl.class)
                 .withConstructor(controler, mailService)
-                .addMockedMethod("buildClient").createMock();
+                .createMock();
 
-        EasyMock.expect(service.buildClient()).andDelegateTo(
+        EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                 new BuildSolrClientSupport()
         ).anyTimes();
 
@@ -193,7 +193,7 @@ public class NotificationServiceImplITTest {
 
         NotificationServiceImpl service = EasyMock.createMockBuilder(NotificationServiceImpl.class)
                 .withConstructor(controler, shibController, mailService)
-                .addMockedMethod("buildClient").createMock();
+                .createMock();
 
 
 
@@ -219,7 +219,7 @@ public class NotificationServiceImplITTest {
         }).times(1);
 
 
-        EasyMock.expect(service.buildClient()).andDelegateTo(
+        EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                 new BuildSolrClientSupport()
         ).anyTimes();
 
@@ -322,7 +322,7 @@ public class NotificationServiceImplITTest {
 
         NotificationServiceImpl service = EasyMock.createMockBuilder(NotificationServiceImpl.class)
                 .withConstructor(controler, shibController, mailService)
-                .addMockedMethod("buildClient").createMock();
+                .createMock();
 
 
 
@@ -348,7 +348,7 @@ public class NotificationServiceImplITTest {
         }).times(2);
 
 
-        EasyMock.expect(service.buildClient()).andDelegateTo(
+        EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                 new BuildSolrClientSupport()
         ).anyTimes();
 
@@ -454,7 +454,7 @@ public class NotificationServiceImplITTest {
 
         NotificationServiceImpl service = EasyMock.createMockBuilder(NotificationServiceImpl.class)
                 .withConstructor(controler, shibController, mailService)
-                .addMockedMethod("buildClient").createMock();
+                .createMock();
 
 
 
@@ -485,7 +485,7 @@ public class NotificationServiceImplITTest {
         }).times(2);
 
 
-        EasyMock.expect(service.buildClient()).andDelegateTo(
+        EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                 new BuildSolrClientSupport()
         ).anyTimes();
 
@@ -591,7 +591,7 @@ public class NotificationServiceImplITTest {
 
         NotificationServiceImpl service = EasyMock.createMockBuilder(NotificationServiceImpl.class)
                 .withConstructor(controler, shibController, mailService)
-                .addMockedMethod("buildClient").createMock();
+                .createMock();
 
 
 
@@ -622,7 +622,7 @@ public class NotificationServiceImplITTest {
         }).times(2);
 
 
-        EasyMock.expect(service.buildClient()).andDelegateTo(
+        EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                 new BuildSolrClientSupport()
         ).anyTimes();
 
@@ -727,7 +727,7 @@ public class NotificationServiceImplITTest {
 
         NotificationServiceImpl service = EasyMock.createMockBuilder(NotificationServiceImpl.class)
                 .withConstructor(controler, shibController, mailService)
-                .addMockedMethod("buildClient").createMock();
+                .createMock();
 
 
 
@@ -758,7 +758,7 @@ public class NotificationServiceImplITTest {
         }).times(2);
 
 
-        EasyMock.expect(service.buildClient()).andDelegateTo(
+        EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                 new BuildSolrClientSupport()
         ).anyTimes();
 
@@ -828,7 +828,7 @@ public class NotificationServiceImplITTest {
 
         NotificationServiceImpl service = EasyMock.createMockBuilder(NotificationServiceImpl.class)
                 .withConstructor(controler, mailService)
-                .addMockedMethod("buildClient").createMock();
+                .createMock();
 
 
 
@@ -851,7 +851,7 @@ public class NotificationServiceImplITTest {
         }).times(1);
 
 
-        EasyMock.expect(service.buildClient()).andDelegateTo(
+        EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                 new BuildSolrClientSupport()
         ).anyTimes();
 
@@ -912,7 +912,7 @@ public class NotificationServiceImplITTest {
 
         NotificationServiceImpl service = EasyMock.createMockBuilder(NotificationServiceImpl.class)
                 .withConstructor(controler, mailService)
-                .addMockedMethod("buildClient").createMock();
+                .createMock();
 
         mailService.sendNotificationEmail(
                 EasyMock.isA(Pair.class),
@@ -934,7 +934,7 @@ public class NotificationServiceImplITTest {
             }
         }).times(1);
 
-        EasyMock.expect(service.buildClient()).andDelegateTo(
+        EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                 new BuildSolrClientSupport()
         ).anyTimes();
 
@@ -993,7 +993,6 @@ public class NotificationServiceImplITTest {
 
         NotificationServiceImpl service = EasyMock.createMockBuilder(NotificationServiceImpl.class)
                 .withConstructor(controler, mailService)
-                .addMockedMethod("buildClient")
                 .addMockedMethod("notificationEmailDelivery")
                 .addMockedMethod("queueNotificationEmail")
                 .createMock();
@@ -1021,7 +1020,7 @@ public class NotificationServiceImplITTest {
             }
         }).times(1);
 
-        EasyMock.expect(service.buildClient()).andDelegateTo(
+        EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                 new BuildSolrClientSupport()
         ).anyTimes();
 
@@ -1080,7 +1079,6 @@ public class NotificationServiceImplITTest {
 
         NotificationServiceImpl service = EasyMock.createMockBuilder(NotificationServiceImpl.class)
                 .withConstructor(controler, mailService)
-                .addMockedMethod("buildClient")
                 .addMockedMethod("notificationEmailDelivery")
                 .createMock();
 
@@ -1088,7 +1086,7 @@ public class NotificationServiceImplITTest {
                 .andReturn("queue")
                 .anyTimes();
 
-        EasyMock.expect(service.buildClient()).andDelegateTo(
+        EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                 new BuildSolrClientSupport()
         ).anyTimes();
 
@@ -1174,11 +1172,6 @@ public class NotificationServiceImplITTest {
 
         public BuildSolrClientSupport() {
             super(null, null);
-        }
-
-        @Override
-        SolrClient buildClient() {
-            return SolrTestServer.getClient();
         }
     }
 

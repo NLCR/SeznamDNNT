@@ -24,11 +24,10 @@ import cz.inovatika.sdnnt.utils.*;
 
 import org.apache.commons.lang3.tuple.Pair;
 import org.apache.solr.client.solrj.SolrClient;
-import org.apache.solr.client.solrj.SolrQuery;
+import org.apache.solr.client.solrj.request.SolrQuery;
 import org.apache.solr.client.solrj.SolrServerException;
-import org.apache.solr.client.solrj.impl.BaseHttpSolrClient;
-import org.apache.solr.client.solrj.impl.HttpSolrClient;
-import org.apache.solr.client.solrj.impl.NoOpResponseParser;
+import org.apache.solr.client.solrj.RemoteSolrException;
+import org.apache.solr.client.solrj.impl.HttpJdkSolrClient;
 import org.apache.solr.client.solrj.request.QueryRequest;
 import org.apache.solr.client.solrj.request.UpdateRequest;
 import org.apache.solr.client.solrj.response.QueryResponse;
@@ -121,7 +120,7 @@ public class AccountServiceImpl implements AccountService {
 
         NamedList<Object> qresp = null;
         JSONObject ret = new JSONObject();
-        try (SolrClient solr = buildClient()) {
+        try (SolrClient solr = SolrJUtilities.buildClient()) {
             //String q = req.getParameter("q");
             if (q == null) {
                 q = "*";
@@ -184,9 +183,7 @@ public class AccountServiceImpl implements AccountService {
                 }
             }
             QueryRequest qreq = new QueryRequest(query);
-            NoOpResponseParser rParser = new NoOpResponseParser();
-            rParser.setWriterType("json");
-            qreq.setResponseParser(rParser);
+            qreq.setResponseParser(new RawJsonResponseParser());
             qresp = solr.request(qreq, "zadost");
             solr.close();
             ret = new JSONObject((String) qresp.get("response"));
@@ -252,7 +249,7 @@ public class AccountServiceImpl implements AccountService {
             return new JSONObject().put("error", exception);
         }
 
-        try (SolrClient solr = buildClient()) {
+        try (SolrClient solr = SolrJUtilities.buildClient()) {
 
             SolrInputDocument idoc = zadost.toSolrInputDocument();
 
@@ -272,7 +269,7 @@ public class AccountServiceImpl implements AccountService {
             SolrJUtilities.quietCommit(solr, "zadost");
             return VersionStringCast.cast(getRequest(zadost.getId()));
             //return VersionStringCast.cast(zadost.toJSON());
-        } catch(BaseHttpSolrClient.RemoteSolrException ex) {
+        } catch(RemoteSolrException ex) {
             if (ex.code() == 409) {
                 if (this.resourceServiceService != null && this.resourceServiceService.getBundle() != null) {
                     throw new ConflictException("account.conflict", this.resourceServiceService.getBundle().getString("account.conflict"));
@@ -306,7 +303,7 @@ public class AccountServiceImpl implements AccountService {
         try {
             Zadost zadost = Zadost.fromJSON(payload);
             zadost.setUser(user.getUsername());
-            try (SolrClient solr = buildClient()) {
+            try (SolrClient solr = SolrJUtilities.buildClient()) {
                 SolrQuery query = new SolrQuery("frbr:\"" + frbr + "\"")
                         .setFields("identifier")
                         .setRows(10000);
@@ -324,15 +321,13 @@ public class AccountServiceImpl implements AccountService {
 
     @Override
     public JSONObject getRequest(String id) throws SolrServerException, IOException {
-      try (SolrClient solr = buildClient()) {
+      try (SolrClient solr = SolrJUtilities.buildClient()) {
 
           SolrQuery query = new SolrQuery("id:" + id)
                   .setRows(1).setFields("*,process:[json]");
 
           QueryRequest qreq = new QueryRequest(query);
-          NoOpResponseParser rParser = new NoOpResponseParser();
-          rParser.setWriterType("json");
-          qreq.setResponseParser(rParser);
+          qreq.setResponseParser(new RawJsonResponseParser());
           NamedList<Object> qresp = solr.request(qreq, "zadost");
           String response = (String) qresp.get("response");
 
@@ -353,7 +348,7 @@ public class AccountServiceImpl implements AccountService {
             // bud odmitnuto nebo a nebo neni workflow?? Je to vubec mozne
             if (!zadost.allRejected(transitionName)) {
                 JSONObject retval = closeRequest(zadost, "processed");
-                new HistoryImpl(buildClient()).log(zadost.getId(), payload, zadost.toJSON().toString(), zadost.getKurator(), "zadost", null, false);
+                new HistoryImpl(SolrJUtilities.buildClient()).log(zadost.getId(), payload, zadost.toJSON().toString(), zadost.getKurator(), "zadost", null, false);
                 return retval;
             } else {
                 // no workflow
@@ -363,7 +358,7 @@ public class AccountServiceImpl implements AccountService {
                 zadost.setDesiredItemState(null);
                 zadost.setDesiredLicense(null);
                 LOGGER.info(String.format("Closing zadost immediately %s", zadost.getDeadline() != null ? zadost.getDeadline().toString() : null));
-                new HistoryImpl(buildClient()).log(zadost.getId(), payload, zadost.toJSON().toString(), zadost.getKurator(), "zadost", null, false);
+                new HistoryImpl(SolrJUtilities.buildClient()).log(zadost.getId(), payload, zadost.toJSON().toString(), zadost.getKurator(), "zadost", null, false);
                 return  VersionStringCast.cast(saveRequest(zadost, null));
             }
         } catch (Exception e) {
@@ -383,7 +378,7 @@ public class AccountServiceImpl implements AccountService {
         zadost.setUser(this.loginSupport.getUser().getUsername());
         zadost.setDatumZadani(new Date());
         JSONObject retval = closeRequest(zadost, "waiting");
-        new HistoryImpl(buildClient()).log(zadost.getId(), payload, zadost.toJSON().toString(), zadost.getUser(), "zadost", null, false);
+        new HistoryImpl(SolrJUtilities.buildClient()).log(zadost.getId(), payload, zadost.toJSON().toString(), zadost.getUser(), "zadost", null, false);
         return retval;
     }
 
@@ -428,7 +423,7 @@ public class AccountServiceImpl implements AccountService {
 
     @Override
     public JSONObject deleteRequest(String payload) throws ConflictException, AccountException, IOException, SolrServerException {
-        try (SolrClient solr = buildClient()) {
+        try (SolrClient solr = SolrJUtilities.buildClient()) {
             Zadost zadost = Zadost.fromJSON(payload);
             UpdateRequest updateRequest = new UpdateRequest();
             updateRequest.deleteById(zadost.getId());
@@ -453,7 +448,7 @@ public class AccountServiceImpl implements AccountService {
         List<String> testIdentifiers = new ArrayList<>();
         List<String> realIdentifiers = new ArrayList<>();
 
-        try (SolrClient solr = buildClient()) {
+        try (SolrClient solr = SolrJUtilities.buildClient()) {
             SolrQuery zadostQuery = new SolrQuery("*").addFilterQuery( "id:\"" + id + "\"").setFields("identifiers");
             SolrDocumentList dlist = solr.query(DataCollections.zadost.name(), zadostQuery).getResults();
             if (dlist.getNumFound() > 0) {
@@ -502,7 +497,7 @@ public class AccountServiceImpl implements AccountService {
 
     @Override
     public JSONObject getRecords(String id, int rows, int start) throws SolrServerException, IOException, ConflictException, AccountException {
-        try (SolrClient solr = buildClient()) {
+        try (SolrClient solr = SolrJUtilities.buildClient()) {
             SolrQuery query = new SolrQuery("*:*")
                     .setRows(rows)
                     .setStart(start)
@@ -510,9 +505,7 @@ public class AccountServiceImpl implements AccountService {
                     .setSort(SolrQuery.SortClause.asc("title_sort"))
                     .setFields("*,raw:[json],granularity:[json],masterlinks:[json],historie_stavu:[json],historie_kurator_stavu:[json],historie_granulovaneho_stavu:[json] ");
             QueryRequest qreq = new QueryRequest(query);
-            NoOpResponseParser rParser = new NoOpResponseParser();
-            rParser.setWriterType("json");
-            qreq.setResponseParser(rParser);
+            qreq.setResponseParser(new RawJsonResponseParser());
             NamedList<Object> qresp = solr.request(qreq, DataCollections.catalog.name());
 
             
@@ -536,7 +529,7 @@ public class AccountServiceImpl implements AccountService {
 
         String username = this.loginSupport.getUser().getUsername();
         int maxSizeInBatch = 100;
-        try (SolrClient client = buildClient()) {
+        try (SolrClient client = SolrJUtilities.buildClient()) {
             int rows = documentIds.size() / maxSizeInBatch;
             rows = rows + (documentIds.size() % maxSizeInBatch == 0  ? 0 : 1);
             for (int i = 0; i < rows; i++) {
@@ -580,7 +573,7 @@ public class AccountServiceImpl implements AccountService {
         try {
             String username = this.loginSupport.getUser().getUsername();
             Zadost zadost = Zadost.fromJSON(zadostJSON.toString());
-            try (SolrClient solr = buildClient()) {
+            try (SolrClient solr = SolrJUtilities.buildClient()) {
                 MarcRecord marcRecord = MarcRecord.fromIndex(solr, documentId);
                 return curatorRejectSwitchStateDirect(zadostJSON, documentId, reason, username, zadost, solr, marcRecord);
             } catch (DocumentProxyException e) {
@@ -632,7 +625,7 @@ public class AccountServiceImpl implements AccountService {
 
     @Override
     public JSONObject curatorSwitchAlternativeState(String alternative, JSONObject zadostJSON, String sopts, String documentId, String reason) throws ConflictException, AccountException, IOException, SolrServerException {
-        try (SolrClient solr = buildClient()) {
+        try (SolrClient solr = SolrJUtilities.buildClient()) {
             MarcRecord marcRecord = MarcRecord.fromIndex(solr, documentId);
             Zadost zadost = Zadost.fromJSON(zadostJSON.toString());
             SwitchStateOptions options = new SwitchStateOptions();
@@ -681,7 +674,7 @@ public class AccountServiceImpl implements AccountService {
         if (sopts != null) {
             options = SwitchStateOptions.fromString(sopts);
         }
-        try (SolrClient client = buildClient()) {
+        try (SolrClient client = SolrJUtilities.buildClient()) {
             int rows = documentIds.size() / maxSizeInBatch;
             rows = rows + (documentIds.size() % maxSizeInBatch == 0  ? 0 : 1);
             for (int i = 0; i < rows; i++) {
@@ -756,7 +749,7 @@ public class AccountServiceImpl implements AccountService {
         String zadostId = zadost.getId();
         LOGGER.info(String.format("Processing zadost id %s", zadostId));
         //JSONObject zadostJSON = zadost.toJSON();
-        try (SolrClient solr = buildClient()) {
+        try (SolrClient solr = SolrJUtilities.buildClient()) {
             //MarcRecord.fromSolrDoc(null)
             MarcRecord marcRecord = MarcRecord.fromIndex(solr, documentId);
             zadostJSON = curatorSwitchStateDirect(zadostJSON, documentId, reason, zadost, options, zadostId, solr, marcRecord);
@@ -843,7 +836,7 @@ public class AccountServiceImpl implements AccountService {
 
     public void schedulerSwitchStates() throws ConflictException, AccountException, IOException, SolrServerException {
         List<String> identifiers = new ArrayList<>();
-        try (SolrClient solr = buildClient()) {
+        try (SolrClient solr = SolrJUtilities.buildClient()) {
             SolrQuery query = new SolrQuery("*")
                     .setFilterQueries("deadline:[* TO NOW]")
                     .setRows(1000)
@@ -888,7 +881,7 @@ public class AccountServiceImpl implements AccountService {
             
             //String desiredItemState = zadost.getDesiredItemState();
             List<SolrDocument> docsFromResult = new ArrayList<>();
-            try (SolrClient solr = buildClient()) {
+            try (SolrClient solr = SolrJUtilities.buildClient()) {
 
                 SolrQuery query = new SolrQuery("*:*")
                         .setRows(MAXIMUM_ITEMS_IN_ZADOST)
@@ -920,7 +913,7 @@ public class AccountServiceImpl implements AccountService {
                                             String oldRaw = marcRecord.toJSON().toString();
                                             workflowState.switchState(id, zadost.getUser(), "", null, depStore);
                                             try {
-                                                try (SolrClient docClient = buildClient()) {
+                                                try (SolrClient docClient = SolrJUtilities.buildClient()) {
                                                     new HistoryImpl(docClient).log(marcRecord.identifier, oldRaw, marcRecord.toJSON().toString(), zadost.getUser(), DataCollections.catalog.name(), zadost.getId());
                                                     docClient.add(DataCollections.catalog.name(), marcRecord.toSolrDoc());
                                                     docClient.commit(DataCollections.catalog.name());
@@ -978,10 +971,10 @@ public class AccountServiceImpl implements AccountService {
                 zadost.setDesiredItemState(null);
             }
 
-            try (SolrClient solr = buildClient()) {
+            try (SolrClient solr = SolrJUtilities.buildClient()) {
                 Zadost.save(solr, zadost, true);
                 // history save
-                new HistoryImpl(buildClient()).log(zadost.getId(), request.toString(), zadost.toJSON().toString(), zadost.getUser(), "zadost", null, false);
+                new HistoryImpl(SolrJUtilities.buildClient()).log(zadost.getId(), request.toString(), zadost.toJSON().toString(), zadost.getUser(), "zadost", null, false);
             }
         }
     }
@@ -992,7 +985,7 @@ public class AccountServiceImpl implements AccountService {
     public List<String> findIdentifiersUsedInRequests(String user)
             throws AccountException, IOException, SolrServerException {
         List<String> identifiers = new ArrayList<>();
-        try (SolrClient solr = buildClient()) {
+        try (SolrClient solr = SolrJUtilities.buildClient()) {
             
             SolrQuery query = new SolrQuery("*")
                     .setFields("id", "identifiers")
@@ -1066,7 +1059,7 @@ public class AccountServiceImpl implements AccountService {
     public List<String> findIdentifiersUsedInRequests(String user, String requestState)
             throws AccountException, IOException, SolrServerException {
         List<String> identifiers = new ArrayList<>();
-        try (SolrClient solr = buildClient()) {
+        try (SolrClient solr = SolrJUtilities.buildClient()) {
             
             SolrQuery query = new SolrQuery("*")
                     .setFields("id", "identifiers")
@@ -1101,7 +1094,7 @@ public class AccountServiceImpl implements AccountService {
         
         List<String> identifiers = new ArrayList<>();
 
-        try (SolrClient solr = buildClient()) {
+        try (SolrClient solr = SolrJUtilities.buildClient()) {
             
             SolrQuery query = new SolrQuery("*")
                     .setFields("id", "identifiers")
@@ -1133,7 +1126,7 @@ public class AccountServiceImpl implements AccountService {
     public List<String> findIdentifiersUsedInRequests(String user, String navrh, String requestState)
             throws AccountException, IOException, SolrServerException {
         List<String> identifiers = new ArrayList<>();
-        try (SolrClient solr = buildClient()) {
+        try (SolrClient solr = SolrJUtilities.buildClient()) {
             
             SolrQuery query = new SolrQuery("*")
                     .setFields("id", "identifiers")
@@ -1161,15 +1154,11 @@ public class AccountServiceImpl implements AccountService {
 
     @Override
     public void commit(String... indicies) throws ConflictException, AccountException, IOException, SolrServerException {
-        try (SolrClient solr = buildClient()) {
+        try (SolrClient solr = SolrJUtilities.buildClient()) {
             for (int i = 0; i < indicies.length; i++) {
                 SolrJUtilities.quietCommit(solr, indicies[i]);
             }
         }
-    }
-
-    public SolrClient buildClient() {
-        return new HttpSolrClient.Builder(Options.getInstance().getString("solr.host")).build();
     }
     
     
@@ -1180,15 +1169,13 @@ public class AccountServiceImpl implements AccountService {
             throws AccountException, IOException, SolrServerException {
         List<JSONObject> retvals = new ArrayList<>();
 
-        try (SolrClient solr = buildClient()) {
+        try (SolrClient solr = SolrJUtilities.buildClient()) {
             SolrQuery query = new SolrQuery("*")
                     .setRows(3000);
             addFilter(query, user, navrhy, requestState);
 
             QueryRequest qreq = new QueryRequest(query);
-            NoOpResponseParser rParser = new NoOpResponseParser();
-            rParser.setWriterType("json");
-            qreq.setResponseParser(rParser);
+            qreq.setResponseParser(new RawJsonResponseParser());
             NamedList<Object> qresp = solr.request(qreq, "zadost");
 
             JSONObject ret = new JSONObject((String) qresp.get("response"));
@@ -1212,7 +1199,7 @@ public class AccountServiceImpl implements AccountService {
             throws AccountException, IOException, SolrServerException {
         List<JSONObject> retvals = new ArrayList<>();
         if (ids != null && !ids.isEmpty()) {
-            try (SolrClient solr = buildClient()) {
+            try (SolrClient solr = SolrJUtilities.buildClient()) {
                 SolrQuery query = new SolrQuery("*")
                         .setRows(3000);
                 String q = "("+ids.stream().map(id-> {
@@ -1225,9 +1212,7 @@ public class AccountServiceImpl implements AccountService {
                 query.addSort(SolrQuery.SortClause.desc("indextime"));
 
                 QueryRequest qreq = new QueryRequest(query);
-                NoOpResponseParser rParser = new NoOpResponseParser();
-                rParser.setWriterType("json");
-                qreq.setResponseParser(rParser);
+                qreq.setResponseParser(new RawJsonResponseParser());
                 NamedList<Object> qresp = solr.request(qreq, "zadost");
 
                 JSONObject ret = new JSONObject((String) qresp.get("response"));
@@ -1257,9 +1242,7 @@ public class AccountServiceImpl implements AccountService {
 //        try (SolrClient solr = buildClient()) {
 //            SolrQuery query = new SolrQuery("*");
 //            QueryRequest qreq = new QueryRequest(query);
-//            NoOpResponseParser rParser = new NoOpResponseParser();
-//            rParser.setWriterType("json");
-//            qreq.setResponseParser(rParser);
+//            qreq.setResponseParser(new RawJsonResponseParser());
 //            NamedList<Object> qresp = solr.request(qreq, "zadost");
 //            JSONObject ret = new JSONObject((String) qresp.get("response"));
 //            JSONArray docs = ret.getJSONObject("response").getJSONArray("docs");

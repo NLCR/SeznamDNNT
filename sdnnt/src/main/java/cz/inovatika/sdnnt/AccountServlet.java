@@ -36,7 +36,7 @@ import cz.inovatika.sdnnt.services.impl.users.UserControlerImpl;
 
 import org.apache.solr.client.solrj.SolrClient;
 import org.apache.solr.client.solrj.SolrServerException;
-import org.apache.solr.client.solrj.impl.HttpSolrClient;
+import org.apache.solr.client.solrj.impl.HttpJdkSolrClient;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -360,7 +360,7 @@ public class AccountServlet extends HttpServlet {
             JSONObject doPerform(HttpServletRequest req, HttpServletResponse response) throws Exception {
                 Options opts = Options.getInstance();
                 if (new RightsResolver(req, new MustBeLogged()).permit()) {
-                    try (SolrClient solr = new HttpSolrClient.Builder(opts.getString("solr.host")).build()) {
+                    try (SolrClient solr = new HttpJdkSolrClient.Builder(opts.getString("solr.host")).build()) {
 
                         UserControlerImpl uc = new UserControlerImpl(req);
                         AccountService service = new AccountServiceImpl(uc, new ResourceBundleServiceImpl(req));

@@ -19,9 +19,9 @@ import java.util.stream.Collectors;
 
 import org.apache.commons.text.similarity.LevenshteinDistance;
 import org.apache.solr.client.solrj.SolrClient;
-import org.apache.solr.client.solrj.SolrQuery;
+import org.apache.solr.client.solrj.request.SolrQuery;
 import org.apache.solr.client.solrj.SolrServerException;
-import org.apache.solr.client.solrj.impl.NoOpResponseParser;
+import cz.inovatika.sdnnt.utils.RawJsonResponseParser;
 import org.apache.solr.client.solrj.request.QueryRequest;
 import org.apache.solr.client.solrj.request.UpdateRequest;
 import org.apache.solr.client.solrj.response.QueryResponse;
@@ -186,9 +186,7 @@ public class ImporterUtils {
                 List<String> updateVals = new ArrayList<>();
                 
                 QueryRequest qreq = new QueryRequest(query);
-                NoOpResponseParser rParser = new NoOpResponseParser();
-                rParser.setWriterType("json");
-                qreq.setResponseParser(rParser);
+                qreq.setResponseParser(new RawJsonResponseParser());
                 NamedList<Object> qresp = solrClient.request(qreq, "catalog");
                 JSONObject ret = (new JSONObject((String) qresp.get("response"))).getJSONObject("response");
 

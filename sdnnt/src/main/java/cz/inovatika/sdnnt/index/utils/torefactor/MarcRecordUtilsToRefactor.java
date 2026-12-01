@@ -491,7 +491,7 @@ public class MarcRecordUtilsToRefactor {
   // TODO: Rewrite it !! big hack
   public static void syncFromDoc(SolrDocumentBase<?, ?> doc, MarcRecord mr) {
     if (doc.getFieldValues(DNTSTAV_FIELD) != null) {
-      mr.dntstav = new ArrayList<>((Collection<String>)doc.getFieldValues(DNTSTAV_FIELD));
+      mr.dntstav = stringFieldValues(doc, DNTSTAV_FIELD);
     } else {
       mr.dntstav = new ArrayList<>();
     }
@@ -504,7 +504,7 @@ public class MarcRecordUtilsToRefactor {
 
 
     if (doc.containsKey(KURATORSTAV_FIELD)) {
-      mr.kuratorstav = new ArrayList<>((Collection<String>)doc.getFieldValues(KURATORSTAV_FIELD));
+      mr.kuratorstav = stringFieldValues(doc, KURATORSTAV_FIELD);
       mr.datum_krator_stavu = (Date) doc.getFieldValue(DATUM_KURATOR_STAV_FIELD);
       mr.historie_kurator_stavu =    new JSONArray((String) doc.getFieldValue(HISTORIE_KURATORSTAVU_FIELD));
     } else {
@@ -522,7 +522,7 @@ public class MarcRecordUtilsToRefactor {
     // license
     Object fieldValue = doc.getFieldValue(LICENSE_FIELD);
     mr.license = (fieldValue instanceof  List<?> l  && !l.isEmpty()) ? l.getFirst().toString() : (String) fieldValue;
-    mr.licenseHistory = (List<String>) doc.getFieldValues(LICENSE_HISTORY_FIELD);
+    mr.licenseHistory = stringFieldValues(doc, LICENSE_HISTORY_FIELD);
 
     if (doc.containsKey(GRANULARITY_FIELD)) {
       Collection<?> fieldValues = doc.getFieldValues(GRANULARITY_FIELD);
@@ -552,16 +552,24 @@ public class MarcRecordUtilsToRefactor {
     }
     
     if (doc.containsKey(FOLLOWERS)) {
-        mr.followers = new ArrayList<String>(doc.getFieldValues(FOLLOWERS));
+        mr.followers = stringFieldValues(doc, FOLLOWERS);
     }
 
     if (doc.containsKey(EXTERNAL_REFERENCE_URL)) {
-        mr.externalReferenceUrls = new ArrayList<String>(doc.getFieldValues(EXTERNAL_REFERENCE_URL));
+        mr.externalReferenceUrls = stringFieldValues(doc, EXTERNAL_REFERENCE_URL);
     }
 
     if (doc.containsKey(EXTERNAL_REFERENCE_NAME)) {
-        mr.externalReferenceNames = new ArrayList<String>(doc.getFieldValues(EXTERNAL_REFERENCE_NAME));
+        mr.externalReferenceNames = stringFieldValues(doc, EXTERNAL_REFERENCE_NAME);
     }
+  }
+
+  private static List<String> stringFieldValues(SolrDocumentBase<?, ?> doc, String field) {
+    Collection<Object> values = doc.getFieldValues(field);
+    if (values == null) return null;
+    List<String> strings = new ArrayList<>(values.size());
+    for (Object value : values) strings.add((String) value);
+    return strings;
   }
 
   public static void setFMT(SolrInputDocument sdoc, String type_of_resource, String item_type) {

@@ -1,9 +1,8 @@
 package cz.inovatika.sdnnt.it;
 
 import org.apache.solr.client.solrj.SolrClient;
-import org.apache.solr.client.solrj.impl.HttpSolrClient;
+import org.apache.solr.client.solrj.impl.HttpJdkSolrClient;
 import org.apache.solr.client.solrj.response.UpdateResponse;
-import org.apache.solr.client.solrj.embedded.*;
 
 import java.io.IOException;
 import java.net.HttpURLConnection;
@@ -47,14 +46,13 @@ public class SolrTestServer {
     }
 
     public static SolrClient getClient(String collection) {
-        String url = String.format("%s%s/", TEST_URL, collection);
-        return new HttpSolrClient.Builder(url).build();
+        return new HttpJdkSolrClient.Builder(TEST_URL).withDefaultCollection(collection).build();
     }
 
 
     //
     public static SolrClient getClient() {
-        return new HttpSolrClient.Builder(TEST_URL).build();
+        return new HttpJdkSolrClient.Builder(TEST_URL).build();
     }
 
     public void deleteCores(String ... cores) throws Exception {

@@ -1,5 +1,7 @@
 package cz.inovatika.sdnnt.index;
 
+import cz.inovatika.sdnnt.utils.SolrJUtilities;
+
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -21,10 +23,9 @@ import javax.xml.stream.XMLStreamException;
 import cz.inovatika.sdnnt.index.utils.imports.AuthorUtils;
 import cz.inovatika.sdnnt.index.utils.imports.PublisherInfoCleaner;
 import org.apache.solr.client.solrj.SolrClient;
-import org.apache.solr.client.solrj.SolrQuery;
+import org.apache.solr.client.solrj.request.SolrQuery;
 import org.apache.solr.client.solrj.SolrServerException;
-import org.apache.solr.client.solrj.impl.HttpSolrClient;
-import org.apache.solr.client.solrj.impl.NoOpResponseParser;
+import cz.inovatika.sdnnt.utils.RawJsonResponseParser;
 import org.apache.solr.client.solrj.request.QueryRequest;
 import org.apache.solr.common.SolrDocument;
 import org.apache.solr.common.SolrDocumentList;
@@ -40,7 +41,7 @@ import cz.inovatika.sdnnt.model.DataCollections;
 import cz.inovatika.sdnnt.services.LoggerAware;
 import cz.inovatika.sdnnt.utils.MarcRecordFields;
 
-public abstract class AbstractXMLImport implements LoggerAware {
+    public abstract class AbstractXMLImport implements LoggerAware {
 
     public static Logger LOGGER = Logger.getLogger(AbstractXMLImport.class.getName());
 
@@ -109,9 +110,7 @@ public abstract class AbstractXMLImport implements LoggerAware {
 
     protected List<JSONObject> fetchDocsFromSolr(SolrClient solrClient, SolrQuery query, Predicate<JSONObject> filter) throws SolrServerException, IOException {
         QueryRequest qreq = new QueryRequest(query);
-        NoOpResponseParser rParser = new NoOpResponseParser();
-        rParser.setWriterType("json");
-        qreq.setResponseParser(rParser);
+        qreq.setResponseParser(new RawJsonResponseParser());
 
         NamedList<Object> qresp = solrClient.request(qreq, "catalog");
         JSONObject jresp = new JSONObject((String) qresp.get("response")).getJSONObject("response");
@@ -305,19 +304,10 @@ public abstract class AbstractXMLImport implements LoggerAware {
     
     
     
-    
-    
-    protected SolrClient buildClient() {
-        return new HttpSolrClient.Builder(getOptions().getString("solr.host")).build();
-    }
-
-    protected Options getOptions() {
-        return Options.getInstance();
-    }
 
     
     public LinkedHashSet<String> doImport(String fromId, boolean resume, LinkedHashSet<String> skipIdentifiers) {
-        try (final SolrClient solrClient = buildClient()) {
+        try (final SolrClient solrClient = SolrJUtilities.buildClient(Options.getInstance().getString("solr.host"))) {
             JSONObject ret = new JSONObject();
             LinkedHashSet<String> skipped = new LinkedHashSet<>();
             //long start = new Date().getTime();

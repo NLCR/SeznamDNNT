@@ -23,9 +23,9 @@ import cz.inovatika.sdnnt.utils.StringUtils;
 import org.apache.commons.lang3.tuple.Pair;
 import org.apache.commons.mail.EmailException;
 import org.apache.solr.client.solrj.SolrClient;
-import org.apache.solr.client.solrj.SolrQuery;
+import org.apache.solr.client.solrj.request.SolrQuery;
 import org.apache.solr.client.solrj.SolrServerException;
-import org.apache.solr.client.solrj.impl.HttpSolrClient;
+import org.apache.solr.client.solrj.impl.HttpJdkSolrClient;
 import org.apache.solr.client.solrj.response.QueryResponse;
 import org.apache.solr.common.SolrDocument;
 import org.apache.solr.common.SolrDocumentList;
@@ -72,7 +72,7 @@ public class NotificationServiceImpl implements NotificationsService {
 
     @Override
     public List<AbstractNotification> findNotificationsByUser(String username) throws NotificationsException {
-        try (SolrClient client = buildClient()) {
+        try (SolrClient client = SolrJUtilities.buildClient()) {
             try {
                 return iterateNotification(client, filterUserName(username));
             } finally {
@@ -87,7 +87,7 @@ public class NotificationServiceImpl implements NotificationsService {
     
     @Override
     public AbstractNotification findNotificationByUserAndId(String username, String id) throws NotificationsException {
-        try (SolrClient client = buildClient()) {
+        try (SolrClient client = SolrJUtilities.buildClient()) {
             try {
                 List<AbstractNotification> iterateNotification = iterateNotification(client, filterUserNameAndId(username, id));
                 if (!iterateNotification.isEmpty()) {
@@ -105,7 +105,7 @@ public class NotificationServiceImpl implements NotificationsService {
     @Override
     public List<AbstractNotification> findNotificationByInterval(NotificationInterval interval, TYPE type)
             throws NotificationsException {
-        try (SolrClient client = buildClient()) {
+        try (SolrClient client = SolrJUtilities.buildClient()) {
             try {
                 return iterateNotification(client, filterIntervalAndType(interval, type));
             } finally {
@@ -120,7 +120,7 @@ public class NotificationServiceImpl implements NotificationsService {
     @Override
     public List<AbstractNotification> findNotificationsByUserAndInterval(String username, NotificationInterval interval)
             throws NotificationsException {
-        try (SolrClient client = buildClient()) {
+        try (SolrClient client = SolrJUtilities.buildClient()) {
             try {
                 return iterateNotification(client, filterUserAndInterval(username, interval));
             } finally {
@@ -135,7 +135,7 @@ public class NotificationServiceImpl implements NotificationsService {
     @Override
     public List<AbstractNotification> findNotificationsByUserAndInterval(String username, NotificationInterval interval,
             TYPE type) throws NotificationsException {
-        try (SolrClient client = buildClient()) {
+        try (SolrClient client = SolrJUtilities.buildClient()) {
             try {
                 List<AbstractNotification> iterateNotification = iterateNotification(client, filterUserIntervalAndType(username, interval, type));
                 if (type.equals(TYPE.simple)) {
@@ -154,7 +154,7 @@ public class NotificationServiceImpl implements NotificationsService {
     @Override
     public List<AbstractNotification> findNotificationsByUser(String username, TYPE type)
             throws NotificationsException {
-        try (SolrClient client = buildClient()) {
+        try (SolrClient client = SolrJUtilities.buildClient()) {
             try {
                 List<AbstractNotification> iterateNotification = iterateNotification(client, filterUserNameAndType(username, type));
                 if (type.equals(TYPE.simple)) {
@@ -218,7 +218,7 @@ public class NotificationServiceImpl implements NotificationsService {
     @Override
     public List<AbstractNotification> findNotificationsByInterval(NotificationInterval interval)
             throws NotificationsException {
-        try (SolrClient client = buildClient()) {
+        try (SolrClient client = SolrJUtilities.buildClient()) {
             try {
                 List<AbstractNotification> notifications = new ArrayList<>();
                 SolrQuery q = new SolrQuery("periodicity:" + interval.name()).setSort("id", SolrQuery.ORDER.desc)
@@ -241,7 +241,7 @@ public class NotificationServiceImpl implements NotificationsService {
 
     @Override
     public SimpleNotification saveSimpleNotification(SimpleNotification notification) throws NotificationsException {
-        try (SolrClient client = buildClient()) {
+        try (SolrClient client = SolrJUtilities.buildClient()) {
             try {
                 notification.makeSureId();
                 client.add("notifications", notification.toSolrDocument());
@@ -376,7 +376,7 @@ public class NotificationServiceImpl implements NotificationsService {
         List<AbstractNotification> notificationsByInterval = this.findNotificationsByUserAndInterval(user.getUsername(), interval, TYPE.rule);
         String  fqCatalog = fCatalogFilter(interval);
         final List<Map<String, String>> documents = new ArrayList<>();
-        try (SolrClient client = buildClient()) {
+        try (SolrClient client = SolrJUtilities.buildClient()) {
             
             notificationsByInterval.stream().forEach(notif-> {
                 RuleNotification ruleNotification = (RuleNotification) notif;
@@ -448,7 +448,7 @@ public class NotificationServiceImpl implements NotificationsService {
     protected List<Map<String,String>> processSimpleNotification(User user, NotificationInterval interval)
             throws UserControlerException, NotificationsException {
         final List<Map<String, String>> documents = new ArrayList<>();
-        try (SolrClient client = buildClient()) {
+        try (SolrClient client = SolrJUtilities.buildClient()) {
 
             //String fqCatalog;
             String fqJoin = "{!join fromIndex=notifications from=identifier to=identifier} user:"
@@ -540,7 +540,7 @@ public class NotificationServiceImpl implements NotificationsService {
                     "Queueing notification '%s', for user '%s' with email '%s'. Number of documents %d",
                     interval.name(), user.getJmeno() + " " + user.getPrijmeni(), user.getEmail(),
                     documents.size()));
-            try (SolrClient client = buildClient()) {
+            try (SolrClient client = SolrJUtilities.buildClient()) {
                 SolrInputDocument event = notificationEventDocument(interval, user, documents);
                 client.add("notification_events", event);
                 SolrJUtilities.quietCommit(client, "notification_events");
@@ -654,13 +654,9 @@ public class NotificationServiceImpl implements NotificationsService {
         }
     }
 
-    SolrClient buildClient() {
-        return new HttpSolrClient.Builder(Options.getInstance().getString("solr.host")).build();
-    }
-
     @Override
     public RuleNotification saveNotificationRule(RuleNotification notificationRule) throws NotificationsException {
-        try (SolrClient client = buildClient()) {
+        try (SolrClient client = SolrJUtilities.buildClient()) {
             try {
                 notificationRule.makeSureId();
                 client.add("notifications", notificationRule.toSolrDocument());
@@ -680,7 +676,7 @@ public class NotificationServiceImpl implements NotificationsService {
     @Override
     public void deleteRuleNotifications(List<RuleNotification> ruleNotifications) throws NotificationsException {
         List<String> ids = ruleNotifications.stream().map(RuleNotification::getId).collect(Collectors.toList());
-        try (SolrClient client = buildClient()) {
+        try (SolrClient client = SolrJUtilities.buildClient()) {
             client.deleteById("notifications", ids,100);
         } catch (IOException | SolrServerException  e) {
             LOGGER.log(Level.SEVERE, e.getMessage());

@@ -27,6 +27,7 @@ import cz.inovatika.sdnnt.services.ResourceServiceService;
 import cz.inovatika.sdnnt.services.UserController;
 import cz.inovatika.sdnnt.services.exceptions.AccountException;
 import cz.inovatika.sdnnt.services.exceptions.ConflictException;
+import cz.inovatika.sdnnt.utils.SolrJUtilities;
 
 public class AccountServiceImplITTest {
 
@@ -73,10 +74,10 @@ public class AccountServiceImplITTest {
 
         AccountServiceImpl service = EasyMock.createMockBuilder(AccountServiceImpl.class)
                 .withConstructor( appLogin, bservice)
-                .addMockedMethod("buildClient").createMock();
+                .createMock();
 
         EasyMock.expect(appLogin.getUser()).andReturn(user).anyTimes();
-        EasyMock.expect(service.buildClient()).andDelegateTo(
+        EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
             new BuildSolrClientSupport()
         ).anyTimes();
 
@@ -120,13 +121,13 @@ public class AccountServiceImplITTest {
 
         AccountServiceImpl service = EasyMock.createMockBuilder(AccountServiceImpl.class)
                 .withConstructor(appLogin, bservice)
-                .addMockedMethod("buildClient").createMock();
+                .createMock();
 
         EasyMock.expect(appLogin.getUser()).andReturn(user).anyTimes();
         EasyMock.expect(bservice.getBundle()).andReturn(null).anyTimes();
 
 
-        EasyMock.expect(service.buildClient()).andDelegateTo(
+        EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                 new BuildSolrClientSupport()
         ).anyTimes();
 
@@ -185,11 +186,11 @@ public class AccountServiceImplITTest {
 
         AccountServiceImpl service = EasyMock.createMockBuilder(AccountServiceImpl.class)
                 .withConstructor(appLogin, bservice)
-                .addMockedMethod("buildClient").createMock();
+                .createMock();
 
         EasyMock.expect(appLogin.getUser()).andReturn(user).anyTimes();
 
-        EasyMock.expect(service.buildClient()).andDelegateTo(
+        EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                 new BuildSolrClientSupport()
         ).anyTimes();
 
@@ -243,11 +244,11 @@ public class AccountServiceImplITTest {
 
         AccountServiceImpl service = EasyMock.createMockBuilder(AccountServiceImpl.class)
                 .withConstructor(appLogin, bservice)
-                .addMockedMethod("buildClient").createMock();
+                .createMock();
 
         EasyMock.expect(appLogin.getUser()).andReturn(user).anyTimes();
 
-        EasyMock.expect(service.buildClient()).andDelegateTo(
+        EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                 new BuildSolrClientSupport()
         ).anyTimes();
 
@@ -294,11 +295,11 @@ public class AccountServiceImplITTest {
 
         AccountServiceImpl service = EasyMock.createMockBuilder(AccountServiceImpl.class)
                 .withConstructor(appLogin, bservice)
-                .addMockedMethod("buildClient").createMock();
+                .createMock();
 
         EasyMock.expect(appLogin.getUser()).andReturn(user).anyTimes();
 
-        EasyMock.expect(service.buildClient()).andDelegateTo(
+        EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                 new BuildSolrClientSupport()
         ).anyTimes();
 
@@ -340,11 +341,11 @@ public class AccountServiceImplITTest {
 
         AccountServiceImpl service = EasyMock.createMockBuilder(AccountServiceImpl.class)
                 .withConstructor(appSupport, bservice)
-                .addMockedMethod("buildClient").createMock();
+                .createMock();
 
         EasyMock.expect(appSupport.getUser()).andReturn(user).anyTimes();
 
-        EasyMock.expect(service.buildClient()).andDelegateTo(
+        EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                 new BuildSolrClientSupport()
         ).anyTimes();
 
@@ -465,10 +466,10 @@ public class AccountServiceImplITTest {
 
         AccountServiceImpl service = EasyMock.createMockBuilder(AccountServiceImpl.class)
                 .withConstructor( appLogin, bservice)
-                .addMockedMethod("buildClient").createMock();
+                .createMock();
 
         EasyMock.expect(appLogin.getUser()).andReturn(user).anyTimes();
-        EasyMock.expect(service.buildClient()).andDelegateTo(
+        EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
             new BuildSolrClientSupport()
         ).anyTimes();
 
@@ -512,11 +513,11 @@ public class AccountServiceImplITTest {
 
         AccountServiceImpl service = EasyMock.createMockBuilder(AccountServiceImpl.class)
                 .withConstructor(appSupport, bservice)
-                .addMockedMethod("buildClient").createMock();
+                .createMock();
 
         EasyMock.expect(appSupport.getUser()).andReturn(user).anyTimes();
 
-        EasyMock.expect(service.buildClient()).andDelegateTo(
+        EasyMock.expect(SolrJUtilities.buildClient()).andDelegateTo(
                 new BuildSolrClientSupport()
         ).anyTimes();
 
@@ -543,9 +544,5 @@ public class AccountServiceImplITTest {
     }
 
     public static class BuildSolrClientSupport extends AccountServiceImpl {
-        @Override
-        public SolrClient buildClient() {
-            return SolrTestServer.getClient();
-        }
     }
 }

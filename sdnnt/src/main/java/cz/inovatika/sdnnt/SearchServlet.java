@@ -41,10 +41,10 @@ import cz.inovatika.sdnnt.utils.PureHTTPSolrUtils;
 import cz.inovatika.sdnnt.utils.QuartzUtils;
 
 import org.apache.solr.client.solrj.SolrClient;
-import org.apache.solr.client.solrj.SolrQuery;
+import org.apache.solr.client.solrj.request.SolrQuery;
 import org.apache.solr.client.solrj.SolrServerException;
-import org.apache.solr.client.solrj.impl.HttpSolrClient;
-import org.apache.solr.client.solrj.impl.NoOpResponseParser;
+import org.apache.solr.client.solrj.impl.HttpJdkSolrClient;
+import cz.inovatika.sdnnt.utils.RawJsonResponseParser;
 import org.apache.solr.client.solrj.request.QueryRequest;
 import org.apache.solr.client.solrj.request.json.JsonQueryRequest;
 import org.apache.solr.common.util.NamedList;
@@ -149,7 +149,7 @@ public class SearchServlet extends HttpServlet {
                 if (new RightsResolver(req, new MustBeLogged()).permit()) {
                     JSONObject ret = new JSONObject();
                     Options opts = Options.getInstance();
-                    try (SolrClient solr = new HttpSolrClient.Builder(opts.getString("solr.host")).build()) {
+                    try (SolrClient solr = new HttpJdkSolrClient.Builder(opts.getString("solr.host")).build()) {
                         String q = req.getParameter("q");
                         if (q == null) {
                             q = "*";
@@ -167,9 +167,7 @@ public class SearchServlet extends HttpServlet {
                                 .setParam("json.nl", "arrntv")
                                 .setFields("*,raw:[json]");
                         QueryRequest qreq = new QueryRequest(query);
-                        NoOpResponseParser rParser = new NoOpResponseParser();
-                        rParser.setWriterType("json");
-                        qreq.setResponseParser(rParser);
+                        qreq.setResponseParser(new RawJsonResponseParser());
                         NamedList<Object> qresp = solr.request(qreq, "zadost");
                         return new JSONObject((String) qresp.get("response"));
                     } catch (SolrServerException | IOException ex) {
@@ -186,15 +184,13 @@ public class SearchServlet extends HttpServlet {
             JSONObject doPerform(HttpServletRequest req, HttpServletResponse response) throws Exception {
                 //JSONObject ret = new JSONObject();
                 Options opts = Options.getInstance();
-                try (SolrClient solr = new HttpSolrClient.Builder(opts.getString("solr.host")).build()) {
+                try (SolrClient solr = new HttpJdkSolrClient.Builder(opts.getString("solr.host")).build()) {
                     SolrQuery query = new SolrQuery("*")
                             .setRows(100)
                             .addFilterQuery("identifier:\"" + req.getParameter("identifier") + "\"")
                             .setFields("*,raw:[json],granularity:[json],masterlinks:[json],historie_stavu:[json],historie_kurator_stavu:[json]");
                     QueryRequest qreq = new QueryRequest(query);
-                    NoOpResponseParser rParser = new NoOpResponseParser();
-                    rParser.setWriterType("json");
-                    qreq.setResponseParser(rParser);
+                    qreq.setResponseParser(new RawJsonResponseParser());
                     NamedList<Object> qresp = solr.request(qreq, DataCollections.catalog.name());
                     return new JSONObject((String) qresp.get("response"));
                 } catch (SolrServerException | IOException ex) {
@@ -208,15 +204,13 @@ public class SearchServlet extends HttpServlet {
             JSONObject doPerform(HttpServletRequest req, HttpServletResponse response) throws Exception {
                 //JSONObject ret = new JSONObject();
                 Options opts = Options.getInstance();
-                try (SolrClient solr = new HttpSolrClient.Builder(opts.getString("solr.host")).build()) {
+                try (SolrClient solr = new HttpJdkSolrClient.Builder(opts.getString("solr.host")).build()) {
                     SolrQuery query = new SolrQuery("*")
                             .setRows(100)
                             .addFilterQuery("identifier:\"" + req.getParameter("identifier") + "\"")
                             .setFields("*,changes:[json]");
                     QueryRequest qreq = new QueryRequest(query);
-                    NoOpResponseParser rParser = new NoOpResponseParser();
-                    rParser.setWriterType("json");
-                    qreq.setResponseParser(rParser);
+                    qreq.setResponseParser(new RawJsonResponseParser());
                     NamedList<Object> qresp = solr.request(qreq, "history");
                     return new JSONObject((String) qresp.get("response"));
                 } catch (SolrServerException | IOException ex) {
@@ -235,7 +229,7 @@ public class SearchServlet extends HttpServlet {
                 //JSONObject ret = new JSONObject();
                 Options opts = Options.getInstance();
                 String interval = req.getParameter("interval");
-                try (SolrClient solr = new HttpSolrClient.Builder(opts.getString("solr.host")).build()) {
+                try (SolrClient solr = new HttpJdkSolrClient.Builder(opts.getString("solr.host")).build()) {
                     SolrQuery query = new SolrQuery("*")
                             .setRows(0)
                             .setFacet(true).setParam("json.nl", "arrntv")
@@ -247,9 +241,7 @@ public class SearchServlet extends HttpServlet {
                             .setParam("facet.range.other", "all")
                             .setParam("facet.pivot", "{!range=r1}type", "{!range=r1}user");
                     QueryRequest qreq = new QueryRequest(query);
-                    NoOpResponseParser rParser = new NoOpResponseParser();
-                    rParser.setWriterType("json");
-                    qreq.setResponseParser(rParser);
+                    qreq.setResponseParser(new RawJsonResponseParser());
                     NamedList<Object> qresp = solr.request(qreq, "history");
                     return new JSONObject((String) qresp.get("response"));
                 } catch (SolrServerException | IOException ex) {
@@ -266,7 +258,7 @@ public class SearchServlet extends HttpServlet {
                 if (new RightsResolver(req, new MustBeLogged(), new UserMustBeInRole(mainKurator, kurator, admin)).permit()) {
                     AccountService acService = new AccountServiceImpl();
                     Options opts = Options.getInstance();
-                    try (SolrClient solr = new HttpSolrClient.Builder(opts.getString("solr.host")).build()) {
+                    try (SolrClient solr = new HttpJdkSolrClient.Builder(opts.getString("solr.host")).build()) {
                         String identifier = req.getParameter("identifier");
 
                         String jobParam = req.getParameter("job");
@@ -305,9 +297,7 @@ public class SearchServlet extends HttpServlet {
                                 .addFilterQuery("identifier:\"" + identifier + "\"")
                                 .setFields(MarcRecordFields.DATUM_KURATOR_STAV_FIELD);
                         QueryRequest qreq = new QueryRequest(query);
-                        NoOpResponseParser rParser = new NoOpResponseParser();
-                        rParser.setWriterType("json");
-                        qreq.setResponseParser(rParser);
+                        qreq.setResponseParser(new RawJsonResponseParser());
                         NamedList<Object> qresp = solr.request(qreq, DataCollections.catalog.name());
 
                         JSONObject jresp = new JSONObject((String) qresp.get("response")).getJSONObject("response");
@@ -386,7 +376,7 @@ public class SearchServlet extends HttpServlet {
                     if (req.getParameter("page") != null) {
                         start = Integer.parseInt(req.getParameter("page")) * rows;
                     }
-                    try (SolrClient solr = new HttpSolrClient.Builder(opts.getString("solr.host")).build()) {
+                    try (SolrClient solr = new HttpJdkSolrClient.Builder(opts.getString("solr.host")).build()) {
                         SolrQuery query = new SolrQuery("*")
                                 .setRows(rows)
                                 .setStart(start)
@@ -397,9 +387,7 @@ public class SearchServlet extends HttpServlet {
                                 .setFields("*");
 
                         QueryRequest qreq = new QueryRequest(query);
-                        NoOpResponseParser rParser = new NoOpResponseParser();
-                        rParser.setWriterType("json");
-                        qreq.setResponseParser(rParser);
+                        qreq.setResponseParser(new RawJsonResponseParser());
                         NamedList<Object> qresp = solr.request(qreq, "imports");
 
                         return new JSONObject((String) qresp.get("response"));
@@ -431,7 +419,7 @@ public class SearchServlet extends HttpServlet {
                     if (req.getParameter("page") != null) {
                         start = Integer.parseInt(req.getParameter("page")) * rows;
                     }
-                    try (SolrClient solr = new HttpSolrClient.Builder(opts.getString("solr.host")).build()) {
+                    try (SolrClient solr = new HttpJdkSolrClient.Builder(opts.getString("solr.host")).build()) {
                         SolrQuery query = new SolrQuery("*")
                                 .setRows(rows)
                                 .setStart(start)
@@ -445,9 +433,7 @@ public class SearchServlet extends HttpServlet {
 
 
                         QueryRequest qreq = new QueryRequest(query);
-                        NoOpResponseParser rParser = new NoOpResponseParser();
-                        rParser.setWriterType("json");
-                        qreq.setResponseParser(rParser);
+                        qreq.setResponseParser(new RawJsonResponseParser());
                         NamedList<Object> qresp = solr.request(qreq, "imports");
 
                         return new JSONObject((String) qresp.get("response"));
@@ -469,7 +455,7 @@ public class SearchServlet extends HttpServlet {
                 if (new RightsResolver(req, new MustBeLogged(), new UserMustBeInRole(mainKurator, kurator, admin)).permit()) {
                     //JSONObject ret = new JSONObject();
                     Options opts = Options.getInstance();
-                    try (SolrClient solr = new HttpSolrClient.Builder(opts.getString("solr.host")).build()) {
+                    try (SolrClient solr = new HttpJdkSolrClient.Builder(opts.getString("solr.host")).build()) {
                         SolrQuery query = new SolrQuery("*")
                                 .setRows(0)
                                 .addFilterQuery("import_id:" + req.getParameter("id"))
@@ -478,9 +464,7 @@ public class SearchServlet extends HttpServlet {
                                 .setFields("*,identifiers:[json],catalog:[json],item:[json]");
 
                         QueryRequest qreq = new QueryRequest(query);
-                        NoOpResponseParser rParser = new NoOpResponseParser();
-                        rParser.setWriterType("json");
-                        qreq.setResponseParser(rParser);
+                        qreq.setResponseParser(new RawJsonResponseParser());
                         NamedList<Object> qresp = solr.request(qreq, "imports_documents");
 
                         return new JSONObject((String) qresp.get("response"));
@@ -512,7 +496,7 @@ public class SearchServlet extends HttpServlet {
                     if (req.getParameter("page") != null) {
                         start = Integer.parseInt(req.getParameter("page")) * rows;
                     }
-                    try (SolrClient solr = new HttpSolrClient.Builder(opts.getString("solr.host")).build()) {
+                    try (SolrClient solr = new HttpJdkSolrClient.Builder(opts.getString("solr.host")).build()) {
                         SolrQuery query = new SolrQuery("*").setRows(rows).setStart(start)
                                 //.addSort("hit_type", SolrQuery.ORDER.asc)
                                 //.addSort("name", SolrQuery.ORDER.asc)
@@ -532,9 +516,7 @@ public class SearchServlet extends HttpServlet {
                         }
 
                         QueryRequest qreq = new QueryRequest(query);
-                        NoOpResponseParser rParser = new NoOpResponseParser();
-                        rParser.setWriterType("json");
-                        qreq.setResponseParser(rParser);
+                        qreq.setResponseParser(new RawJsonResponseParser());
                         NamedList<Object> qresp = solr.request(qreq, "imports_documents");
 
                         final List<String> identsid = new ArrayList<>();
@@ -575,9 +557,7 @@ public class SearchServlet extends HttpServlet {
                                             + "granularity:json");
 
                             QueryRequest catalogReq = new QueryRequest(catalogQuery);
-                            NoOpResponseParser catalogRParser = new NoOpResponseParser();
-                            catalogRParser.setWriterType("json");
-                            catalogReq.setResponseParser(rParser);
+                            catalogReq.setResponseParser(new RawJsonResponseParser());
                             NamedList<Object> catalogResp = solr.request(catalogReq, DataCollections.catalog.name());
                             JSONObject catalogRespVal = new JSONObject((String) catalogResp.get("response"));
 
@@ -657,7 +637,7 @@ public class SearchServlet extends HttpServlet {
 
                 if (new RightsResolver(req, new MustBeLogged(), new UserMustBeInRole(mainKurator, kurator, admin)).permit()) {
                     Options opts = Options.getInstance();
-                    try (SolrClient solr = new HttpSolrClient.Builder(opts.getString("solr.host")).build()) {
+                    try (SolrClient solr = new HttpJdkSolrClient.Builder(opts.getString("solr.host")).build()) {
 
                         String page = req.getParameter("page");
                         page = page != null ? page : "0";
@@ -683,9 +663,7 @@ public class SearchServlet extends HttpServlet {
                                 .returnFields("*");
 
 
-                        NoOpResponseParser rParser = new NoOpResponseParser();
-                        rParser.setWriterType("json");
-                        request.setResponseParser(rParser);
+                        request.setResponseParser(new RawJsonResponseParser());
                         NamedList<Object> qresp = solr.request(request, "imports");
                         return new JSONObject((String) qresp.get("response"));
                     } catch (SolrServerException | IOException ex) {
