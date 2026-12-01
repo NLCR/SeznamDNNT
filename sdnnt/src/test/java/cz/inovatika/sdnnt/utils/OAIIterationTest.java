@@ -28,14 +28,13 @@ public class OAIIterationTest {
 		
         HttpsTrustManager.allowAllSSL();
         long start = System.currentTimeMillis();
-        int totalNumberOfDocs = 0;
+        //int totalNumberOfDocs = 0;
         String resumptionToken = null;
-        String nResumptionToken = null;
+        //String nResumptionToken = null;
         
         //int rows = 3000;
         
-       
-        int numberOfDocs = 0;
+    
         do {
 
         	String url =  localBaseUrl();
@@ -65,7 +64,7 @@ public class OAIIterationTest {
         	}).collect(Collectors.toList());
 
         	
-        	numberOfDocs = collect.size();
+        	//int numberOfDocs = collect.size();
         	allIdentifiers.addAll(collect);
         	LOGGER.info(String.format("Identifiers : %d %s", collect.size(),collect));
         	LOGGER.info(String.format("Number of identifiers : %d", allIdentifiers.size()));
@@ -74,10 +73,10 @@ public class OAIIterationTest {
         }while(resumptionToken != null);
 
         LOGGER.info(" Number of records :"+allIdentifiers.size());
-        LOGGER.info(" Number of records of set :"+new HashSet(allIdentifiers).size());
+        LOGGER.info(" Number of records of set :"+new HashSet<>(allIdentifiers).size());
         LOGGER.info("It took :"+(System.currentTimeMillis() - start));
 	}
-
+/* 
    private static String N() {
            return "&metadataFormat=marc21&set=SDNNT-N";
    }
@@ -91,25 +90,25 @@ public class OAIIterationTest {
 	}
 	private static String DNNTT() {
 		return "&metadataFormat=marc21&set=DNNTT";
+	}*/
+
+	private static String ALL() {
+		return "&metadataFormat=marc21&set=SDNNT-ALL";
 	}
 
-	   private static String ALL() {
-	        return "&metadataFormat=marc21&set=SDNNT-ALL";
-	    }
-
-	
+	/* 
 	private static String devBaseUrl() {
 		String devBaseUrl = "https://sdnnt-dev.nkp.cz/sdnnt/oai?verb=ListIdentifiers";
 		return devBaseUrl;
+	}*/
+
+	private static String localBaseUrl() {
+		String devBaseUrl = "http://localhost:18080/sdnnt/oai?verb=ListRecords";
+		return devBaseUrl;
 	}
-
-	   private static String localBaseUrl() {
-	        String devBaseUrl = "http://localhost:18080/sdnnt/oai?verb=ListRecords";
-	        return devBaseUrl;
-	    }
-
+/* 
 	private static String testBaseUrl() {
 		String devBaseUrl = "https://sdnnt-test.nkp.cz/sdnnt/oai?verb=ListRecords";
 		return devBaseUrl;
-	}
+	}*/
 }

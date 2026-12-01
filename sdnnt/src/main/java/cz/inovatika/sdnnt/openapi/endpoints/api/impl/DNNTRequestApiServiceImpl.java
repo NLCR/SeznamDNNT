@@ -163,7 +163,7 @@ public class DNNTRequestApiServiceImpl extends RequestApiService {
         objectMapper.disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);
         objectMapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
 
-        objectMapper.setSerializationInclusion(JsonInclude.Include.NON_NULL);
+        objectMapper.setDefaultPropertyInclusion(JsonInclude.Include.NON_NULL);
 
         objectMapper.registerModule(new JavaTimeModule());
         objectMapper.setDateFormat(new RFC3339DateFormat());

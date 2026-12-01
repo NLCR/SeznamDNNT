@@ -78,7 +78,7 @@ public class MockShibFilter implements javax.servlet.Filter {
 
         if (session != null &&  session.getAttribute(SHIB_KEY) != null ) {
             HttpServletRequest httpReq = (HttpServletRequest) servletRequest;
-            Object o = Proxy.newProxyInstance(servletRequest.getClass().getClassLoader(), new Class[]{HttpServletRequest.class}, new MockHTTPServletInvocationHandler(shibTable, httpReq));
+            Object o = Proxy.newProxyInstance(servletRequest.getClass().getClassLoader(), new Class<?>[]{HttpServletRequest.class}, new MockHTTPServletInvocationHandler(shibTable, httpReq));
             filterChain.doFilter((ServletRequest) o, servletResponse);
         } else {
             filterChain.doFilter(servletRequest, servletResponse);

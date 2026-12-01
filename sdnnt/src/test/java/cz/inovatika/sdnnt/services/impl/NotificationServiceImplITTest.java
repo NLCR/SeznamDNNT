@@ -1145,7 +1145,7 @@ public class NotificationServiceImplITTest {
         return new ArrayList<>(Arrays.asList(user));
     }
     private List<User> createNotificationShibUsers() {
-        User user = testUser();
+        //User user = testUser();
         return new ArrayList<>(Arrays.asList(testShibUser()));
     }
 

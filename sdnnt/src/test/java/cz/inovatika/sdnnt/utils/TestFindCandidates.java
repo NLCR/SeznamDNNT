@@ -49,8 +49,8 @@ public class TestFindCandidates {
     public static void main(String[] args) throws JsonProcessingException, SolrServerException, IOException {
         SolrClient client = Indexer.getClient();
         
-        SolrDocument byId = client.getById( DataCollections.catalog.name(), "oai:aleph-nkp.cz:SKC01-001249395");
-        Object fieldValue = byId.getFieldValue("raw");
+        //SolrDocument byId = client.getById( DataCollections.catalog.name(), "oai:aleph-nkp.cz:SKC01-001249395");
+        //Object fieldValue = byId.getFieldValue("raw");
 //        if (fieldValue != null) {
 //            MarcRecord fromRAWJSON = MarcRecord.fromRAWJSON(fieldValue.toString());
 //            JSONObject jsonString = new JSONObject(fieldValue.toString());
@@ -73,7 +73,7 @@ public class TestFindCandidates {
 //        parovani1(client);
 //        parovani2(client);
     }
-
+/*
     private static  Pair<Case, List<String>>  find(SolrClient client, String id)
             throws JsonProcessingException, SolrServerException, IOException {
         SolrDocument byId = client.getById( DataCollections.catalog.name(), id);
@@ -234,7 +234,7 @@ public class TestFindCandidates {
         marcId(client, "oai:aleph-nkp.cz:SKC01-000687659");
         IO.println("Expecting oai:aleph-nkp.cz:SKC01-009547277");
 
-    }
+    }*/
 
     private static void marcId(SolrClient client, String id)
             throws JsonProcessingException, SolrServerException, IOException {
@@ -248,7 +248,7 @@ public class TestFindCandidates {
             IO.println(id + " => " + findSKCFollowers);
         }
     }
-
+/* 
     private static void ccnb(SolrClient client)
             throws JsonProcessingException, SolrServerException, IOException {
         MarcRecord mRec = MarcRecord.fromIndex("oai:aleph-nkp.cz:SKC01-002046715");
@@ -291,5 +291,5 @@ public class TestFindCandidates {
         marcId(client, "oai:aleph-nkp.cz:SKC01-001779549");
         marcId(client, "oai:aleph-nkp.cz:SKC01-001095871");
         marcId(client, "oai:aleph-nkp.cz:SKC01-000687659");
-   }
+   }*/
 }

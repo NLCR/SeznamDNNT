@@ -2,6 +2,7 @@ package cz.inovatika.sdnnt.openapi.endpoints.api.impl.lists;
 
 import java.util.List;
 import java.util.Map;
+import java.util.ArrayList;
 
 import org.apache.commons.lang3.tuple.Pair;
 
@@ -41,5 +42,21 @@ public interface SolrDocumentOutput {
 
     // vystupni metoda
     void output(Pair<String,String> digitalLibraryFilter, Map<String, Object> outputDocument, List<String> fields, String endpointLicense, boolean doNotEmitParent);
+
+    static List<String> stringList(Map<String, Object> document, String key) {
+        Object value = document.get(key);
+        if (value == null) return null;
+        if (!(value instanceof List<?> values)) {
+            throw new IllegalArgumentException(key + " must be a list of strings");
+        }
+        List<String> result = new ArrayList<>(values.size());
+        for (Object element : values) {
+            if (!(element instanceof String string)) {
+                throw new IllegalArgumentException(key + " must contain only strings");
+            }
+            result.add(string);
+        }
+        return result;
+    }
 
 }

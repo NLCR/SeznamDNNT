@@ -34,11 +34,11 @@ public class CSVSolrDocumentOutput implements  SolrDocumentOutput{
         
         Object object = outputDocument.get(FMT_KEY);
         
-        Collection<String> pids = (Collection<String>) outputDocument.get(PIDS_KEY);
+        Collection<String> pids = SolrDocumentOutput.stringList(outputDocument, PIDS_KEY);
         String masterPid = !pids.isEmpty() ? pids.iterator().next() : "";
 
 
-        List<String> granularity = (List<String>) outputDocument.get(GRANUARITY_KEY);
+        List<String> granularity = SolrDocumentOutput.stringList(outputDocument, GRANUARITY_KEY);
         granularity.stream().map(it-> new JSONObject(it)).forEach(jsonObject -> {
             // pokud je vyrazeno nebo x - nepropagovat 
             //JSONArray stav = jsonObject.optJSONArray("stav");

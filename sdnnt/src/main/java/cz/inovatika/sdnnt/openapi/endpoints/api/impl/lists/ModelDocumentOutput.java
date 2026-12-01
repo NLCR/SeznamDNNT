@@ -84,7 +84,7 @@ public class ModelDocumentOutput  implements  SolrDocumentOutput{
 
     @Override
     public void output(Pair<String,String> digitalLibraryFilter, Map<String, Object> outputDocument, List<String> ordering, String endpointLicense, boolean doNotEmitParent) {
-        Collection<String> pids = (Collection<String>) outputDocument.get(PIDS_KEY);
+        Collection<String> pids = SolrDocumentOutput.stringList(outputDocument, PIDS_KEY);
         Set<String> setPids = new LinkedHashSet<>(pids);
         if (!setPids.isEmpty()) {
             setPids.forEach(pid-> {
@@ -99,7 +99,7 @@ public class ModelDocumentOutput  implements  SolrDocumentOutput{
     private void pidOutput(Pair<String,String> digitalLibraryFilter, Map<String, Object> outputDocument, String endpointLicense, String pid ) {
 
         String identifier = outputDocument.get(IDENTIFIER_KEY) != null ? outputDocument.get(IDENTIFIER_KEY).toString() : null ;
-        List<String> siglas = outputDocument.get(SELECTED_INSTITUTION_KEY) != null ? (List<String>) outputDocument.get(SELECTED_INSTITUTION_KEY) : null ;
+        List<String> siglas = SolrDocumentOutput.stringList(outputDocument, SELECTED_INSTITUTION_KEY);
         String nazev = outputDocument.get(NAZEV_KEY) != null ? outputDocument.get(NAZEV_KEY).toString() : null ;
         String label = outputDocument.get(LABEL_KEY) != null ? outputDocument.get(LABEL_KEY).toString() : null ;
         String idsdnnt = outputDocument.get(SDNNT_ID_KEY) != null ? outputDocument.get(SDNNT_ID_KEY).toString() : null ;
@@ -107,9 +107,9 @@ public class ModelDocumentOutput  implements  SolrDocumentOutput{
         String stav = outputDocument.get(DNTSTAV_KEY) != null  ? outputDocument.get(DNTSTAV_KEY).toString() : null;
         
         // ?? 
-        List<String> digitalLibrary = outputDocument.get(SolrDocumentOutput.SELECTED_DL_KEY) != null ? (List<String>)outputDocument.get(SolrDocumentOutput.SELECTED_DL_KEY) : null;
+        List<String> digitalLibrary = SolrDocumentOutput.stringList(outputDocument, SELECTED_DL_KEY);
         
-        List<String> masterlinksVal = (List<String>) outputDocument.get(SolrDocumentOutput.MASTERLINKS_KEY);
+        List<String> masterlinksVal = SolrDocumentOutput.stringList(outputDocument, MASTERLINKS_KEY);
         Object masterlinksDisabledVal = outputDocument.get(MASTERLINKS_DISABLED_KEY);
         boolean masterLinksDisabled = (masterlinksDisabledVal !=null && Boolean.valueOf(masterlinksDisabledVal.toString()));
 
@@ -225,7 +225,7 @@ public class ModelDocumentOutput  implements  SolrDocumentOutput{
         */
         
         
-        List<String> granularity = (List<String>) outputDocument.get(GRANUARITY_KEY);
+        List<String> granularity = SolrDocumentOutput.stringList(outputDocument, GRANUARITY_KEY);
         if (granularity != null) {
             List<ListitemGranularity> collect = new ArrayList<>();
             for (String grItemString : granularity) {
