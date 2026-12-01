@@ -9,6 +9,7 @@ import static cz.inovatika.sdnnt.utils.MarcRecordFields.EAN_FIELD;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.URI;
 import java.net.URL;
 import java.nio.file.Path;
 import java.time.Instant;
@@ -195,14 +196,14 @@ public class PNCheckStatesServiceImpl extends AbstractRequestService implements 
                         parser.process(getLogger(), reader, processingMap);
                     }
                 } else {
-                    URL urlObj = new URL(url);
+                    URL urlObj = URI.create(url).toURL();
                     try (InputStream is = urlObj.openStream()) {
                         XMLInputFactory factory = XMLInputFactory.newInstance();
                         XMLStreamReader reader = factory.createXMLStreamReader(is);
                         parser.process(getLogger(), reader, processingMap);
                     }
                 }
-            } catch (FactoryConfigurationError | XMLStreamException | IOException e) {
+            } catch (FactoryConfigurationError | XMLStreamException | IOException | IllegalArgumentException e) {
                 getLogger().log(Level.SEVERE,e.getMessage(),e);
             }
         }

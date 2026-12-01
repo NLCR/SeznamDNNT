@@ -5,7 +5,7 @@ import cz.inovatika.sdnnt.utils.SolrJUtilities;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.net.URL;
+import java.net.URI;
 import java.nio.file.Path;
 import java.time.Instant;
 import java.time.ZoneOffset;
@@ -329,8 +329,7 @@ import cz.inovatika.sdnnt.utils.MarcRecordFields;
                     getLogger().log(Level.SEVERE, null, ex);
                 }
             } else {
-                URL url = new URL(getUrl());
-                try (InputStream is = url.openStream()) {
+                try (InputStream is = URI.create(getUrl()).toURL().openStream()) {
                     skipped = processFromStream(getUrl(), is, fromId, solrClient,skipIdentifiers);
                 } catch (Exception ex) {
                     getLogger().log(Level.SEVERE, null, ex);

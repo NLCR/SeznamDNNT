@@ -1,7 +1,7 @@
 package cz.inovatika.sdnnt;
 
 import java.io.IOException;
-import java.net.URL;
+import java.net.URI;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.json.JSONArray;
@@ -23,13 +23,13 @@ public class XServer {
       String url = Options.getInstance().getString("xserver", "http://aleph.techlib.cz/X?base=stk01") + "&op=find-doc&doc_num=" + sysno;
       // InputStream inputStream = RESTHelper.inputStream(url + "&op=find-doc&doc_num=" + sysno);
 
-      String xml = org.apache.commons.io.IOUtils.toString(new URL(url), "UTF-8");
+      String xml = org.apache.commons.io.IOUtils.toString(URI.create(url).toURL(), "UTF-8");
       ret = XML.toJSONObject(xml)
               .getJSONObject("find-doc")
               .getJSONObject("record")
               .getJSONObject("metadata")
               .getJSONObject("oai_marc");
-    } catch (IOException | JSONException ex) {
+    } catch (IOException | JSONException | IllegalArgumentException ex) {
       ret.put("error", "error getting info from xserver for " + sysno);
       LOGGER.log(Level.SEVERE, "error getting info from xserver for {0}", sysno);
       LOGGER.log(Level.SEVERE, null, ex);
@@ -43,7 +43,7 @@ public class XServer {
       String url = Options.getInstance().getString("xserver", "http://aleph.techlib.cz/X?base=stk01");
       // InputStream inputStream = RESTHelper.inputStream(url);
       // String xml = org.apache.commons.io.IOUtils.toString(inputStream, "UTF8");
-      String xml = org.apache.commons.io.IOUtils.toString(new URL(url + "&op=find&code=" + field + "&request=" + val), "UTF-8");
+      String xml = org.apache.commons.io.IOUtils.toString(URI.create(url + "&op=find&code=" + field + "&request=" + val).toURL(), "UTF-8");
 
       JSONObject js = XML.toJSONObject(xml).getJSONObject("find");
       String set_no = js.getString("set_number");
@@ -51,14 +51,14 @@ public class XServer {
       // System.out.println(url + "&op=present&set_no=" + set_no + "&entry=000000001");
       // InputStream is2 = RESTHelper.inputStream(url + "&op=present&set_no=" + set_no + "&set_entry=000000001");
       // xml = org.apache.commons.io.IOUtils.toString(is2, "UTF8");
-      xml = org.apache.commons.io.IOUtils.toString(new URL(url + "&op=present&set_no=" + set_no + "&set_entry=000000001"), "UTF-8");
+      xml = org.apache.commons.io.IOUtils.toString(URI.create(url + "&op=present&set_no=" + set_no + "&set_entry=000000001").toURL(), "UTF-8");
 
       ret = XML.toJSONObject(xml)
               .getJSONObject("present")
               .getJSONObject("record")
               .getJSONObject("metadata")
               .getJSONObject("oai_marc");
-    } catch (IOException | JSONException ex) {
+    } catch (IOException | JSONException | IllegalArgumentException ex) {
       ret.put("error", "error getting info from xserver for " + field + "=" + val);
       LOGGER.log(Level.SEVERE, "error getting info from xserver for {0}", field + "=" + val);
       LOGGER.log(Level.SEVERE, null, ex);

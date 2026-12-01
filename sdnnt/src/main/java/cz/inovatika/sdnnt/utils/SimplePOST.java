@@ -6,13 +6,14 @@ import org.apache.commons.lang3.tuple.Pair;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
+import java.net.URI;
 import java.net.URL;
 
 public class SimplePOST {
 
 
     public static Pair<Integer, String> post (String u, String payload) throws IOException {
-        URL url = new URL( u );
+        URL url = URI.create(u).toURL();
         HttpURLConnection conn= (HttpURLConnection) url.openConnection();
         conn.setDoOutput( true );
         conn.setInstanceFollowRedirects( false );
@@ -38,7 +39,7 @@ public class SimplePOST {
 
 
     public static Pair<Integer, String> postJSON (String u, String payload) throws IOException {
-        URL url = new URL( u );
+        URL url = URI.create(u).toURL();
         HttpURLConnection conn= (HttpURLConnection) url.openConnection();
         conn.setDoOutput( true );
         conn.setInstanceFollowRedirects( false );

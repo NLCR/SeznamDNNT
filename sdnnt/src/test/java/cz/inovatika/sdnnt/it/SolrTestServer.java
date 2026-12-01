@@ -6,6 +6,7 @@ import org.apache.solr.client.solrj.response.UpdateResponse;
 
 import java.io.IOException;
 import java.net.HttpURLConnection;
+import java.net.URI;
 import java.net.URL;
 import java.util.logging.Logger;
 
@@ -20,7 +21,7 @@ public class SolrTestServer {
 
     public static boolean pingTestServer()  {
         try {
-            URL url = new URL(TEST_URL+"admin/info/system");
+            URL url = URI.create(TEST_URL+"admin/info/system").toURL();
             HttpURLConnection connection = (HttpURLConnection) url.openConnection();
             connection.setConnectTimeout(300);
             connection.setReadTimeout(300);
@@ -59,7 +60,7 @@ public class SolrTestServer {
         if(TEST_SERVER_IS_RUNNING) {
             try (SolrClient client = getClient()) {
                 for (String core :  cores) {
-                    UpdateResponse response = client.deleteByQuery(core, "*:*");
+                    /*UpdateResponse response =*/ client.deleteByQuery(core, "*:*");
                     client.commit(core);
                 }
             }

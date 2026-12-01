@@ -4,7 +4,7 @@ import cz.inovatika.sdnnt.index.CatalogSearcher;
 
 import java.io.IOException;
 import java.io.PrintWriter;
-import java.net.URL;
+import java.net.URI;
 import java.time.Instant;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
@@ -735,7 +735,7 @@ public class SearchServlet extends HttpServlet {
                 //JSONObject ret = new JSONObject();
                 try {
                     String url = "https://books.google.com/books?jscmd=viewapi&callback=display_google&bibkeys=" + req.getParameter("id");
-                    String jsonp = org.apache.commons.io.IOUtils.toString(new URL(url), "UTF-8");
+                    String jsonp = org.apache.commons.io.IOUtils.toString(URI.create(url).toURL(), "UTF-8");
                     String json = jsonp.substring("display_google(".length(), jsonp.length() - 2);
                     return new JSONObject(json);
                 } catch (Exception ex) {
