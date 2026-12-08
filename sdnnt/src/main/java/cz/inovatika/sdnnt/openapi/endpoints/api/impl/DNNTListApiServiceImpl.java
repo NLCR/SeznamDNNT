@@ -82,7 +82,8 @@ public class DNNTListApiServiceImpl extends ListsApiService {
 
     // number of concurrent clients in case of exporting long csv file
     public static int DEFAULT_CONCURRENT_CSV_CLIENTS = Options.getInstance().intKey("openapi.threads.csv", 12);
-    public static int DEFAULT_CONCURRENT_JSON_CLIENTS = Options.getInstance().intKey("openapi.threads.csv", 22);
+    // number of concurrent clients in case of exporting long json file
+    public static int DEFAULT_CONCURRENT_JSON_CLIENTS = Options.getInstance().intKey("openapi.threads.json", 22);
 
     public static int MAXIMAL_NUMBER_OF_ITEMS_IN_REQUEST = Options.getInstance().intKey("openapi.maximumrows", 8000);
 

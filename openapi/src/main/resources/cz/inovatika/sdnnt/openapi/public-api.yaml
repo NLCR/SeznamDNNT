@@ -560,7 +560,10 @@ paths:
       tags:
         - Umožňuje získat seznam všech změn 
       summary: Umožňuje získat seznam všech změn
-      description: Umožňuje iterovat pomocí resumption tokenu
+      description: >-
+        Umožňuje iterovat pomocí resumption tokenu. Výchozí limit je 22 souběžně
+        zpracovávaných požadavků na tento endpoint v jedné instanci aplikace.
+        Limit lze nastavit pomocí položky `openapi.threads.json` v konfiguraci serveru.
       operationId: changes
       parameters:
         - in: query
@@ -616,6 +619,18 @@ paths:
                 $ref: './schemas/lists/ListitemResponse.yaml'
         '400':
           description: Špatný dotaz; Překročen maximální počet záznamů.
+        '429':
+          description: Limit souběžně zpracovávaných požadavků byl dosažen. Počkejte a požadavek opakujte.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - error
+                properties:
+                  error:
+                    type: string
+                    example: Too many requests; Please wait and repeat request again
 
   # List vsech zmen
   /lists/info/{ident}:
