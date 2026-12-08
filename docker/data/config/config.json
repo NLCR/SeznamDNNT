@@ -64,14 +64,6 @@
 			"content.html": true
 		},
 		"jobs": {
-			"check_stav": {
-				"type": "check_stav",
-				"cron": "0 0 1 1 FEB,AUG ? *"
-			},
-			"zadost": {
-				"type": "zadost",
-				"cron": "0 0 0 * * ?"
-			},
 			"zadost_po_minute": {
 				"type": "workflow",
 				"cron": "0 * * * * ?"
