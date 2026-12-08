@@ -1,31 +1,51 @@
 package cz.inovatika.sdnnt.rights.impl.predicates;
 
-import cz.inovatika.sdnnt.utils.IPAddressUtils;
 import org.easymock.EasyMock;
-import org.junit.Assert;
 import org.junit.Test;
 
 import javax.servlet.http.HttpServletRequest;
 
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
+
 public class MustBeCalledFromLocalhostTest {
 
+    private static final int MAINTENANCE_PORT = 8081;
+
     @Test
-    public void testPredicateTrue() {
-        Assert.assertTrue(new MustBeCalledFromLocalhost().permit(mockRequest("127.0.0.1")));
+    public void permitsDirectLoopbackOnMaintenancePort() {
+        MustBeCalledFromLocalhost predicate = new MustBeCalledFromLocalhost(MAINTENANCE_PORT);
+
+        assertTrue(predicate.permit(mockRequest(MAINTENANCE_PORT, "127.0.0.1")));
+        assertTrue(predicate.permit(mockRequest(MAINTENANCE_PORT, "::1")));
     }
 
     @Test
-    public void testPredicateFalse() {
-        Assert.assertFalse(new MustBeCalledFromLocalhost().permit(mockRequest("192.1.16.1")));
+    public void deniesNonLoopbackOnMaintenancePort() {
+        MustBeCalledFromLocalhost predicate = new MustBeCalledFromLocalhost(MAINTENANCE_PORT);
+
+        assertFalse(predicate.permit(mockRequest(MAINTENANCE_PORT, "192.0.2.1")));
     }
 
+    @Test
+    public void deniesLoopbackOnPublicPort() {
+        MustBeCalledFromLocalhost predicate = new MustBeCalledFromLocalhost(MAINTENANCE_PORT);
 
-    private HttpServletRequest mockRequest(String address) {
+        assertFalse(predicate.permit(mockRequest(8080, "127.0.0.1")));
+    }
+
+    @Test
+    public void deniesRequestsWhenMaintenancePortIsDisabled() {
+        MustBeCalledFromLocalhost predicate = new MustBeCalledFromLocalhost(0);
+
+        assertFalse(predicate.permit(mockRequest(MAINTENANCE_PORT, "127.0.0.1")));
+    }
+
+    private HttpServletRequest mockRequest(int localPort, String address) {
         HttpServletRequest request = EasyMock.createMock(HttpServletRequest.class);
-        EasyMock.expect(request.getHeader(EasyMock.eq(IPAddressUtils.X_IP_FORWARD))).andReturn(null).anyTimes();
-        EasyMock.expect(request.getRemoteAddr()).andReturn(address).times(1);
+        EasyMock.expect(request.getLocalPort()).andStubReturn(localPort);
+        EasyMock.expect(request.getRemoteAddr()).andStubReturn(address);
         EasyMock.replay(request);
         return request;
     }
-
 }

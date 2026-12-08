@@ -24,6 +24,9 @@ RUN --mount=type=cache,target=/root/.m2 \
 
 FROM tomcat:9.0-jdk25-temurin
 ENV JAVA_OPTS="-Duser.home=/opt/app-root/src -Dfile.encoding=UTF-8"
+ENV CATALINA_OPTS="-Dsdnnt.maintenance.port=8081"
+RUN sed -i '/<Service name="Catalina">/a\    <Connector address="127.0.0.1" port="8081" protocol="HTTP/1.1" />' "$CATALINA_HOME/conf/server.xml" \
+    && grep -Fq 'address="127.0.0.1" port="8081"' "$CATALINA_HOME/conf/server.xml"
 RUN groupadd -g 8983 sdnnt && useradd -u 8983 -g sdnnt -m -d /opt/app-root/src sdnnt \
     && mkdir -p /opt/app-root/src/.sdnnt /opt/app-root/src/bin \
     && chown -R sdnnt:sdnnt /usr/local/tomcat /opt/app-root/src
