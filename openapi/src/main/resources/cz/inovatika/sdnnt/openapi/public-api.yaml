@@ -564,6 +564,10 @@ paths:
         Umožňuje iterovat pomocí resumption tokenu. Výchozí limit je 22 souběžně
         zpracovávaných požadavků na tento endpoint v jedné instanci aplikace.
         Limit lze nastavit pomocí položky `openapi.threads.json` v konfiguraci serveru.
+        Pro jednu klientskou IP adresu a instanci aplikace platí výchozí tempo
+        120 požadavků za minutu s krátkodobou dávkou až 20 požadavků.
+        Tempo a velikost dávky lze nastavit pomocí `openapi.rateLimit.changes.requestsPerMinute`
+        a `openapi.rateLimit.changes.burst`.
       operationId: changes
       parameters:
         - in: query
@@ -620,17 +624,7 @@ paths:
         '400':
           description: Špatný dotaz; Překročen maximální počet záznamů.
         '429':
-          description: Limit souběžně zpracovávaných požadavků byl dosažen. Počkejte a požadavek opakujte.
-          content:
-            application/json:
-              schema:
-                type: object
-                required:
-                  - error
-                properties:
-                  error:
-                    type: string
-                    example: Too many requests; Please wait and repeat request again
+          $ref: '#/components/responses/TooManyListRequests'
 
   # List vsech zmen
   /lists/info/{ident}:
@@ -638,7 +632,14 @@ paths:
       tags:
         - Umožňuje získat informace o titulu dle identifikátorů 
       summary: Umožňuje získat informace o titulu dle identifikátorů 
-      description: Umožňuje získat informace o titulu dle identifikátorů 
+      description: >-
+        Umožňuje získat informace o titulu dle identifikátorů. Výchozí limit je 12
+        souběžně zpracovávaných požadavků na tento endpoint v jedné instanci aplikace.
+        Limit lze nastavit pomocí `openapi.threads.info` v konfiguraci serveru.
+        Pro jednu klientskou IP adresu a instanci aplikace platí výchozí tempo
+        300 požadavků za minutu s krátkodobou dávkou až 30 požadavků.
+        Tempo a velikost dávky lze nastavit pomocí `openapi.rateLimit.info.requestsPerMinute`
+        a `openapi.rateLimit.info.burst`.
       operationId: info
       parameters:
         - in: path
@@ -663,3 +664,25 @@ paths:
                 $ref: './schemas/lists/ListitemResponse.yaml'
         '400':
           description: Špatný dotaz; Překročen maximální počet záznamů.
+        '429':
+          $ref: '#/components/responses/TooManyListRequests'
+
+components:
+  responses:
+    TooManyListRequests:
+      description: Byl dosažen limit požadavků klienta nebo limit souběžně zpracovávaných požadavků.
+      headers:
+        Retry-After:
+          description: Počet sekund do dalšího pokusu. Hlavička se vrací při dosažení limitu požadavků klienta.
+          schema:
+            type: integer
+            minimum: 1
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - error
+            properties:
+              error:
+                type: string

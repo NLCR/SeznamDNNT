@@ -89,6 +89,8 @@ public class DNNTListApiServiceImpl extends ListsApiService {
 
     protected static final Semaphore CSV_SEMAPHORE = new Semaphore(DEFAULT_CONCURRENT_CSV_CLIENTS);
     protected static final Semaphore JSON_SEMAPHORE = new Semaphore(DEFAULT_CONCURRENT_JSON_CLIENTS);
+    private static final Semaphore INFO_SEMAPHORE = new Semaphore(
+            Math.max(1, Options.getInstance().intKey("openapi.threads.info", 12)));
 
     public static final SimpleDateFormat SIMPLE_DATE_FORMAT = new SimpleDateFormat("yyyy.MM.dd");
 
@@ -775,7 +777,9 @@ public class DNNTListApiServiceImpl extends ListsApiService {
     
     @Override
     public Response info(String ident,  String digitalLibrary, SecurityContext securityContext,ContainerRequestContext crc) throws NotFoundException {
-        // do some magic!
+        if (!INFO_SEMAPHORE.tryAcquire()) {
+            return Response.status(429).entity(jsonError("Too many concurrent requests; Please wait and repeat request again")).build();
+        }
         try {
             int maxRowsInCaseOfIdent = 1000;
             try (SolrClient solr = SolrJUtilities.buildClient()) {
@@ -823,6 +827,8 @@ public class DNNTListApiServiceImpl extends ListsApiService {
             }
         } catch (SolrServerException | IOException e) {
             return Response.status(500).entity(jsonError( e.getMessage() )).build();
+        } finally {
+            INFO_SEMAPHORE.release();
         }
     }
 }
