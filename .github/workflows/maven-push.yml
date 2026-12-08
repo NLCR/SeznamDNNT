@@ -1,4 +1,4 @@
-name: Multi-module Java CI (Node 14)
+name: Multi-module Java CI
 
 on:
   push:
@@ -11,38 +11,35 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    # 1. Checkout projektu
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
       with:
         fetch-depth: 0
 
-    # 2. Nastaveni JDK 11
-    - name: Set up JDK 11
-      uses: actions/setup-java@v4
+    - name: Set up JDK 25
+      uses: actions/setup-java@v6
       with:
         java-version: '25'
         distribution: 'temurin'
         cache: maven
 
-    # 3. Nastaveni Node.js na verzi 14
-    - name: Set up Node.js 14
-      uses: actions/setup-node@v4
+    - name: Set up Node.js 24
+      uses: actions/setup-node@v7
       with:
-        node-version: '14'
+        node-version: '^24.15.0'
+        cache: npm
+        cache-dependency-path: sdnnt/src/main/ui/package-lock.json
 
-    # 4. Instalace frontend zavislosti v podmodulu sdnnt
-    - name: npm install
+    - name: Install frontend dependencies
       working-directory: ./sdnnt/src/main/ui
-      run: npm install
+      run: npm ci
 
-    # 5. Maven build z korene projektu
     # Pouzivame install, aby se 'openapi' modul ulozil do lokalniho repo pro 'sdnnt' modul
     - name: Build with Maven
       run: mvn -B install --file pom.xml
 
-    # 6. Ulozeni vysledneho WAR souboru
     - name: Upload Artifact
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: sdnnt-war-package
         path: sdnnt/target/*.war
+        if-no-files-found: error
